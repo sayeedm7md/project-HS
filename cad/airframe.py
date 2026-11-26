@@ -1,9 +1,9 @@
 """Parametric airframe STUB (CadQuery). Geometry comes from config.
 
-This is a layout/proportion stub for print-envelope and packaging checks,
+This is a proportion stub for print-envelope and packaging checks,
 not an aerodynamic shape: body = cylinder with nose cone, straight
-rectangular wing, four cruciform tail fins, and (ducted layout only)
-a duct ring around the rotor plane near the tail. Axis: +Z is the nose
+rectangular wing, four cruciform tail fins, and a duct ring around the tail-mounted
+pusher fan (omitted only for the open_propeller sensitivity case). Axis: +Z is the nose
 (tail-sitting pose, sitting on the fins).
 """
 from __future__ import annotations
@@ -58,7 +58,7 @@ def build(v: dict, ducted: bool) -> cq.Assembly:
 
 def main(out_dir: str = "outputs") -> list[Path]:
     cfg = config.load()
-    ducted = cfg["layout"] == "ducted_single_rotor"
+    ducted = cfg["propulsor"] == "ducted_fan"
     Path(out_dir).mkdir(exist_ok=True)
     paths = []
     for name in cfg["variants"]:

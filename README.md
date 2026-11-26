@@ -12,14 +12,16 @@ prototype**. A short preliminary full-scale chapter is included and is **unvalid
 
 ## Configuration
 
-**Chosen: single ducted fan with exit vanes (V-BAT-like)**, decided by the student on
-2026-11-26. This is the default `layout: ducted_single_rotor` in `config/params.yaml`, and
-sizing (ducted momentum theory), the CAD stub (duct ring) and the sim (vanes in the duct
-exit flow) all use it.
+**Tailsitter with one tail-mounted pusher ducted fan and exit vanes (V-BAT-like)**, chosen by
+the student on 2026-11-26. The aircraft sits on its tail; the ducted fan at the tail pushes.
+So "pusher" and "ducted fan" are the same design here, not two options.
 
-- Earlier team notes recorded a *Pusher* configuration. `layout: pusher` is kept **only as an
-  alternative** for comparison, not as the project design.
-- **Still to confirm:** supervisor (Dr. Huda) approval of this choice. Record it in `docs/` when given.
+- `propulsor: ducted_fan` in `config/params.yaml` is the project model: sizing uses ducted
+  momentum theory, the CAD stub has the duct ring at the tail, and the sim puts the vanes in
+  the duct exit flow.
+- `propulsor: open_propeller` removes only the duct from the models. It is a sensitivity check
+  (how much hover power and vane authority the duct gives), not an alternative design.
+- **Still to confirm:** supervisor (Dr. Huda) approval. Record it in `docs/` when given.
 
 ## Layout
 

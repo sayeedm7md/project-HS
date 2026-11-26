@@ -59,7 +59,7 @@ def cruise_power(v: dict, weight_n: float, rho: float) -> float:
 def run(cfg: dict, name: str) -> dict:
     v = config.variant(cfg, name)
     env = cfg["environment"]
-    ducted = cfg["layout"] == "ducted_single_rotor"
+    ducted = cfg["propulsor"] == "ducted_fan"
     p = v["propulsion"]
     m = total_mass(v)
     w = m * env["g"]
@@ -80,7 +80,7 @@ def run(cfg: dict, name: str) -> dict:
         "variant": name,
         "label": v["label"],
         "validated": v["validated"],
-        "layout": cfg["layout"],
+        "propulsor": cfg["propulsor"],
         "status": cfg["meta"]["status"],
         "mass_kg": round(m, 3),
         "weight_n": round(w, 2),

@@ -27,7 +27,7 @@ def vane_gain(cfg: dict, v: dict) -> float:
     env, c, p = cfg["environment"], v["control"], v["propulsion"]
     w = estimate.total_mass(v) * env["g"]
     vs = estimate.exit_velocity(w, estimate.rotor_area(v), env["rho"],
-                                cfg["layout"] == "ducted_single_rotor",
+                                cfg["propulsor"] == "ducted_fan",
                                 p["duct_expansion_ratio"])
     q = 0.5 * env["rho"] * vs ** 2
     return c["vane_count_pitch"] * q * c["vane_area_m2"] * c["vane_cl_alpha_per_rad"] * c["vane_arm_m"]

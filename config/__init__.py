@@ -11,12 +11,12 @@ DEFAULT_PATH = Path(__file__).with_name("params.yaml")
 
 
 def load(path: str | Path | None = None) -> dict[str, Any]:
-    """Load params; TAILSITTER_CONFIG=<file> overrides the default (e.g. a pusher variant)."""
+    """Load params; TAILSITTER_CONFIG=<file> overrides the default (e.g. a sensitivity case)."""
     path = path or os.environ.get("TAILSITTER_CONFIG") or DEFAULT_PATH
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    if cfg["layout"] not in ("ducted_single_rotor", "pusher"):
-        raise ValueError(f"unknown layout: {cfg['layout']}")
+    if cfg["propulsor"] not in ("ducted_fan", "open_propeller"):
+        raise ValueError(f"unknown propulsor: {cfg['propulsor']}")
     return cfg
 
 
