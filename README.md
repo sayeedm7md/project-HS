@@ -58,7 +58,7 @@ Another config file: `TAILSITTER_CONFIG=path/to/other.yaml make all`.
 ## Next steps
 
 1. Replace illustrative masses and geometry with measured values from the printed parts.
-2. Agree the configuration (open question above) with the supervisor.
+2. Get the supervisor's confirmation of the ducted-fan choice and record it in `docs/`.
 3. Get the relay payload mass, power and antenna data from the evening team (ICD v0.1).
 4. Add a thrust-stand test to measure thrust vs power and fit the figure of merit.
 5. Extend the sim to transition and to the AI-control comparison.
