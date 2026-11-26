@@ -1,0 +1,5 @@
+numpy>=1.26
+matplotlib>=3.8
+pyyaml>=6.0
+pytest>=8.0
+cadquery>=2.4   # CAD step only; the rest runs without it (run_all.py --skip-cad)

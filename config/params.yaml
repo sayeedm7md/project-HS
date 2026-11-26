@@ -1,0 +1,141 @@
+# =====================================================================
+# Single source of truth for requirements and parameters.
+# EVERY numeric value below is ILLUSTRATIVE unless its `source` says
+# otherwise. Nothing here is measured data or Shield AI / V-BAT data.
+# Replace values with measured prototype data as it becomes available,
+# and record where each number came from in docs/source_log.md.
+# =====================================================================
+
+meta:
+  schema_version: 0.1
+  status: illustrative          # illustrative | measured | approved
+  active_variant: prototype     # prototype | full_scale
+
+# OPEN QUESTION (see README): earlier team notes record a "Pusher"
+# configuration as agreed; the current direction is a V-BAT-like single
+# ducted rotor. This switch is NOT decided here.
+layout: ducted_single_rotor     # ducted_single_rotor | pusher
+
+environment:
+  rho: 1.225          # kg/m^3, ISA sea level (standard value)
+  g: 9.80665          # m/s^2 (standard value)
+
+variants:
+  # -------------------------------------------------------------------
+  # Core of the project: matched to the 3D-printed prototype.
+  # -------------------------------------------------------------------
+  prototype:
+    label: "3D-printed prototype (illustrative numbers)"
+    validated: false
+    mass_kg:            # component build-up, all illustrative
+      airframe: 0.55
+      propulsion: 0.30        # motor + fan + ESC
+      battery: 0.36
+      avionics: 0.12
+      vanes_servos: 0.07
+      relay_payload: 0.10     # owned by the evening (relay) team; see ICD
+    geometry:
+      body_length_m: 0.60
+      body_diameter_m: 0.11
+      rotor_diameter_m: 0.20
+      duct_chord_m: 0.08
+      wing_span_m: 0.90
+      wing_chord_m: 0.12
+      tail_fin_span_m: 0.14
+      tail_fin_chord_m: 0.08
+    propulsion:
+      figure_of_merit: 0.70           # ideal/actual hover power, illustrative
+      duct_expansion_ratio: 1.0       # sigma = A_exit / A_rotor (ducted only)
+      motor_esc_efficiency: 0.80
+      max_thrust_to_weight: 1.6
+    energy:
+      type: electric
+      battery_wh: 44.4                # e.g. 4S 3000 mAh, nominal
+      usable_fraction: 0.80
+    aero:                             # forward-flight drag polar, illustrative
+      cd0: 0.045
+      oswald_e: 0.75
+      cruise_speed_ms: 15.0
+      propulsive_efficiency: 0.55
+    control:
+      vane_count_pitch: 2             # vanes acting in the pitch plane
+      vane_area_m2: 0.0012            # each
+      vane_cl_alpha_per_rad: 3.5
+      vane_max_deflection_deg: 20
+      vane_arm_m: 0.32                # vane centre of pressure to CG
+      servo_time_constant_s: 0.04
+      pitch_inertia_kgm2: 0.045
+      payload_cg_offset_m: 0.005      # lateral CG offset from thrust line
+
+  # -------------------------------------------------------------------
+  # Short "preliminary full-scale / scale-up" chapter. UNVALIDATED.
+  # Not derived from V-BAT data; placeholder class-level numbers only.
+  # -------------------------------------------------------------------
+  full_scale:
+    label: "Preliminary full-scale variant (UNVALIDATED, illustrative)"
+    validated: false
+    mass_kg:
+      airframe: 22.0
+      propulsion: 12.0
+      fuel: 10.0
+      avionics: 3.0
+      vanes_servos: 2.0
+      relay_payload: 5.0
+    geometry:
+      body_length_m: 2.7
+      body_diameter_m: 0.45
+      rotor_diameter_m: 0.95
+      duct_chord_m: 0.35
+      wing_span_m: 3.0
+      wing_chord_m: 0.40
+      tail_fin_span_m: 0.6
+      tail_fin_chord_m: 0.3
+    propulsion:
+      figure_of_merit: 0.72
+      duct_expansion_ratio: 1.0
+      motor_esc_efficiency: 0.90      # here: shaft transmission efficiency
+      max_thrust_to_weight: 1.4
+    energy:
+      type: fuel
+      fuel_kg: 10.0
+      bsfc_kg_per_kwh: 0.45           # small piston engine class, illustrative
+      usable_fraction: 0.90
+    aero:
+      cd0: 0.035
+      oswald_e: 0.80
+      cruise_speed_ms: 30.0
+      propulsive_efficiency: 0.65
+    control:
+      vane_count_pitch: 2
+      vane_area_m2: 0.025
+      vane_cl_alpha_per_rad: 3.5
+      vane_max_deflection_deg: 20
+      vane_arm_m: 1.3
+      servo_time_constant_s: 0.06
+      pitch_inertia_kgm2: 18.0
+      payload_cg_offset_m: 0.02
+
+sim:
+  dt_s: 0.001
+  duration_s: 4.0
+  step_deg: 10.0                # attitude step command
+  disturbance_time_s: 2.5       # gust torque pulse start
+  disturbance_duration_s: 0.2
+  disturbance_torque_frac: 0.3  # fraction of max vane torque
+  pid:                          # baseline gains: coarse grid search on the
+    kp: 5.0                     # illustrative prototype model, NOT optimised
+    ki: 0.5                     # and NOT tuned on hardware
+    kd: 1.0
+    integral_limit: 0.5
+
+relay:                          # link budget inputs, illustrative
+  frequency_hz: 2.4e+9         # write exponents with a sign: PyYAML reads 2.4e9 as text
+  tx_power_dbm: 20.0
+  tx_antenna_gain_dbi: 2.0
+  rx_antenna_gain_dbi: 2.0
+  cable_losses_db: 1.0
+  rx_sensitivity_dbm: -95.0
+  fade_margin_required_db: 10.0
+  max_range_km: 20.0
+  relay_altitude_m: 100.0
+  ground_antenna_height_m: 2.0
