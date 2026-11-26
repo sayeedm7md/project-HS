@@ -11,10 +11,10 @@ meta:
   status: illustrative          # illustrative | measured | approved
   active_variant: prototype     # prototype | full_scale
 
-# OPEN QUESTION (see README): earlier team notes record a "Pusher"
-# configuration as agreed; the current direction is a V-BAT-like single
-# ducted rotor. This switch is NOT decided here.
-layout: ducted_single_rotor     # ducted_single_rotor | pusher
+# DECIDED by the student on 2026-11-26: single ducted fan (V-BAT-like).
+# Supervisor (Dr. Huda) confirmation still pending. "pusher" is kept only
+# as an alternative for comparison; it is not the project configuration.
+layout: ducted_single_rotor     # ducted_single_rotor (default) | pusher (alternative only)
 
 environment:
   rho: 1.225          # kg/m^3, ISA sea level (standard value)

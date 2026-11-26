@@ -29,7 +29,7 @@ def main(out_dir: str = "outputs", skip_cad: bool = False) -> None:
         "# Loop summary",
         "",
         f"Generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC} from `config/params.yaml`.",
-        f"Config status: **{cfg['meta']['status']}**. Layout: `{cfg['layout']}` (open question).",
+        f"Config status: **{cfg['meta']['status']}**. Layout: `{cfg['layout']}` (ducted fan chosen; supervisor confirmation pending).",
         "",
         "> All numbers below come from ILLUSTRATIVE inputs and simple models.",
         "> They are simulation/estimate outputs, not measurements.",

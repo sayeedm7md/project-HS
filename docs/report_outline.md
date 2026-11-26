@@ -12,8 +12,8 @@ information only; no proprietary Shield AI data is used or claimed.
    relay UAVs. Every claim about MQ-35 V-BAT cites a public source in `source_log.md`.
 3. **Requirements**: requirement table generated from `config/params.yaml`, each value tagged
    illustrative / measured / approved.
-4. **Configuration selection**: ducted single rotor vs pusher (OPEN QUESTION, see README),
-   trade criteria, decision record.
+4. **Configuration selection**: single ducted fan chosen (2026-11-26, supervisor confirmation
+   pending); pusher kept as the compared alternative; trade criteria, decision record.
 5. **Conceptual sizing**: mass build-up, momentum-theory hover power, drag polar, endurance
    (`sizing/`). Assumptions and their sensitivity.
 6. **Prototype CAD and fabrication**: parametric model (`cad/`), print constraints, measured

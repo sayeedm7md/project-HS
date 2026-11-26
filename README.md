@@ -10,12 +10,16 @@ prototype**. A short preliminary full-scale chapter is included and is **unvalid
 > Outputs are model estimates and simulations, not measurements. Nothing here is flight-ready
 > or production-ready.
 
-## Open question for the team
+## Configuration
 
-**Configuration:** earlier team notes record a *Pusher* configuration as agreed; the current
-direction is a V-BAT-like *single ducted rotor with exit vanes*. This repo does not decide it.
-`layout:` in `config/params.yaml` switches between `ducted_single_rotor` and `pusher`
-(sizing, sim and CAD all follow it). Record the supervisor's decision in `docs/` when made.
+**Chosen: single ducted fan with exit vanes (V-BAT-like)**, decided by the student on
+2026-11-26. This is the default `layout: ducted_single_rotor` in `config/params.yaml`, and
+sizing (ducted momentum theory), the CAD stub (duct ring) and the sim (vanes in the duct
+exit flow) all use it.
+
+- Earlier team notes recorded a *Pusher* configuration. `layout: pusher` is kept **only as an
+  alternative** for comparison, not as the project design.
+- **Still to confirm:** supervisor (Dr. Huda) approval of this choice. Record it in `docs/` when given.
 
 ## Layout
 
