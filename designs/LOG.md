@@ -1,0 +1,57 @@
+# Design iteration log
+
+One entry per iteration. The block between the `auto` markers is rewritten by
+`python -m workflow run`; the three lines under it are written by hand (or by Claude via
+the `design-iteration` skill) and are never overwritten.
+
+## airfoil_v001
+
+<!-- auto:airfoil_v001 start -->
+- Run: 2026-11-29 19:35 UTC, config `airfoil_v001.yaml`, parent `—`, status `illustrative`
+- Changed: first iteration
+- Checks: 18 pass, 2 fail, 2 unknown ([report](../results/airfoil_v001/report.md))
+- Numbers (simulation, Re 162431): xfoil: CLmax 1.0527, CDmin 0.0124, L/Dmax 46.1; neuralfoil: CLmax 1.057, CDmin 0.01202, L/Dmax 45.9
+  - FAIL: xfoil: lift slope (|α|<=4°) vs thin-airfoil 2π: expected 0.109662, got 0.170971 1/deg. thin-airfoil theory ignores thickness and viscosity; this is a sanity check only
+  - FAIL: neuralfoil: lift slope (|α|<=4°) vs thin-airfoil 2π: expected 0.109662, got 0.16453 1/deg. thin-airfoil theory ignores thickness and viscosity; this is a sanity check only
+  - unknown (limits not set): fits print envelope, part mass vs budget
+<!-- auto:airfoil_v001 end -->
+
+- What failed / what the loop missed:
+  - First run (before the fix, same config) failed 8 checks. Two were real bugs in my CAD/measurement
+    code, caught by the loop: (a) the CadQuery splines used scaled end tangents, so the trailing edge
+    overshot to x = 200.84 mm: profile deviation 0.79 mm, volume 324,826 mm3 (-0.6 %), also failed the
+    SolidWorks cross-check; (b) CadQuery's default bounding box is padded by ~1 mm, so chord/span/
+    thickness all read too large.
+  - XFOIL does not converge at alpha = 0 deg (and -0.25 deg) at Re 1.6e5, even with a fresh boundary
+    layer and 500 iterations. The CL(0) check therefore became "unknown", so it was replaced by a
+    symmetry check CL(a) + CL(-a) = 0 on converged pairs.
+  - Remaining FAIL is physics, not a bug: at Re 1.6e5 with free transition, both XFOIL and NeuralFoil
+    give a lift slope of 0.16-0.17 /deg for |alpha| <= 4 deg (thin-airfoil 0.11 /deg), then a flatter
+    slope above ~3 deg. This is the known low-Re laminar-separation behaviour of NACA 0012. A linear
+    CL-alpha model in the controller sim would be wrong here.
+  - Missed (not checked by this loop yet): the speed is a placeholder, so Re is a guess; one Re only;
+    no physical measurement; mass is solid PLA (upper bound); no structural or print-quality check.
+- Fix: code fixes (scale=False on spline tangents, exact OCC bounding box, XFOIL retry, symmetry check),
+  then re-ran this same config: 18 pass, 2 fail (lift slope, physics), 2 unknown (printer, mass budget).
+- Next config: airfoil_v002, forced transition at 5 % chord (rough FDM surface / trip strip) to see if
+  the nonlinearity goes away.
+
+## airfoil_v002
+
+<!-- auto:airfoil_v002 start -->
+- Run: 2026-11-29 19:35 UTC, config `airfoil_v002.yaml`, parent `airfoil_v001`, status `illustrative`
+- Changed: Geometry unchanged. Simulation only: forced transition at x/c = 0.05 on both sides (models a rough FDM surface or a trip strip) to test whether the steep, nonlinear CL-alpha near 0 deg seen in v001 (laminar separation at Re 1.6e5) goes away.
+- Checks: 20 pass, 0 fail, 2 unknown ([report](../results/airfoil_v002/report.md))
+- Numbers (simulation, Re 162431): xfoil: CLmax 1.0196, CDmin 0.01646, L/Dmax 36.1; neuralfoil: CLmax 1.0828, CDmin 0.01663, L/Dmax 36.5
+  - no failed checks
+  - unknown (limits not set): fits print envelope, part mass vs budget
+<!-- auto:airfoil_v002 end -->
+
+- What failed / what the loop missed: nothing failed. With transition forced at x/c = 0.05 the lift
+  slope is 0.101 (XFOIL) / 0.104 (NeuralFoil) per deg, linear, and the two solvers agree within
+  0.022 in CL. The cost: CDmin 0.0124 -> 0.0165 (+33 %) and L/Dmax 46 -> 36. Still simulation only.
+  The loop cannot tell which case (v001 free or v002 tripped) the printed part will be closer to.
+- Fix: none needed in the code.
+- Next config: decide by measurement, not by more simulation: print the 200 x 100 mm section and
+  compare surface roughness / a simple tuft or wind test. Once the cruise speed is decided, run a
+  Reynolds sweep (needs a list of speeds in `flight`, not built yet).

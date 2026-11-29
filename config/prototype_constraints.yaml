@@ -1,0 +1,46 @@
+# =====================================================================
+# Prototype constraints that every design iteration is compared with.
+# value: null  -> NOT DECIDED YET. The loop reports it as "unknown",
+#                 it never invents a limit.
+# kind:  requirement (stated by the team) | input_measured | input_illustrative
+# Fill these in when the motor, duct, printer and mass budget are chosen.
+# =====================================================================
+meta:
+  status: mostly_unknown
+  updated: 2026-11-29
+
+fuselage_length_max_mm:
+  value: 1000
+  kind: requirement
+  source: "student, 2026-11-29: prototype fuselage not longer than 1 m"
+
+print_envelope_mm:            # [X, Y, Z] build volume of the printer that will be used
+  value: null
+  kind: input_measured
+  source: "printer not chosen yet"
+
+total_mass_max_g:
+  value: null
+  kind: requirement
+  source: "depends on motor/fan thrust, to be discussed"
+
+part_mass_budget_g:           # per part type; null = no budget yet
+  value:
+    airfoil_section: null
+    fuselage: null
+    duct: null
+    fin: null
+  kind: requirement
+  source: "mass budget not set"
+
+propulsion:
+  motor_model: {value: null, kind: input_measured, source: "not chosen"}
+  fan_diameter_mm: {value: null, kind: input_measured, source: "not chosen"}
+  max_static_thrust_n: {value: null, kind: input_measured, source: "test stand, not done"}
+  duct_inner_diameter_mm: {value: null, kind: requirement, source: "follows the fan"}
+  tip_clearance_mm: {value: null, kind: requirement, source: "follows the fan"}
+
+flight_envelope:              # demo goals: tethered hover, transition, table demo of control surfaces
+  speed_ms: {value: null, kind: requirement, source: "to be discussed"}
+  altitude_m: {value: null, kind: requirement, source: "to be discussed"}
+  range_m: {value: null, kind: requirement, source: "to be discussed"}
