@@ -75,3 +75,4 @@ the `design-iteration` skill) and are never overwritten.
 - Fix: none needed.
 - Next config: decide the fin by function, not the airfoil: size it from the control-vane/stability
   model (sim/) once motor and duct are chosen, then rerun with that span and chord.
+- Added later (SolidWorks cross-check of the v003 STEP, imported on the student's PC): volume 54,904.4 mm3, bbox 80 x 140 x 7.2008 mm. The analytic value is 54,906.4 and the code CAD gave 54,957.4 (+0.09 %), so SolidWorks agrees with the equation and the code CAD is the one that is slightly high. It passed only because the tolerance is 0.1 %. To do: add this value as a `cad_external` reference in v004 and look at spline point count for thin sections.
