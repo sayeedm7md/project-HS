@@ -11,6 +11,7 @@ from importlib import import_module
 
 PARTS = {
     "airfoil_section": "workflow.parts.airfoil",
+    "wing_planform": "workflow.parts.wing",
 }
 
 

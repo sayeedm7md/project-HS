@@ -1,0 +1,24 @@
+id: wing_v001
+part_type: wing_planform
+parent: null
+status: illustrative
+request: >-
+  First wing planform through the loop: the prototype wing from config/params.yaml
+  (span 900 mm, chord 120 mm, rectangular, NACA 0012). All sizes and the 12 m/s speed are placeholders.
+changes: "first iteration"
+
+params:
+  airfoil: {code: "0012"}
+  span_mm: 900
+  root_chord_mm: 120
+  taper_ratio: 1.0
+  sweep_le_deg: 0
+  material: {name: PLA, density_g_cm3: 1.24, fill_fraction: 1.0, kind: input_illustrative}
+  tolerances: {volume_rel: 0.002, bbox_rel: 0.005}
+
+flight: {kind: input_illustrative, speed_ms: 12.0, rho: 1.225, mu: 1.81e-5}
+
+sim:
+  alpha_deg: {start: -4, stop: 12, step: 2}
+  span_panels: 8
+  chord_panels: 6

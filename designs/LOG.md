@@ -76,3 +76,28 @@ the `design-iteration` skill) and are never overwritten.
 - Next config: decide the fin by function, not the airfoil: size it from the control-vane/stability
   model (sim/) once motor and duct are chosen, then rerun with that span and chord.
 - Added later (SolidWorks cross-check of the v003 STEP, imported on the student's PC): volume 54,904.4 mm3, bbox 80 x 140 x 7.2008 mm. The analytic value is 54,906.4 and the code CAD gave 54,957.4 (+0.09 %), so SolidWorks agrees with the equation and the code CAD is the one that is slightly high. It passed only because the tolerance is 0.1 %. To do: add this value as a `cad_external` reference in v004 and look at spline point count for thin sections.
+
+## wing_v001
+
+<!-- auto:wing_v001 start -->
+- Run: 2026-11-29 21:09 UTC, config `wing_v001.yaml`, parent `—`, status `illustrative`
+- Changed: first iteration
+- Checks: 7 pass, 2 fail, 2 unknown ([report](../results/wing_v001/report.md))
+- Numbers (simulation, Re -): vlm: CLmax 0.9639, CDmin 0.00108, L/Dmax 150.3; aerobuildup: CLmax 0.9288, CDmin 0.0166, L/Dmax 16.9
+  - FAIL: aerobuildup: CL slope vs Helmbold lifting-line (AR 7.50): expected 0.0842511, got 0.117374 1/deg. Helmbold is for unswept wings; rough sanity check for swept ones
+  - FAIL: max |CL vlm - CL aerobuildup|, |α|<=4°: expected 0.08, got 0.127662 -.
+  - unknown (limits not set): fits print envelope, part mass vs budget
+<!-- auto:wing_v001 end -->
+
+- What failed / what the loop missed: TODO
+- Fix: TODO
+- Next config: TODO
+
+## wing_v001
+
+(auto block above is rewritten by the runner; this entry is the first wing planform: 900 x 120 mm rectangular NACA 0012, AR 7.5, V = 12 m/s placeholder)
+
+- What failed / what the loop missed: CAD volume matches the ruled-loft formula (0.01 %). The two AeroSandbox models disagree: VLM lift slope 0.081 /deg is within 3 % of Helmbold lifting-line (0.084), but AeroBuildup gives 0.117 /deg over |alpha| <= 4 deg (+39 %), because its CL is nonlinear near 0 (0.267 at 2 deg, then only +0.19 over the next 4 deg). VLM drag is induced only (CDmin 0.001, L/D 150 is not meaningful); AeroBuildup adds viscous drag (CDmin 0.0166, L/D 17).
+- Fix: none in code. Rule for use: take lift slope from VLM, drag and stall trends from AeroBuildup, never quote VLM L/D. Both are simulation, uncorrected for the printed surface.
+- Next config: wing_v002 with a taper and sweep to see whether the two models converge; later compare with AVL if a binary becomes available (MIT download host is blocked from the cloud container).
+

@@ -1,0 +1,179 @@
+{
+  "id": "wing_v001",
+  "status": "illustrative",
+  "constraint_values": {
+    "bbox_mm": [
+      120.0,
+      900.0,
+      14.4
+    ],
+    "mass_g": 1312.9,
+    "mass_kind": "input_illustrative"
+  },
+  "sim_summary": {
+    "Re": "-",
+    "AR": 7.5,
+    "S_m2": 0.108,
+    "vlm": {
+      "cl_max": 0.9639,
+      "alpha_cl_max_deg": 12.0,
+      "cd_min": 0.00108,
+      "ld_max": 150.3,
+      "alpha_ld_max_deg": 2.0,
+      "points_converged": "8/9"
+    },
+    "aerobuildup": {
+      "cl_max": 0.9288,
+      "alpha_cl_max_deg": 12.0,
+      "cd_min": 0.0166,
+      "ld_max": 16.9,
+      "alpha_ld_max_deg": 4.0,
+      "points_converged": "9/9"
+    }
+  },
+  "checks": [
+    {
+      "name": "solid is valid",
+      "expected": 1,
+      "actual": 1.0,
+      "unit": "-",
+      "tol": 0,
+      "mode": "abs",
+      "expected_kind": "analytic",
+      "actual_kind": "cad",
+      "note": "",
+      "status": "pass",
+      "error": 0.0
+    },
+    {
+      "name": "number of solids",
+      "expected": 1,
+      "actual": 1.0,
+      "unit": "-",
+      "tol": 0,
+      "mode": "abs",
+      "expected_kind": "analytic",
+      "actual_kind": "cad",
+      "note": "",
+      "status": "pass",
+      "error": 0.0
+    },
+    {
+      "name": "volume vs ruled-loft formula",
+      "expected": 1058909.6511351469,
+      "actual": 1058788.8041455762,
+      "unit": "mm3",
+      "tol": 0.002,
+      "mode": "rel",
+      "expected_kind": "analytic",
+      "actual_kind": "cad",
+      "note": "V = A_unit b (cr^2 + cr ct + ct^2) / 3",
+      "status": "pass",
+      "error": -120.8469895706512
+    },
+    {
+      "name": "bbox span (Y)",
+      "expected": 900.0,
+      "actual": 900.0000002,
+      "unit": "mm",
+      "tol": 0.005,
+      "mode": "rel",
+      "expected_kind": "analytic",
+      "actual_kind": "cad",
+      "note": "",
+      "status": "pass",
+      "error": 2.0000004496978363e-07
+    },
+    {
+      "name": "bbox chordwise (X) = cr + sweep offset at tip, if tip sticks out",
+      "expected": 120.0,
+      "actual": 120.00000019999999,
+      "unit": "mm",
+      "tol": 0.005,
+      "mode": "rel",
+      "expected_kind": "analytic",
+      "actual_kind": "cad",
+      "note": "",
+      "status": "pass",
+      "error": 1.9999998812636477e-07
+    },
+    {
+      "name": "max thickness ~ t x root chord",
+      "expected": 14.399999999999999,
+      "actual": 14.40124780300303,
+      "unit": "mm",
+      "tol": 0.02,
+      "mode": "rel",
+      "expected_kind": "analytic",
+      "actual_kind": "cad",
+      "note": "approx, thickness peaks at root",
+      "status": "pass",
+      "error": 0.0012478030030322884
+    },
+    {
+      "name": "vlm: CL slope vs Helmbold lifting-line (AR 7.50)",
+      "expected": 0.0842511446675041,
+      "actual": 0.08146667422171641,
+      "unit": "1/deg",
+      "tol": 0.15,
+      "mode": "rel",
+      "expected_kind": "analytic",
+      "actual_kind": "simulation",
+      "note": "Helmbold is for unswept wings; rough sanity check for swept ones",
+      "status": "pass",
+      "error": -0.0027844704457876818
+    },
+    {
+      "name": "aerobuildup: CL slope vs Helmbold lifting-line (AR 7.50)",
+      "expected": 0.0842511446675041,
+      "actual": 0.11737421096637296,
+      "unit": "1/deg",
+      "tol": 0.15,
+      "mode": "rel",
+      "expected_kind": "analytic",
+      "actual_kind": "simulation",
+      "note": "Helmbold is for unswept wings; rough sanity check for swept ones",
+      "status": "fail",
+      "error": 0.03312306629886887
+    },
+    {
+      "name": "max |CL vlm - CL aerobuildup|, |\u03b1|<=4\u00b0",
+      "expected": 0.08,
+      "actual": 0.12766152073279252,
+      "unit": "-",
+      "tol": null,
+      "mode": "max",
+      "expected_kind": "simulation",
+      "actual_kind": "simulation",
+      "note": "",
+      "status": "fail",
+      "error": 0.04766152073279252
+    },
+    {
+      "name": "fits print envelope",
+      "expected": null,
+      "actual": 900.0,
+      "unit": "mm",
+      "tol": null,
+      "mode": "rel",
+      "expected_kind": "analytic",
+      "actual_kind": "cad",
+      "note": "printer not set",
+      "status": "unknown",
+      "error": null
+    },
+    {
+      "name": "part mass vs budget",
+      "expected": null,
+      "actual": 1312.9,
+      "unit": "g",
+      "tol": null,
+      "mode": "max",
+      "expected_kind": "input_illustrative",
+      "actual_kind": "input_illustrative",
+      "note": "mass = CAD volume x density x fill fraction (not weighed)",
+      "status": "unknown",
+      "error": null
+    }
+  ]
+}

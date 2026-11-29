@@ -40,3 +40,10 @@ loop exports STEP for SolidWorks and accepts SolidWorks measurements as `referen
   with numpy. Used as the second solver; disagreement between the two is a check.
 
 Both are 2D panel / boundary-layer level tools. They are not CFD and not a wind tunnel.
+
+## Added 2026-11-29: wing planform (AeroSandbox)
+
+`wing_planform` part: ruled-loft CAD of tapered/swept wings or fins, and AeroSandbox VortexLatticeMethod
++ AeroBuildup for lift/drag/moment vs alpha. No external binary needed. AVL itself is not installed
+(MIT host blocked here); AeroSandbox's own VLM is used instead. Known limits are in `designs/LOG.md`
+(wing_v001): VLM has induced drag only; AeroBuildup is nonlinear near alpha = 0.

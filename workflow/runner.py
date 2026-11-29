@@ -130,7 +130,7 @@ def write_report(cfg, out: Path, geo, simc, conc, sim_sum, values, files, skippe
         "",
         "## 1. Geometry checks", "", *_table(geo), "",
         "## 2. Simulation", "",
-        f"Solvers run: {', '.join(sim_sum and [k for k in sim_sum if k != 'Re']) or 'none'}"
+        f"Solvers run: {', '.join(sim_sum and [k for k, v in sim_sum.items() if isinstance(v, dict)]) or 'none'}"
         + (f"; skipped (not installed): {', '.join(skipped)}" if skipped else ""), "",
         "```json", json.dumps(sim_sum, indent=2), "```", "",
         *_table(simc), "",
@@ -152,7 +152,7 @@ def update_log(cfg, geo, simc, conc, sim_sum, out: Path):
     fails = [f"  - FAIL: {c.name}: expected {_fmt(c.expected)}, got {_fmt(c.actual)} {c.unit}. {c.note}".rstrip()
              for c in allc if c.status == "fail"]
     unknown = [c.name for c in allc if c.status == "unknown"]
-    key = {k: v for k, v in sim_sum.items() if k != "Re"}
+    key = {k: v for k, v in sim_sum.items() if isinstance(v, dict)}
     auto = "\n".join([
         f"<!-- auto:{cfg['id']} start -->",
         f"- Run: {datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC}, config `{cfg['id']}.yaml`, "
