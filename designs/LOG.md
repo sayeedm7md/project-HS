@@ -55,3 +55,23 @@ the `design-iteration` skill) and are never overwritten.
 - Next config: decide by measurement, not by more simulation: print the 200 x 100 mm section and
   compare surface roughness / a simple tuft or wind test. Once the cruise speed is decided, run a
   Reynolds sweep (needs a list of speeds in `flight`, not built yet).
+
+## airfoil_v003
+
+<!-- auto:airfoil_v003 start -->
+- Run: 2026-11-29 20:48 UTC, config `airfoil_v003.yaml`, parent `airfoil_v002`, status `illustrative`
+- Changed: Tail fin section: NACA 0009, chord 80 mm, span 140 mm (the tail_fin sizes in config/params.yaml, illustrative). Thinner than 0012 for lower drag. Transition forced at 5% (printed surface), as v002. Geometry unchanged. Simulation only: forced transition at x/c = 0.05 on both sides (models a rough FDM surface or a trip strip) to test whether the steep, nonlinear CL-alpha near 0 deg seen in v001 (laminar separation at Re 1.6e5) goes away.
+- Checks: 19 pass, 0 fail, 2 unknown ([report](../results/airfoil_v003/report.md))
+- Numbers (simulation, Re 64972): xfoil: CLmax 0.8085, CDmin 0.02033, L/Dmax 24.0; neuralfoil: CLmax 0.8375, CDmin 0.02041, L/Dmax 24.5
+  - no failed checks
+  - unknown (limits not set): fits print envelope, part mass vs budget
+<!-- auto:airfoil_v003 end -->
+
+- What failed / what the loop missed: no check failed. Notes: (a) Re is only 65k at the placeholder
+  12 m/s, so both solvers are near the edge of where they are reliable; they still agree (CL max
+  0.81 vs 0.84, CDmin 0.0203 vs 0.0204). (b) CAD volume is 0.09 % above the analytic value, inside
+  the 0.1 % tolerance but close: thin sections with few points per side lose accuracy first.
+  (c) Fin mass 68 g is solid PLA, an upper bound; no mass budget set, so unknown.
+- Fix: none needed.
+- Next config: decide the fin by function, not the airfoil: size it from the control-vane/stability
+  model (sim/) once motor and duct are chosen, then rerun with that span and chord.
