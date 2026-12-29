@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project HS | LR1-A simulation replay</title>
+<style>
+:root{color-scheme:dark;background:#101921;color:#ebf2f5;font:16px system-ui;--muted:#a8bec9;--accent:#81dfc6;--line:#304754}
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:22px}h1{margin:5px 0 8px;font-size:clamp(30px,5vw,54px)}h2{font-size:22px;margin:0 0 12px}p{line-height:1.55}small,.muted{color:var(--muted)}section{border:1px solid var(--line);background:#16242e;border-radius:12px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}button,select{font:inherit;background:#213b48;color:inherit;border:1px solid #526a77;padding:8px;border-radius:6px}button{cursor:pointer}input{accent-color:var(--accent);width:min(100%,340px)}svg,canvas{width:100%;display:block}canvas{aspect-ratio:2/1}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.readout{font:600 16px ui-monospace,monospace;color:var(--accent);line-height:1.6}.table{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted)}a{color:var(--accent)}.neg{color:#ffb39e}.tag{color:var(--accent);font-size:13px;letter-spacing:.08em}@media(max-width:770px){.grid{grid-template-columns:1fr}}
+</style>
+<body>
+<header><div class="tag">PROJECT HS · LR1-A · OFFLINE DEMONSTRATION</div><h1>See the tail-sitter respond</h1><p class="muted">1 m body · 1.6 m wing · one 120 mm electric ducted fan. Estimated inputs and simplified simulations. No flight or bench measurements.</p></header>
+<section>
+<h2>Pitch response on a virtual bench rig</h2>
+<div class="controls"><button id="play" type="button">Play</button><label>Scenario <select id="scenario"></select></label><label>Time <input id="time" type="range" min="0" max="800" value="0"></label></div>
+<div class="grid"><div>
+<svg viewBox="0 0 340 230" aria-label="Side view of the LR1-A schematic rotating about the reference CG" role="img">
+<path d="M170 20v185 M55 115h230" stroke="#526a77" stroke-dasharray="5 6"/>
+<g id="body" transform="rotate(0 170 115)">
+<path d="M170 27 Q179 34 178 57 L178 169 L162 169 L162 57 Q161 34 170 27" fill="#81dfc6"/>
+<path d="M170 120 l78 34 -2 8 -76 -17 -76 17 -2 -8z" fill="#6e9eb8"/>
+<rect x="155" y="168" width="30" height="26" rx="3" fill="#d2ad6f"/>
+<path d="M153 197l-11 13m45-13 11 13" stroke="#d2ad6f" stroke-width="4"/>
+<circle cx="170" cy="115" r="4" fill="#101921"/>
+</g></svg>
+<div class="readout" id="values" aria-live="off"></div></div>
+<div><canvas id="chart" width="630" height="315" aria-label="Commanded and simulated pitch from zero through eight seconds"></canvas>
+<small>Mint · simulated pitch. Gold · command. Shaded · assumed gust moment from 5.00 to 5.35 s.</small>
+<p id="metrics"></p></div></div>
+<p class="muted">Pitch is measured from upright, positive clockwise in this view. A 10° command and a separate 8% thrust command run from 1 to 4 s. The pivot model holds translation fixed. Thrust is a separate lag response, and electrical load comes from an assumed thrust–power law and pack resistance. The demo contains no flight-controller firmware.</p>
+</section>
+<section>
+<h2>Transition trim points</h2>
+<label>Modeled steady solution <select id="trim"></select></label>
+<div class="grid"><svg viewBox="0 0 340 185" aria-label="Schematic of the selected trim angle" role="img"><path d="M42 100h251" stroke="#526a77" stroke-dasharray="5 5"/>
+<g id="trim-body"><path d="M170 23 Q180 30 178 43v95h-16V43q-2-13 8-20" fill="#81dfc6"/><path d="M170 104l55 22-3 8-52-13-52 13-3-8z" fill="#6e9eb8"/><rect x="155" y="138" width="30" height="20" fill="#d2ad6f"/></g></svg><div class="readout" id="trim-data"></div></div>
+<p class="muted">Each point is a separate force and moment solution at one airspeed. Multiple branches can exist at the same airspeed. This view jumps between solutions so it does not imply a flight path or interpolate through a stall.</p>
+</section>
+<section><h2>Mission energy</h2>
+<p class="muted">Assumed hot-day density 1.11 kg/m³, no wind, 110 s vertical allowance including transitions, 1 km outbound, 60 s hover, 1 km return, 20 W auxiliary, 80% usable pack energy and 20% reserve of usable energy. Switch sensitivity case to compare drag and cruise efficiency.</p>
+<label>Case <select id="energy-case"><option>central</option><option>pessimistic</option><option>optimistic</option></select></label>
+<div class="table"><table><thead><tr><th>Pack</th><th>Payload</th><th>Aircraft</th><th>Hover</th><th>Cruise</th><th>Thrust / weight</th><th>Above reserve</th></tr></thead><tbody id="energy"></tbody></table></div>
+</section>
+<section><h2>Layout and static stability</h2><p id="layout"></p><p class="muted">Stations are nose-relative. Packaging uses the original LR1-A1 pack envelope and is a one-dimensional check. The fan-off mesh sweep is an attached-flow stability estimate. Fan-on forces and exact hardware fit remain open.</p></section>
+<script>
+const data = /* EMBED_DATA */;
+const get = id => document.getElementById(id), f = (v,n=1) => v == null ? "—" : v.toFixed(n);
+const opt = (select,label,i) => select.add(new Option(label,i));
+data.runs.forEach((run,i)=>opt(get("scenario"),run.name,i));
+data.trim_points.forEach((row,i)=>opt(get("trim"),row.V+" m/s · "+row.theta_deg+"° above horizon · "+(row.accepted?"accepted":"rejected"),i));
+let active = false, last = 0, cursor = 0;
+function render() {
+ const run = data.runs[+get("scenario").value], row = run.rows[+get("time").value], q = run.metrics;
+ get("body").setAttribute("transform","rotate("+row.pitch+" 170 115)");
+ get("values").textContent = f(row.t,2)+" s · "+f(row.pitch,2)+"° lean · "+f(row.torque,2)+" N·m | "+f(row.thrust)+" N · "+f(row.power,0)+" W · "+f(row.voltage)+" V · "+f(row.current)+" A · "+f(row.wh,2)+" Wh";
+ get("metrics").textContent = "Pitch rise "+f(q.rise_s,2)+" s (10–90%), settling "+(q.settling_s==null?"outside the command window":f(q.settling_s,2)+" s")+" (±0.5°), overshoot "+f(q.overshoot_deg,2)+"°, gust peak "+f(q.gust_peak_deg,2)+"°. Halving timestep changed pitch by at most "+f(run.max_refinement_delta_deg,3)+"°.";
+ const c=get("chart").getContext("2d"), X=t=>45+t*70,Y=a=>245-a*15;
+ c.clearRect(0,0,630,315);
+ c.fillStyle="#33404a";c.fillRect(X(5),32,X(5.35)-X(5),275);
+ c.font="14px system-ui";c.fillStyle="#adc2cb";
+ for (let t=0;t<=8;t++) {c.fillText(t+" s",X(t)-8,310);}
+ for (let a=-3;a<=12;a+=3){c.strokeStyle="#304754";c.beginPath();c.moveTo(45,Y(a));c.lineTo(608,Y(a));c.stroke();c.fillText(a+"°",6,Y(a)+4);}
+ for (const [key,color] of [["command","#d2ad6f"],["pitch","#81dfc6"]]){
+ c.strokeStyle=color;c.lineWidth=2;c.beginPath();run.rows.forEach((r,i)=>i?c.lineTo(X(r.t),Y(r[key])):c.moveTo(X(r.t),Y(r[key])));c.stroke();}
+ c.strokeStyle="#e9f1f5";c.beginPath();c.moveTo(X(row.t),32);c.lineTo(X(row.t),290);c.stroke();
+}
+function loop(t){if(!active)return;cursor=Math.min(800,cursor+(last?(t-last)/10:0));last=t;get("time").value=Math.floor(cursor);render();if(cursor<800)requestAnimationFrame(loop);else{active=false;get("play").textContent="Replay";}}
+get("play").onclick=()=>{active=!active;get("play").textContent=active?"Pause":"Play";if(active){if(cursor>=800)cursor=0;last=0;requestAnimationFrame(loop);}};
+get("time").oninput=()=>{cursor=+get("time").value;render();};get("scenario").onchange=render;
+function trim(){const row=data.trim_points[+get("trim").value];get("trim-body").setAttribute("transform","rotate("+(90-row.theta_deg)+" 170 100)");get("trim-data").textContent=f(90-row.theta_deg,2)+"° lean from vertical · "+f(row.T_N,2)+" N · "+f(row.vane_use*100,0)+"% estimated vane authority · "+row.wing_regime+(row.accepted?"":" · "+row.rejected_because.join(", "));}
+get("trim").onchange=trim;
+function energy(){const target=get("energy");target.replaceChildren();for(const r of data.mission.filter(r=>r.case===get("energy-case").value)){const tr=target.insertRow();for(const v of [r.pack,r.payload_g+" g",f(r.aircraft_kg,3)+" kg",r.hover_w+" W",f(r.cruise_w)+" W",f(r.thrust_to_weight,2),f(r.above_reserve_wh,2)+" Wh"])tr.insertCell().textContent=v;if(r.above_reserve_wh<0)tr.lastChild.className="neg";}}
+get("energy-case").onchange=energy;
+const mesh=data.stability.mesh.map(r=>r.x_np*1000), pack=data.packaging.payload_100g;
+get("layout").textContent="CG target "+f(data.packaging.cg_target_m*1000,0)+" mm. Battery span "+pack.battery_m.map(x=>f(x*1000)).join("–")+" mm. Mesh sweep neutral point "+f(Math.min(...mesh),2)+"–"+f(Math.max(...mesh),2)+" mm for the uncorrected ring-and-fin model.";
+render();trim();energy();
+</script></body></html>

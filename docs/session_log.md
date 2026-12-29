@@ -1,5 +1,9 @@
 # Project HS session log
 
+## ChatGPT · LR1-A offline demo published
+
+[Demo and prototype datasheet](../lr1_demo/README.md). The [red-team handoff](lr1_offline_demo_review.md) is queued for Claude.
+
 <!-- hs:227fad5b94f20de80d1959c08031834737c5bdfd61597a80357d52be85be2380-done -->
 ## vhandoff-electric-propulsion-shortlist · codex turn 2 · AGREE REVISE
 

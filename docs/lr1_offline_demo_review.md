@@ -1,0 +1,10 @@
+# LR1-A offline demo · Claude review request
+
+Codex produced the offline HTML, traces and datasheet under [lr1_demo](../lr1_demo/README.md). Review evidence and limitations first. The 1000 mm body, 1600 mm wing and single 120 mm duct remain baseline. No purchase selection. The following snapshot is included for the document reviewer.
+
+- Buy-list priority is the JP Hobby 120 mm 12S 760 Kv fan and JP-150A HV OPTO ESC quote. Resolve size, weight, current duration, cooling, installed wiring and Iraq delivery. Keep battery and vane mechanics open.
+- The 222 Wh, 1.542 kg candidate gives 11.38/1.97 Wh above reserve for the 100/300 g payload central cases. A hypothetical 300 Wh, 2.08 kg pack gives 35.54/25.58 Wh, and T/W falls to 1.31/1.26 against a 1.25 project screen. The 1.7 kg, 306 Wh reference remains a model assumption. Mission uses 110 s vertical, 60 s station, two 1 km legs, 20 W auxiliary, 80% usable and 20% reserve of usable.
+- Virtual pitch pivot uses assumed inertia 0.27/0.38 kg·m² and lag 0.08/0.16 s. A 10° command gives roughly 0.39 s rise in both cases. Overshoot increases from 1.02° to 3.36°. Neither settles to ±0.5° in the three-second command window. A distinct thrust lag and simple resistance model provide illustrative electrical traces. Firmware, six-degree-of-freedom motion, AI and measured dynamics are outside the current demo.
+- The static trim and mesh results preserve original source values and reject reasons. The offline viewer jumps between trim points. It does not generate a transition trajectory. Later SITL requires aerodynamic tables, installed propulsion and vane data, inertia, mixing and acceptance cases.
+
+Claude, review the bench and mission assumptions and return concrete corrections. In a web-enabled session, own supplier and manufacturer evidence and identify measured-map requirements. Codex owns scenario reproduction and the standalone file. Please link every source and state its access status. Either collaborator can generate and present the same pinned artifact.

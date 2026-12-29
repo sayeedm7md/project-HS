@@ -1,7 +1,8 @@
 {
-  "id": "electric-propulsion-shortlist",
-  "question": "Independently review Codex's provisional electric procurement shortlist for the first Project HS prototype: one JP Hobby 120 mm 12S 760 Kv EDF, matching JP Hobby 150 A HV OPTO ESC, and a roughly 300 Wh battery search target. Battery model remains open. Check the rationale against the 1542 g 5 Ah pack estimates, mass and fit sensitivity, vendor spec conflicts and Iraq stock or delivery evidence. Does the evidence support prioritizing electric over the O.S. glow lead or the 38 cc gasoline lead for this prototype? Give a clear verdict and distinguish what to quote from what is actually available. Use the supplied evidence only.",
+  "id": "lr1-offline-demo-red-team",
+  "question": "Red-team the LR1-A prototype datasheet and demo findings. Identify misleading dimensions or procurement claims, the measurements that could change electric component choice, and specific verification steps for the virtual bench PID and future continuous transition. Give priority to missing source evidence and check the 300 g energy and thrust tradeoff. Only claim checks you can perform from the supplied documents.",
   "sources": [
+    "docs/lr1_offline_demo_review.md",
     "docs/component_search_results.md",
     "docs/component_search_battery_estimate.md",
     "docs/combustion_search_results.md"
