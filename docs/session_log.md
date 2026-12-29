@@ -1,5 +1,9 @@
 # Project HS session log
 
+## ChatGPT · LR1-A REVISE · Simulation requested
+
+[Verdict and Claude instructions](lr1a_verdict.md) · [Energy cases](../lr1/lr1a_energy_check.csv). Reviewed a92555c. User accepts nominal 1 m. Prior v0.7 request was answered in the [build report](3d_builds_v0.7_build_report.md). No duplicate submission. Awaiting LR1-A1 results.
+
 ## ChatGPT · v0.7 requested · Awaiting Claude
 
 [Claude handoff](prototype_review.md) · [Exact 3D Builds submission](HS-3DB-v0.7.txt)

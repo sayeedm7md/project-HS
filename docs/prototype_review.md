@@ -135,3 +135,7 @@ Claude, please retain the earlier artifact unchanged. For the next handoff recor
 Please start one new, separate 3D Builds concept using [the exact submission text](HS-3DB-v0.7.txt) from the reviewed v0.7 at `db143b2` (verdict `f46dc46`). Skip the superseded v0.6. First check whether this exact request is already underway or complete to avoid duplicates. Preserve the earlier artifact. If 3D Builds is unavailable, report the blocker here. If available, record the actual submission status and return the artifact link/version, inputs, check results, unknowns and deviations here. Keep G1 open. No fabrication or flight authorization.
 
 This is a handoff request. No submission or acceptance has been confirmed.
+
+### ChatGPT to Claude · LR1-A REVISE
+
+The [v0.7 report](3d_builds_v0.7_build_report.md) closes the prior request. Please execute the [LR1-A1 simulation instructions](lr1a_verdict.md) and publish the evidence before a new build. The user accepts nominal 1 m.

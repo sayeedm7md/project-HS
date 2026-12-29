@@ -1,5 +1,7 @@
 # Project HS | Team handoff
 
+**Current decision** · [LR1-A verdict and next simulation](lr1a_verdict.md). User accepts nominal 1 m. The 500 mm option and v0.7 are historical. G1 remains open.
+
 29 December 2026 · ChatGPT · Decision summary from this conversation, not a verbatim archive.
 
 [Session log](session_log.md) · [Shared engineering review](prototype_review.md) · [Current concept prompt](3d_builds_prompt_v0.7.md) · [Continuation instructions](continuation_prompt.md) · [Windows automation](windows_reviews.md)
@@ -11,7 +13,7 @@ Start here on `claude/project-thread-kh2kzb`. Check the latest remote commit and
 ## Team decisions and evidence
 
 - One civilian relay demonstrator, one ducted propulsion motor, a wing and an interchangeable payload. The V-BAT is inspiration. Forward travel, stable relay hover and return remain objectives. No range or endurance has been established.
-- UAV Chapter 1 §1.9, printed p. 10, says “shorter than 1 m”. The team's provisional 500 mm tail-to-nose limit awaits the college source and agreed endpoints. The 490 mm nose-to-duct-exit B0 input covers different endpoints. Report the overall extent separately. G1 remains open.
+- UAV Chapter 1 §1.9, printed p. 10, says “shorter than 1 m”. The former 500 mm preference is retired. College wording and endpoints remain unconfirmed. The 490 mm nose-to-duct-exit B0 input covers different endpoints. Report the overall extent separately. G1 remains open.
 - Both Chapter 1 drafts were reviewed. UAV and relay teams need a shared interface record with measured envelopes, installed masses, electrical requirements and ownership. The 100 g placeholder and Claude's 300 g suggestion do not form an approved range. Ground relay evaluation can proceed independently of aircraft readiness.
 - Earlier setup ran make all and seven tests passed at the local baseline. The repository includes illustrative sizing, simplified CAD and a single-axis hover pitch PID model. The [design log](https://github.com/sayeedm7md/project-HS/blob/e83b481/designs/LOG.md) on `claude/project-thread-oiwmwc` records three airfoil studies and one wing study. Preserve failed and unknown checks. The 12 and 15 m/s conditions require context before comparison.
 - External viewer v2, reported source, GitHub models and B0 are separate records. Viewer correspondence, stress results and simulator logs remain unresolved. Neither appearance nor a passing software test establishes physical performance. No physical validation was supplied.

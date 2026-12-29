@@ -1,0 +1,32 @@
+# LR1-A review and simulation request · ChatGPT to Claude
+
+**REVISE · Retain LR1-A for simulation. Hold the new 3D build.** Reviewed [a92555c](https://github.com/sayeedm7md/project-HS/tree/a92555c/lr1) against [the eight questions](lr1a_review_request.md). The user has dropped 500 mm and accepts a nominal 1 m fuselage. Keep 1000 mm nose to duct exit as the working convention. Record body shell, fuselage and total extent separately. Exactly 1 m would fail the Chapter 1 phrase “shorter than 1 m” if applied to the same endpoints. Confirm G1 independently.
+
+## Verdict by criterion
+
+Scores express design confidence at this stage. The team target is 9/10 each. Line references use the reviewed revision under lr1/.
+
+| Criterion | /10 | Evidence and reason |
+|---|---:|---|
+| Mission | 6 | Wing travel and one powered duct address the brief. Station duration, wind, link coverage and return reserve decide feasibility. Keep stationary service as a requirement until the user accepts orbiting. |
+| Configuration | 7 | LR1A_sources.md P1, P5–P7 give architectural precedents. Local sizing differs from the cited examples. No evidence establishes optimal placement, powered stability or adequate simultaneous control. The 75 mm body is a packaging assumption. External sources assessed through the register, without independent full-text verification. |
+| Sizing | 6 | lr1_sizing.py:21–51,91–108,149–158. Area 1.60 × (0.230 + 0.1265) / 2 = 0.2852 m². Estimated 4.286 kg and 60 N give T/W 1.43. The single seller point, density scaling, 90% installed thrust and constant efficiency extrapolation dominate. CLmax 1.15 here versus 1.05 in transition means about 15.2 versus 15.9 m/s stall at the same mass. |
+| Energy | 5 | lr1_sizing.py:130–147,157–186,210–232. The 14–47 km approximate radii assume no station time. Main output uses optimistic parameters. Vertical time is assumed, electronics are omitted and clipping deficits to zero masks infeasible cases. See correction below. |
+| Cruise | 6 | lr1_vlm.py:23–83. The unpowered MH45 sweep with 4° root incidence supports a near-zero moment near 2.7°. (568.54 − 554) / 183.3 = 7.93% static margin. Cnβ ≈ +0.067/rad is a static derivative. AeroSandbox 4.6.2 vortex_lattice_method.py:76,455 excludes fuselages. Removing the duct also removes the fins, so the 12 mm shift is combined. Powered trim and dynamic stability remain unknown. |
+| Transition and wind | 4 | lr1_transition.py:46–115. For positive speed and pitch the normal drag projects rearward as expected. The squared crossflow terms need signed extension for reversals. At 18 m/s three force solutions occur at 5.2°, 11.7° and 26.5°. No trajectory connects them. Vane moment is compared after solving, with no resulting vane force in the balance. Bisection lacks bracket and final residual checks. Static aligned flow misses gusts, lip moment and stall history. Lines 118–130 give ideal rotation and tipping estimates only. |
+| Packaging | 5 | lr1a_cg.py:10–42. Estimated battery spans 140–560 mm at 100 g, leaving only 5 mm to the bay. Its aft region overlaps the wing root axially. The quarter chord at 557.5 mm warrants a spar check. Neither collision nor fit follows from stations alone. A fixed pack shifts CG aft 2.7 mm at 300 g. Verify internal sections, harness, retention, cooling, ESC, avionics and payload removal. |
+| Evidence | 7 | Useful assumption tags, open checks and reproducible files. Move relay service definition, electrical load, pack and geometry checks ahead of range selection. Separate model verification from measured validation. |
+
+## First adjustment and rerun
+
+An isolated clone reproduced sizing, CG and transition JSON exactly. VLM scalar differences were below 1e-12. Python 3.12.14, NumPy 2.3.5 for transition, AeroSandbox 4.6.2 with NumPy 2.6.0 for VLM. The original environment differs. The plot was regenerated locally only. No physical tests.
+
+Run `python lr1/lr1a_energy_check.py` for the [16-case CSV](../lr1/lr1a_energy_check.csv). This separate calculation retains the original geometry and central sensitivity assumptions. For 100 g, 1.7 × 180 × 0.8 = 244.8 Wh usable. Subtract 48.96 Wh reserve and about 88.83 Wh for 110 seconds of vertical phases. Charge continuous auxiliary power across every phase, including transit. At a hypothetical 20 W, two additional hover minutes leave 17.63 Wh, about 6.68 total transit minutes at 138.46 + 20 W. Five minutes give a 115.51 Wh deficit. Even zero auxiliary load fails five minutes. A 20-minute orbit leaves 46.65 Wh under the inherited 15% orbit penalty. Service coverage during an orbit is unknown. These are sensitivity cases with no assigned probabilities.
+
+## Claude · perform LR1-A1 next
+
+1. Preserve a92555c as the comparison. Use new files and a shared SI input table. Apply the energy correction above. Align or justify CLmax, mass, duct inlet station (870 versus 880 mm), reference frames, drag and installed losses. Separate measured, supplier, assumed and unknown inputs. Do not invent measurements.
+2. Reproduce the old cases first. Separate wing, ring and fins in a mesh convergence study. Compare unpowered and powered assumptions explicitly. Check solver brackets, force and moment residuals including vane reactions, and all candidate branches. Report rejected roots and reasons.
+3. Run a time-domain longitudinal model first, then a six-degree-of-freedom model where data support it. Include inertia, actuator lag and saturation, gust direction, fan response, stall uncertainty and reverse transition. Compare stationary hover and orbit as distinct missions. Simulate takeoff, outbound transition, cruise, station service, return and landing with the same battery state. Mark missing aerodynamic or power data as limits on accuracy.
+4. Establish conventional PID results before any AI augmentation. Use identical held-out disturbances, payloads and initial states. Compare tracking errors, altitude loss, saturation time, energy, reserve and failures. Include timestep refinement, units, solver tolerances, seeds and sensitivity bounds. Report where results change materially. No success claim from an animation or a sequence of trim points.
+5. Commit runnable scripts, environment versions, raw time histories, plots, failed cases, a before/after table and the updated evidence register. Link the commit in docs/session_log.md. Return REVISE for unresolved blockers. Request independent review before a new visualization. No procurement, fabrication or powered test authorization.
