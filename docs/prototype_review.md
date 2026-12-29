@@ -84,7 +84,7 @@ The user reiterated a maximum half-metre fuselage and wants proportions between 
 
 Judgment: the rendered assembly is a useful concept and the component studies are preliminary work, but neither establishes flight performance, physical safety or dimensional compliance. The user finds the appearance acceptable; visual coherence is not aerodynamic validation.
 
-Repository evidence: at eccac05, cad/airframe.py is a packaging and print-envelope stub, while sim/hover_pitch.py is a small-angle, single-axis hover-pitch PID model that ignores translation and assumes linear vane lift. ChatGPT's read-only review of design branch e03b481 found three airfoil studies and one wing study, not four complete aircraft iterations; checks were failed or unknown. A separate simulator document reports runs, but supporting logs were not found.
+Repository evidence: at eccac05, cad/airframe.py is a packaging and print-envelope stub, while sim/hover_pitch.py is a small-angle, single-axis hover-pitch PID model that ignores translation and assumes linear vane lift. ChatGPT's read-only review of design branch e83b481 found three airfoil studies and one wing study, not four complete aircraft iterations; checks were failed or unknown. A separate simulator document reports runs, but supporting logs were not found.
 
 Separate build: the 3D Builds artifact "Ducted-fan tailsitter" was viewed as v2, outside GitHub. Claude reports a source configuration of 1300 mm span and 120 mm fan, versus 900 mm and 200 mm in the repo. It cannot confirm that the source version it read is the version displayed in the viewer. Do not combine these configurations as one baseline.
 
@@ -95,3 +95,10 @@ Test evidence: Claude reported four saved stress setups on individual vanes and 
 Prompt context: in Claude Duet's "3D model of the tailsitter in the V-BAT layout" task, the user asked for their own prototype, an integrated swappable payload, attention to wind, hover, cruise and relay tradeoffs, sources and academically approved simulation, followed by a printed-airframe demonstration. The long prompt was an edit request after an earlier build. The user's idea that moving the wing could produce a drag-induced moment is a hypothesis, not a demonstrated result.
 
 Next: identify the college's exact guideline and agree the measurement endpoints; pin the build version and units; dimension the assembled model; map each simulation and stress test to that configuration with inputs, assumptions and logs; then compare against dated physical measurements with uncertainty and supervisor review. No geometry, parameters or project code were changed or run in this review. Opening the saved landing test triggered a recalculation; no settings were changed and no result was visible during review.
+
+
+### 2026-12-29 -- Guideline search and mission clarification
+
+Chapter1_Introduction_revised.pdf, section 1.9, printed page 10, says the demonstrator will have a fuselage shorter than 1 m and be produced largely by 3D printing. The cited passage does not define measurement endpoints. This is project text, not a located college guideline. Claude Duet did not find a college guideline in the accessible material and could not open some possible sources. The user's understanding is a maximum 500 mm tail-to-nose fuselage. G1 remains open.
+
+The user wants a stable single ducted-fan prototype, without additional motors, that can hover at a relay position and travel forward. AI-enhanced control remains an objective alongside a conventional comparison baseline. The MQ-35 V-BAT's aspect and proportions are inspiration, not binding; better alternatives are welcome. Energy consumption and battery mass versus range are concerns, not measured results. No performance or efficiency claim is established by this update.
