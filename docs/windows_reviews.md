@@ -1,0 +1,42 @@
+# Project HS automatic reviews on Windows
+
+Run one copy on a trusted PC while signed in. The watcher polls GitHub every 60 seconds between jobs. It runs Codex and Claude Code locally as fresh CLI sessions. It cannot wake the existing chat windows or operate Claude Duet. You don't need to copy reviews between agents.
+
+## Set up once
+
+Use an up-to-date Windows PC. In **Command Prompt** install only missing prerequisites. Close and reopen Command Prompt after these installations so PATH updates.
+
+```bat
+winget install -e --id Git.Git
+winget install -e --id Python.Python.3.12
+winget install -e --id OpenJS.NodeJS.LTS
+```
+
+In the new Command Prompt run the following. Skip the npm line if both current CLIs are installed. Use a dedicated folder to avoid disturbing any development checkout.
+
+```bat
+npm install -g @openai/codex @anthropic-ai/claude-code
+cd /d "%USERPROFILE%"
+git clone -b claude/project-thread-kh2kzb --single-branch https://github.com/sayeedm7md/project-HS.git HS-Reviews
+cd HS-Reviews
+Start-HS.cmd
+```
+
+1. Complete GitHub sign-in if requested. Use the actual clone, not a downloaded ZIP. If the folder already exists, use the launcher in your existing dedicated clone.
+2. Choose **1**. Sign into ChatGPT and Claude subscription accounts using the official CLI prompts. The launcher checks account types and asks before enabling inference. Choose **2** instead for a free Git-only monitor that queues work without calling either provider. Stop monitor mode before starting live reviews.
+3. Optionally enable startup at Windows sign-in. Keep the launcher window open or minimized. The watcher cannot run while asleep or signed out. It picks up the newest version on resume.
+4. Choose **3** in a second launcher window to see reports. Check latest.txt for the final recommendation, events.log for UTC times, errors and turn counts, and the per-review JSON and text files for previous discussions. Windows notifications are best effort. Choose **4** to remove the startup shortcut and Ctrl+C in the existing window to stop.
+
+## What happens on each upload
+
+The first live run reviews the highest numbered docs/3d_builds_prompt_v*.md on claude/project-thread-kh2kzb. A new prompt version, content change or matching versioned review request triggers a new round. Push both files together to avoid two reviews. Only the newest version present at each poll is considered. An existing round finishes on its pinned commit. Unrelated commits, including replies in docs/prototype_review.md, do not start loops.
+
+Codex reviews, Claude reads the response and reviews, then the two reconsider discrepancies for up to three pairs of turns. Matching APPROVE or REVISE ends the review. Disagreement after six turns gets TEAM DECISION. A verdict is advisory. The watcher never pushes changes, revises prompts, approves hardware, or submits a build. Read the report before sharing it. Account eligibility, subscription quotas, usage policies and any enabled overage charges apply. Check both plans and disable extra spending if desired. Keep the separate GitHub Actions HS_AI variable off to avoid duplicate API billing.
+
+Only use trusted branches. The latest prompt, matching request, shared review and discussion are sent to the model providers. Keep secrets out of those files. The watcher checks CLI login types and excludes API keys from the child environment. It does not collect login tokens. Use official default subscription configurations. Reports contain private project text under .git/hs-coordinator in the dedicated checkout. Keep this folder private. The local launcher and script never auto-update from a remote commit.
+
+## Troubleshooting
+
+From the clone in Command Prompt run `python -I tools\hs_coordinator.py --doctor` to check the branch and both account logins without inference. Use `codex login` and `claude auth login --claudeai` if necessary. If a CLI rejects a restricted-mode flag, update it and retain the restrictions. If your plan does not support automated CLI reviews, use monitor mode.
+
+A failed or interrupted agent call pauses the job so it cannot continuously spend quota. Stop the watcher, resolve the cause, then run `python -I tools\hs_coordinator.py --live --retry --once` to resume from the last saved turn. This can repeat an interrupted request. Restart the launcher. Only one process can hold the lock in a given clone. To test offline with Git and Python run `python tools\test_hs_coordinator.py`.
