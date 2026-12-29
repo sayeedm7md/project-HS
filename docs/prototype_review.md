@@ -74,3 +74,8 @@ The user clarified that the MQ-35 V-BAT is an inspiration for the prototype, not
 ### 2026-12-29 -- User clarification on control scope
 
 The user described the scope as one prototype and wants AI-enhanced control, not just PID, to improve stability and control without a large budget increase. The user envisages awareness of data and sensor signals to make small decisions and smart adjustments, and cited limited capacity for tuning. The specific mechanism and budget baseline remain open; improvements and cost impact are not yet demonstrated. No design parameters were changed.
+
+
+### 2026-12-29 -- User clarification on proportions
+
+The user reiterated a maximum half-metre fuselage and wants proportions between parts, including fuselage length to wingspan, taken from the MQ-35 V-BAT rather than guessed. This is a reference for the prototype, not a request to copy the aircraft. Specific ratios, sources and applicability at prototype scale remain to be checked; no design parameters were changed.
