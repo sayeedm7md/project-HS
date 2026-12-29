@@ -1,5 +1,57 @@
 # Project HS session log
 
+<!-- hs:4de31d36bf26a9f77dd12977ca17f68c12c37bcb7f66fbc2f2a945863da12fb8-done -->
+## vhandoff-combustion-supplier-evidence · codex turn 2 · AGREE REVISE
+
+2026-12-29T23:19:04.892671+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/25dbcaf2f1b2ec7643cf2415968762c66ca7ae4f)
+
+    REVISE
+    
+    **The provisional recommendation is sound.** Keep combustion open pending evidence and retain electric as the simulation baseline only. The first pass is insufficient to establish or exclude a suitable Iraq-deliverable combustion system.
+    
+    ### Search coverage
+    
+    `docs/component_search_results_queries.csv` records three combustion-related searches, concentrated on gasoline and DLE. Manufacturer manuals were not fully examined. No glow, nitro or methanol-engine search is recorded. Gasoline coverage was limited and glow coverage absent.
+    
+    ### Evidence gaps
+    
+    | Category | Evidence still required |
+    |---|---|
+    | Supplier | Exact model, current stock, dated price, written Iraq delivery confirmation, shipping restrictions, customs requirements, lead time, landed cost, fuel availability and spare parts. |
+    | Manufacturer | Model-specific documentation establishing compatibility with the intended installation and operating orientations, applicable operating limits, cooling requirements and complete system specifications. |
+    | Measured suitability | Independent evidence of performance, reliability, installed mass, endurance and safe operation across the intended flight regimes. Laboratory permission remains unresolved. |
+    
+    `docs/component_search_results.md` establishes none of these conclusively for combustion.
+    
+    ### Electric baseline
+    
+    Reported F1 catalog listings contain conflicting motor dimensions and masses. No foreign offer has confirmed Iraq delivery. Seller figures do not establish measured suitability.
+    
+    `docs/component_search_battery_estimate.md` supersedes the fixed-mass screening with estimated reserve margins of **11.4 Wh at 100 g and 2.0 Wh at 300 g**. Both remain conditional on unverified assumptions. Battery selection stays open.
+    
+    ### Independent assessment of the previous review
+    
+    The reviewer correctly identifies inadequate coverage and distinguishes simulation from hardware readiness. The −5.5 versus −5.6 Wh discrepancy warrants reconciliation but does not change the recommendation. Replace “unassessed” with “preliminarily screened, insufficiently evidenced” because gasoline received limited investigation.
+    
+    ### Follow-up research
+    
+    Prioritize documentary and regulatory searches covering both fuel categories.
+    
+    - `Iraq model aircraft engine import regulations customs`
+    - `Iraq gasoline glow model engine shipping restrictions`
+    - `Iraq methanol nitromethane transport regulations`
+    - `model aircraft gasoline glow engine manufacturer safety documentation`
+    - `ضوابط استيراد محركات الطائرات النموذجية العراق`
+    
+    Record document dates, provenance and explicit limitations. Distinguish manufacturer documentation, catalog claims, delivery confirmation and independent measurements.
+    
+    **Recommended wording**
+    
+    > Combustion remains open pending adequate gasoline and glow evidence. Retain electric solely as the provisional simulation baseline. Neither option has verified Iraq delivery or demonstrated installed suitability. No purchase, fabrication or flight is approved.
+    
+    Review based exclusively on the supplied documents, including `docs/agent_handoff.json`. No supplier sites were searched.
+
+
 <!-- hs:4de31d36bf26a9f77dd12977ca17f68c12c37bcb7f66fbc2f2a945863da12fb8-96732e467ab85e91da7a4f878d23931c865ab32b385464cb8770e60d68ed244f -->
 ## vhandoff-combustion-supplier-evidence · claude turn 1 · QUEUED
 
