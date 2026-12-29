@@ -1,0 +1,192 @@
+{
+ "corridor": [
+  {
+   "V": 0,
+   "theta_deg": 90.0,
+   "T_N": 42.1,
+   "T_over_Tmax": 0.7,
+   "M_aero_Nm": 0.0,
+   "vane_cap_Nm": 5.05,
+   "vane_use": 0.0
+  },
+  {
+   "V": 2,
+   "theta_deg": 87.0,
+   "T_N": 42.1,
+   "T_over_Tmax": 0.7,
+   "M_aero_Nm": -0.45,
+   "vane_cap_Nm": 5.06,
+   "vane_use": 0.09
+  },
+  {
+   "V": 4,
+   "theta_deg": 81.5,
+   "T_N": 41.8,
+   "T_over_Tmax": 0.7,
+   "M_aero_Nm": -0.94,
+   "vane_cap_Nm": 5.07,
+   "vane_use": 0.19
+  },
+  {
+   "V": 6,
+   "theta_deg": 73.8,
+   "T_N": 40.9,
+   "T_over_Tmax": 0.68,
+   "M_aero_Nm": -1.45,
+   "vane_cap_Nm": 5.04,
+   "vane_use": 0.29
+  },
+  {
+   "V": 8,
+   "theta_deg": 64.6,
+   "T_N": 38.8,
+   "T_over_Tmax": 0.65,
+   "M_aero_Nm": -1.9,
+   "vane_cap_Nm": 4.93,
+   "vane_use": 0.39
+  },
+  {
+   "V": 10,
+   "theta_deg": 55.1,
+   "T_N": 35.7,
+   "T_over_Tmax": 0.6,
+   "M_aero_Nm": -2.25,
+   "vane_cap_Nm": 4.72,
+   "vane_use": 0.48
+  },
+  {
+   "V": 12,
+   "theta_deg": 46.2,
+   "T_N": 32.0,
+   "T_over_Tmax": 0.53,
+   "M_aero_Nm": -2.46,
+   "vane_cap_Nm": 4.44,
+   "vane_use": 0.55
+  },
+  {
+   "V": 14,
+   "theta_deg": 38.4,
+   "T_N": 28.1,
+   "T_over_Tmax": 0.47,
+   "M_aero_Nm": -2.57,
+   "vane_cap_Nm": 4.15,
+   "vane_use": 0.62
+  },
+  {
+   "V": 16,
+   "theta_deg": 7.5,
+   "T_N": 2.3,
+   "T_over_Tmax": 0.04,
+   "M_aero_Nm": -0.29,
+   "vane_cap_Nm": 0.76,
+   "vane_use": 0.38
+  },
+  {
+   "V": 16,
+   "theta_deg": 8.5,
+   "T_N": 2.5,
+   "T_over_Tmax": 0.04,
+   "M_aero_Nm": -0.39,
+   "vane_cap_Nm": 0.79,
+   "vane_use": 0.5
+  },
+  {
+   "V": 16,
+   "theta_deg": 31.9,
+   "T_N": 24.5,
+   "T_over_Tmax": 0.41,
+   "M_aero_Nm": -2.6,
+   "vane_cap_Nm": 3.87,
+   "vane_use": 0.67
+  },
+  {
+   "V": 18,
+   "theta_deg": 5.2,
+   "T_N": 2.1,
+   "T_over_Tmax": 0.03,
+   "M_aero_Nm": -0.26,
+   "vane_cap_Nm": 0.8,
+   "vane_use": 0.32
+  },
+  {
+   "V": 18,
+   "theta_deg": 11.7,
+   "T_N": 4.1,
+   "T_over_Tmax": 0.07,
+   "M_aero_Nm": -1.01,
+   "vane_cap_Nm": 1.15,
+   "vane_use": 0.88
+  },
+  {
+   "V": 18,
+   "theta_deg": 26.5,
+   "T_N": 21.4,
+   "T_over_Tmax": 0.36,
+   "M_aero_Nm": -2.59,
+   "vane_cap_Nm": 3.63,
+   "vane_use": 0.71
+  },
+  {
+   "V": 20,
+   "theta_deg": 3.5,
+   "T_N": 1.9,
+   "T_over_Tmax": 0.03,
+   "M_aero_Nm": -0.23,
+   "vane_cap_Nm": 0.88,
+   "vane_use": 0.26
+  },
+  {
+   "V": 20,
+   "theta_deg": 14.5,
+   "T_N": 7.6,
+   "T_over_Tmax": 0.13,
+   "M_aero_Nm": -1.64,
+   "vane_cap_Nm": 1.82,
+   "vane_use": 0.9
+  },
+  {
+   "V": 20,
+   "theta_deg": 22.1,
+   "T_N": 18.8,
+   "T_over_Tmax": 0.31,
+   "M_aero_Nm": -2.55,
+   "vane_cap_Nm": 3.44,
+   "vane_use": 0.74
+  },
+  {
+   "V": 22,
+   "theta_deg": 2.2,
+   "T_N": 1.9,
+   "T_over_Tmax": 0.03,
+   "M_aero_Nm": -0.2,
+   "vane_cap_Nm": 0.97,
+   "vane_use": 0.21
+  },
+  {
+   "V": 22,
+   "theta_deg": 17.4,
+   "T_N": 14.5,
+   "T_over_Tmax": 0.24,
+   "M_aero_Nm": -2.35,
+   "vane_cap_Nm": 2.99,
+   "vane_use": 0.78
+  },
+  {
+   "V": 22,
+   "theta_deg": 18.5,
+   "T_N": 16.6,
+   "T_over_Tmax": 0.28,
+   "M_aero_Nm": -2.5,
+   "vane_cap_Nm": 3.3,
+   "vane_use": 0.76
+  }
+ ],
+ "hover": {
+  "Ixx": 0.0802,
+  "vane_roll_torque_Nm": 1.076,
+  "roll_acc_rad_s2": 6.7,
+  "t_90deg_bang_bang_s": 0.97,
+  "t_90deg_at_30deg_per_s": 3.0,
+  "ground_tipover_wind_ms_face_on": 7.3
+ }
+}

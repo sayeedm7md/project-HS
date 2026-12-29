@@ -1,0 +1,66 @@
+
+== LR1-A (1.0 m)  fan EDF120  mass 4.286 kg  S 0.2852 m2  AR 8.98
+   T/W 1.43 (needs 1.25: True)  hover 2643 W, 60 A, 7.8C
+   best-range V 21.5 m/s  CL 0.574  L/D 15.829  P 106 W  eta_p 0.83
+   Vs 15.2  end of transition 19.0 m/s  hover/cruise power x25.0
+   energy usable 272 Wh, vertical 89, reserve 54, cruise 129
+   still-air range 94.1 km, radius 47.1 km
+   loiter [{'time_on_station_min': 0, 'radius_km': 47.1}, {'time_on_station_min': 10, 'radius_km': 39.7}, {'time_on_station_min': 20, 'radius_km': 32.2}, {'time_on_station_min': 30, 'radius_km': 24.8}]
+   hover  [{'time_hovering_on_station_min': 0, 'radius_km': 47.1}, {'time_hovering_on_station_min': 2, 'radius_km': 14.9}, {'time_hovering_on_station_min': 5, 'radius_km': 0.0}]
+
+== LR1-A (1.0 m) 300 g relay  fan EDF120  mass 4.486 kg  S 0.2852 m2  AR 8.98
+   T/W 1.36 (needs 1.25: True)  hover 2830 W, 64 A, 8.3C
+   best-range V 22.0 m/s  CL 0.574  L/D 15.86  P 113 W  eta_p 0.83
+   Vs 15.5  end of transition 19.4 m/s  hover/cruise power x25.0
+   energy usable 272 Wh, vertical 95, reserve 54, cruise 122
+   still-air range 85.7 km, radius 42.9 km
+   loiter [{'time_on_station_min': 0, 'radius_km': 42.9}, {'time_on_station_min': 10, 'radius_km': 35.3}, {'time_on_station_min': 20, 'radius_km': 27.7}, {'time_on_station_min': 30, 'radius_km': 20.1}]
+   hover  [{'time_hovering_on_station_min': 0, 'radius_km': 42.9}, {'time_hovering_on_station_min': 2, 'radius_km': 9.9}, {'time_hovering_on_station_min': 5, 'radius_km': 0.0}]
+
+== LR1-B (0.5 m)  fan EDF90  mass 2.367 kg  S 0.1368 m2  AR 5.92
+   T/W 1.17 (needs 1.25: False)  hover 1680 W, 76 A, 15.3C
+   best-range V 23.5 m/s  CL 0.554  L/D 11.161  P 92 W  eta_p 0.814
+   Vs 16.3  end of transition 20.4 m/s  hover/cruise power x18.2
+   energy usable 88 Wh, vertical 56, reserve 18, cruise 14
+   still-air range 12.8 km, radius 6.4 km
+   loiter [{'time_on_station_min': 0, 'radius_km': 6.4}, {'time_on_station_min': 10, 'radius_km': 0.0}, {'time_on_station_min': 20, 'radius_km': 0.0}, {'time_on_station_min': 30, 'radius_km': 0.0}]
+   hover  [{'time_hovering_on_station_min': 0, 'radius_km': 6.4}, {'time_hovering_on_station_min': 2, 'radius_km': 0.0}, {'time_hovering_on_station_min': 5, 'radius_km': 0.0}]
+
+== LR1-B (0.5 m) 300 g relay  fan EDF90  mass 2.567 kg  S 0.1368 m2  AR 5.92
+   T/W 1.08 (needs 1.25: False)  hover 1897 W, 85 A, 17.2C
+   best-range V 24.5 m/s  CL 0.552  L/D 11.189  P 104 W  eta_p 0.815
+   Vs 17.0  end of transition 21.2 m/s  hover/cruise power x18.2
+   energy usable 88 Wh, vertical 64, reserve 18, cruise 7
+   still-air range 5.6 km, radius 2.8 km
+   loiter [{'time_on_station_min': 0, 'radius_km': 2.8}, {'time_on_station_min': 10, 'radius_km': 0.0}, {'time_on_station_min': 20, 'radius_km': 0.0}, {'time_on_station_min': 30, 'radius_km': 0.0}]
+   hover  [{'time_hovering_on_station_min': 0, 'radius_km': 2.8}, {'time_hovering_on_station_min': 2, 'radius_km': 0.0}, {'time_hovering_on_station_min': 5, 'radius_km': 0.0}]
+
+== LR1-C (0.5 m, 120 fan)  fan EDF120  mass 3.285 kg  S 0.192 m2  AR 7.5
+   T/W 1.86 (needs 1.25: True)  hover 1773 W, 40 A, 8.9C
+   best-range V 22.0 m/s  CL 0.625  L/D 12.803  P 101 W  eta_p 0.84
+   Vs 16.2  end of transition 20.3 m/s  hover/cruise power x17.5
+   energy usable 160 Wh, vertical 60, reserve 32, cruise 68
+   still-air range 53.5 km, radius 26.7 km
+   loiter [{'time_on_station_min': 0, 'radius_km': 26.7}, {'time_on_station_min': 10, 'radius_km': 19.1}, {'time_on_station_min': 20, 'radius_km': 11.5}, {'time_on_station_min': 30, 'radius_km': 4.0}]
+   hover  [{'time_hovering_on_station_min': 0, 'radius_km': 26.7}, {'time_hovering_on_station_min': 2, 'radius_km': 3.6}, {'time_hovering_on_station_min': 5, 'radius_km': 0.0}]
+
+== v0.7-like ref (0.49 m, 120 fan)  fan EDF120  mass 3.326 kg  S 0.153 m2  AR 5.29
+   T/W 1.84 (needs 1.25: True)  hover 1807 W, 41 A, 9.0C
+   best-range V 24.5 m/s  CL 0.64  L/D 8.806  P 170 W  eta_p 0.822
+   Vs 18.3  end of transition 22.8 m/s  hover/cruise power x10.6
+   energy usable 160 Wh, vertical 61, reserve 32, cruise 67
+   still-air range 34.9 km, radius 17.5 km
+   loiter [{'time_on_station_min': 0, 'radius_km': 17.5}, {'time_on_station_min': 10, 'radius_km': 9.0}, {'time_on_station_min': 20, 'radius_km': 0.6}, {'time_on_station_min': 30, 'radius_km': 0.0}]
+   hover  [{'time_hovering_on_station_min': 0, 'radius_km': 17.5}, {'time_hovering_on_station_min': 2, 'radius_km': 1.8}, {'time_hovering_on_station_min': 5, 'radius_km': 0.0}]
+
+ISA check LR1-A: 1.57 96.8
+
+Sensitivity LR1-A (1.0 m)
+   {'case': 'pessimistic', 'eta_cruise': 0.4, 'drag_factor': 1.35, 'batt_Whkg': 150.0, 'LD': 13.522, 'cruise_W': 195.574, 'range_km': 27.4, 'radius_km': 13.7, 'radius_20min_loiter_km': 0.0}
+   {'case': 'central', 'eta_cruise': 0.52, 'drag_factor': 1.15, 'batt_Whkg': 180.0, 'LD': 14.757, 'cruise_W': 138.46, 'range_km': 57.0, 'radius_km': 28.5, 'radius_20min_loiter_km': 14.4}
+   {'case': 'optimistic', 'eta_cruise': 0.65, 'drag_factor': 1.0, 'batt_Whkg': 200.0, 'LD': 15.829, 'cruise_W': 105.87, 'range_km': 94.1, 'radius_km': 47.1, 'radius_20min_loiter_km': 32.2}
+
+Sensitivity LR1-A (1.0 m) 300 g relay
+   {'case': 'pessimistic', 'eta_cruise': 0.4, 'drag_factor': 1.35, 'batt_Whkg': 150.0, 'LD': 13.543, 'cruise_W': 209.32, 'range_km': 24.0, 'radius_km': 12.0, 'radius_20min_loiter_km': 0.0}
+   {'case': 'central', 'eta_cruise': 0.52, 'drag_factor': 1.15, 'batt_Whkg': 180.0, 'LD': 14.783, 'cruise_W': 148.107, 'range_km': 51.4, 'radius_km': 25.7, 'radius_20min_loiter_km': 11.2}
+   {'case': 'optimistic', 'eta_cruise': 0.65, 'drag_factor': 1.0, 'batt_Whkg': 200.0, 'LD': 15.86, 'cruise_W': 113.128, 'range_km': 85.7, 'radius_km': 42.9, 'radius_20min_loiter_km': 27.7}

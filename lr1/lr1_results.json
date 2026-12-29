@@ -1,0 +1,574 @@
+{
+ "designs": [
+  {
+   "name": "LR1-A (1.0 m)",
+   "fan": "EDF120",
+   "L_total": 1.0,
+   "d_fus": 0.075,
+   "span": 1.6,
+   "S": 0.2852,
+   "AR": 8.98,
+   "mac": 0.1833,
+   "mass_kg": 4.286,
+   "mass": {
+    "fan_unit": 0.71,
+    "esc": 0.2,
+    "battery": 1.7,
+    "payload_relay": 0.1,
+    "flight_controller_gps_rx_telemetry": 0.15,
+    "companion_computer": 0.07,
+    "servos_vanes": 0.12,
+    "wing": 0.365,
+    "fuselage": 0.451,
+    "duct_shroud_vanes_legs": 0.3,
+    "wiring_misc": 0.12
+   },
+   "T_max_N": 60.0,
+   "T_over_W": 1.43,
+   "meets_1p25": true,
+   "hover_W": 2643,
+   "hover_A": 60,
+   "batt_C_hover": 7.8,
+   "V_stall": 15.2,
+   "V_trans_end_1p25Vs": 19.0,
+   "cruise": {
+    "V": 21.5,
+    "CL": 0.574,
+    "LD": 15.829,
+    "D": 2.655,
+    "P": 105.87,
+    "eta_p": 0.83,
+    "m_per_Wh": 731.082
+   },
+   "E_usable_Wh": 272,
+   "E_vertical_Wh": 89,
+   "E_reserve_Wh": 54,
+   "E_cruise_Wh": 129,
+   "still_air_range_km": 94.1,
+   "radius_no_loiter_km": 47.1,
+   "loiter_W": 122,
+   "hover_vs_cruise_power": 25.0,
+   "hover_1min_Wh": 44,
+   "loiter_1min_Wh": 2.0,
+   "radius_vs_station_loiter": [
+    {
+     "time_on_station_min": 0,
+     "radius_km": 47.1
+    },
+    {
+     "time_on_station_min": 10,
+     "radius_km": 39.7
+    },
+    {
+     "time_on_station_min": 20,
+     "radius_km": 32.2
+    },
+    {
+     "time_on_station_min": 30,
+     "radius_km": 24.8
+    }
+   ],
+   "radius_vs_station_hover": [
+    {
+     "time_hovering_on_station_min": 0,
+     "radius_km": 47.1
+    },
+    {
+     "time_hovering_on_station_min": 2,
+     "radius_km": 14.9
+    },
+    {
+     "time_hovering_on_station_min": 5,
+     "radius_km": 0.0
+    }
+   ]
+  },
+  {
+   "name": "LR1-A (1.0 m) 300 g relay",
+   "fan": "EDF120",
+   "L_total": 1.0,
+   "d_fus": 0.075,
+   "span": 1.6,
+   "S": 0.2852,
+   "AR": 8.98,
+   "mac": 0.1833,
+   "mass_kg": 4.486,
+   "mass": {
+    "fan_unit": 0.71,
+    "esc": 0.2,
+    "battery": 1.7,
+    "payload_relay": 0.3,
+    "flight_controller_gps_rx_telemetry": 0.15,
+    "companion_computer": 0.07,
+    "servos_vanes": 0.12,
+    "wing": 0.365,
+    "fuselage": 0.451,
+    "duct_shroud_vanes_legs": 0.3,
+    "wiring_misc": 0.12
+   },
+   "T_max_N": 60.0,
+   "T_over_W": 1.36,
+   "meets_1p25": true,
+   "hover_W": 2830,
+   "hover_A": 64,
+   "batt_C_hover": 8.3,
+   "V_stall": 15.5,
+   "V_trans_end_1p25Vs": 19.4,
+   "cruise": {
+    "V": 22.0,
+    "CL": 0.574,
+    "LD": 15.86,
+    "D": 2.774,
+    "P": 113.128,
+    "eta_p": 0.83,
+    "m_per_Wh": 700.094
+   },
+   "E_usable_Wh": 272,
+   "E_vertical_Wh": 95,
+   "E_reserve_Wh": 54,
+   "E_cruise_Wh": 122,
+   "still_air_range_km": 85.7,
+   "radius_no_loiter_km": 42.9,
+   "loiter_W": 130,
+   "hover_vs_cruise_power": 25.0,
+   "hover_1min_Wh": 47,
+   "loiter_1min_Wh": 2.2,
+   "radius_vs_station_loiter": [
+    {
+     "time_on_station_min": 0,
+     "radius_km": 42.9
+    },
+    {
+     "time_on_station_min": 10,
+     "radius_km": 35.3
+    },
+    {
+     "time_on_station_min": 20,
+     "radius_km": 27.7
+    },
+    {
+     "time_on_station_min": 30,
+     "radius_km": 20.1
+    }
+   ],
+   "radius_vs_station_hover": [
+    {
+     "time_hovering_on_station_min": 0,
+     "radius_km": 42.9
+    },
+    {
+     "time_hovering_on_station_min": 2,
+     "radius_km": 9.9
+    },
+    {
+     "time_hovering_on_station_min": 5,
+     "radius_km": 0.0
+    }
+   ]
+  },
+  {
+   "name": "LR1-B (0.5 m)",
+   "fan": "EDF90",
+   "L_total": 0.5,
+   "d_fus": 0.06,
+   "span": 0.9,
+   "S": 0.1368,
+   "AR": 5.92,
+   "mac": 0.1552,
+   "mass_kg": 2.367,
+   "mass": {
+    "fan_unit": 0.645,
+    "esc": 0.12,
+    "battery": 0.55,
+    "payload_relay": 0.1,
+    "flight_controller_gps_rx_telemetry": 0.15,
+    "companion_computer": 0.07,
+    "servos_vanes": 0.08,
+    "wing": 0.217,
+    "fuselage": 0.156,
+    "duct_shroud_vanes_legs": 0.2,
+    "wiring_misc": 0.08
+   },
+   "T_max_N": 27.2,
+   "T_over_W": 1.17,
+   "meets_1p25": false,
+   "hover_W": 1680,
+   "hover_A": 76,
+   "batt_C_hover": 15.3,
+   "V_stall": 16.3,
+   "V_trans_end_1p25Vs": 20.4,
+   "cruise": {
+    "V": 23.5,
+    "CL": 0.554,
+    "LD": 11.161,
+    "D": 2.08,
+    "P": 92.364,
+    "eta_p": 0.814,
+    "m_per_Wh": 915.937
+   },
+   "E_usable_Wh": 88,
+   "E_vertical_Wh": 56,
+   "E_reserve_Wh": 18,
+   "E_cruise_Wh": 14,
+   "still_air_range_km": 12.8,
+   "radius_no_loiter_km": 6.4,
+   "loiter_W": 106,
+   "hover_vs_cruise_power": 18.2,
+   "hover_1min_Wh": 28,
+   "loiter_1min_Wh": 1.8,
+   "radius_vs_station_loiter": [
+    {
+     "time_on_station_min": 0,
+     "radius_km": 6.4
+    },
+    {
+     "time_on_station_min": 10,
+     "radius_km": 0.0
+    },
+    {
+     "time_on_station_min": 20,
+     "radius_km": 0.0
+    },
+    {
+     "time_on_station_min": 30,
+     "radius_km": 0.0
+    }
+   ],
+   "radius_vs_station_hover": [
+    {
+     "time_hovering_on_station_min": 0,
+     "radius_km": 6.4
+    },
+    {
+     "time_hovering_on_station_min": 2,
+     "radius_km": 0.0
+    },
+    {
+     "time_hovering_on_station_min": 5,
+     "radius_km": 0.0
+    }
+   ]
+  },
+  {
+   "name": "LR1-B (0.5 m) 300 g relay",
+   "fan": "EDF90",
+   "L_total": 0.5,
+   "d_fus": 0.06,
+   "span": 0.9,
+   "S": 0.1368,
+   "AR": 5.92,
+   "mac": 0.1552,
+   "mass_kg": 2.567,
+   "mass": {
+    "fan_unit": 0.645,
+    "esc": 0.12,
+    "battery": 0.55,
+    "payload_relay": 0.3,
+    "flight_controller_gps_rx_telemetry": 0.15,
+    "companion_computer": 0.07,
+    "servos_vanes": 0.08,
+    "wing": 0.217,
+    "fuselage": 0.156,
+    "duct_shroud_vanes_legs": 0.2,
+    "wiring_misc": 0.08
+   },
+   "T_max_N": 27.2,
+   "T_over_W": 1.08,
+   "meets_1p25": false,
+   "hover_W": 1897,
+   "hover_A": 85,
+   "batt_C_hover": 17.2,
+   "V_stall": 17.0,
+   "V_trans_end_1p25Vs": 21.2,
+   "cruise": {
+    "V": 24.5,
+    "CL": 0.552,
+    "LD": 11.189,
+    "D": 2.25,
+    "P": 104.093,
+    "eta_p": 0.815,
+    "m_per_Wh": 847.322
+   },
+   "E_usable_Wh": 88,
+   "E_vertical_Wh": 64,
+   "E_reserve_Wh": 18,
+   "E_cruise_Wh": 7,
+   "still_air_range_km": 5.6,
+   "radius_no_loiter_km": 2.8,
+   "loiter_W": 120,
+   "hover_vs_cruise_power": 18.2,
+   "hover_1min_Wh": 32,
+   "loiter_1min_Wh": 2.0,
+   "radius_vs_station_loiter": [
+    {
+     "time_on_station_min": 0,
+     "radius_km": 2.8
+    },
+    {
+     "time_on_station_min": 10,
+     "radius_km": 0.0
+    },
+    {
+     "time_on_station_min": 20,
+     "radius_km": 0.0
+    },
+    {
+     "time_on_station_min": 30,
+     "radius_km": 0.0
+    }
+   ],
+   "radius_vs_station_hover": [
+    {
+     "time_hovering_on_station_min": 0,
+     "radius_km": 2.8
+    },
+    {
+     "time_hovering_on_station_min": 2,
+     "radius_km": 0.0
+    },
+    {
+     "time_hovering_on_station_min": 5,
+     "radius_km": 0.0
+    }
+   ]
+  },
+  {
+   "name": "LR1-C (0.5 m, 120 fan)",
+   "fan": "EDF120",
+   "L_total": 0.5,
+   "d_fus": 0.095,
+   "span": 1.2,
+   "S": 0.192,
+   "AR": 7.5,
+   "mac": 0.1633,
+   "mass_kg": 3.285,
+   "mass": {
+    "fan_unit": 0.71,
+    "esc": 0.2,
+    "battery": 1.0,
+    "payload_relay": 0.1,
+    "flight_controller_gps_rx_telemetry": 0.15,
+    "companion_computer": 0.07,
+    "servos_vanes": 0.12,
+    "wing": 0.272,
+    "fuselage": 0.243,
+    "duct_shroud_vanes_legs": 0.3,
+    "wiring_misc": 0.12
+   },
+   "T_max_N": 60.0,
+   "T_over_W": 1.86,
+   "meets_1p25": true,
+   "hover_W": 1773,
+   "hover_A": 40,
+   "batt_C_hover": 8.9,
+   "V_stall": 16.2,
+   "V_trans_end_1p25Vs": 20.3,
+   "cruise": {
+    "V": 22.0,
+    "CL": 0.625,
+    "LD": 12.803,
+    "D": 2.516,
+    "P": 101.337,
+    "eta_p": 0.84,
+    "m_per_Wh": 781.55
+   },
+   "E_usable_Wh": 160,
+   "E_vertical_Wh": 60,
+   "E_reserve_Wh": 32,
+   "E_cruise_Wh": 68,
+   "still_air_range_km": 53.5,
+   "radius_no_loiter_km": 26.7,
+   "loiter_W": 117,
+   "hover_vs_cruise_power": 17.5,
+   "hover_1min_Wh": 30,
+   "loiter_1min_Wh": 1.9,
+   "radius_vs_station_loiter": [
+    {
+     "time_on_station_min": 0,
+     "radius_km": 26.7
+    },
+    {
+     "time_on_station_min": 10,
+     "radius_km": 19.1
+    },
+    {
+     "time_on_station_min": 20,
+     "radius_km": 11.5
+    },
+    {
+     "time_on_station_min": 30,
+     "radius_km": 4.0
+    }
+   ],
+   "radius_vs_station_hover": [
+    {
+     "time_hovering_on_station_min": 0,
+     "radius_km": 26.7
+    },
+    {
+     "time_hovering_on_station_min": 2,
+     "radius_km": 3.6
+    },
+    {
+     "time_hovering_on_station_min": 5,
+     "radius_km": 0.0
+    }
+   ]
+  },
+  {
+   "name": "v0.7-like ref (0.49 m, 120 fan)",
+   "fan": "EDF120",
+   "L_total": 0.49,
+   "d_fus": 0.13,
+   "span": 0.9,
+   "S": 0.153,
+   "AR": 5.29,
+   "mac": 0.1718,
+   "mass_kg": 3.326,
+   "mass": {
+    "fan_unit": 0.71,
+    "esc": 0.2,
+    "battery": 1.0,
+    "payload_relay": 0.1,
+    "flight_controller_gps_rx_telemetry": 0.15,
+    "companion_computer": 0.07,
+    "servos_vanes": 0.12,
+    "wing": 0.233,
+    "fuselage": 0.323,
+    "duct_shroud_vanes_legs": 0.3,
+    "wiring_misc": 0.12
+   },
+   "T_max_N": 60.0,
+   "T_over_W": 1.84,
+   "meets_1p25": true,
+   "hover_W": 1807,
+   "hover_A": 41,
+   "batt_C_hover": 9.0,
+   "V_stall": 18.3,
+   "V_trans_end_1p25Vs": 22.8,
+   "cruise": {
+    "V": 24.5,
+    "CL": 0.64,
+    "LD": 8.806,
+    "D": 3.704,
+    "P": 169.928,
+    "eta_p": 0.822,
+    "m_per_Wh": 519.043
+   },
+   "E_usable_Wh": 160,
+   "E_vertical_Wh": 61,
+   "E_reserve_Wh": 32,
+   "E_cruise_Wh": 67,
+   "still_air_range_km": 34.9,
+   "radius_no_loiter_km": 17.5,
+   "loiter_W": 195,
+   "hover_vs_cruise_power": 10.6,
+   "hover_1min_Wh": 30,
+   "loiter_1min_Wh": 3.3,
+   "radius_vs_station_loiter": [
+    {
+     "time_on_station_min": 0,
+     "radius_km": 17.5
+    },
+    {
+     "time_on_station_min": 10,
+     "radius_km": 9.0
+    },
+    {
+     "time_on_station_min": 20,
+     "radius_km": 0.6
+    },
+    {
+     "time_on_station_min": 30,
+     "radius_km": 0.0
+    }
+   ],
+   "radius_vs_station_hover": [
+    {
+     "time_hovering_on_station_min": 0,
+     "radius_km": 17.5
+    },
+    {
+     "time_hovering_on_station_min": 2,
+     "radius_km": 1.8
+    },
+    {
+     "time_hovering_on_station_min": 5,
+     "radius_km": 0.0
+    }
+   ]
+  }
+ ],
+ "sensitivity": {
+  "LR1-A (1.0 m)": [
+   {
+    "case": "pessimistic",
+    "eta_cruise": 0.4,
+    "drag_factor": 1.35,
+    "batt_Whkg": 150.0,
+    "LD": 13.522,
+    "cruise_W": 195.574,
+    "range_km": 27.4,
+    "radius_km": 13.7,
+    "radius_20min_loiter_km": 0.0
+   },
+   {
+    "case": "central",
+    "eta_cruise": 0.52,
+    "drag_factor": 1.15,
+    "batt_Whkg": 180.0,
+    "LD": 14.757,
+    "cruise_W": 138.46,
+    "range_km": 57.0,
+    "radius_km": 28.5,
+    "radius_20min_loiter_km": 14.4
+   },
+   {
+    "case": "optimistic",
+    "eta_cruise": 0.65,
+    "drag_factor": 1.0,
+    "batt_Whkg": 200.0,
+    "LD": 15.829,
+    "cruise_W": 105.87,
+    "range_km": 94.1,
+    "radius_km": 47.1,
+    "radius_20min_loiter_km": 32.2
+   }
+  ],
+  "LR1-A (1.0 m) 300 g relay": [
+   {
+    "case": "pessimistic",
+    "eta_cruise": 0.4,
+    "drag_factor": 1.35,
+    "batt_Whkg": 150.0,
+    "LD": 13.543,
+    "cruise_W": 209.32,
+    "range_km": 24.0,
+    "radius_km": 12.0,
+    "radius_20min_loiter_km": 0.0
+   },
+   {
+    "case": "central",
+    "eta_cruise": 0.52,
+    "drag_factor": 1.15,
+    "batt_Whkg": 180.0,
+    "LD": 14.783,
+    "cruise_W": 148.107,
+    "range_km": 51.4,
+    "radius_km": 25.7,
+    "radius_20min_loiter_km": 11.2
+   },
+   {
+    "case": "optimistic",
+    "eta_cruise": 0.65,
+    "drag_factor": 1.0,
+    "batt_Whkg": 200.0,
+    "LD": 15.86,
+    "cruise_W": 113.128,
+    "range_km": 85.7,
+    "radius_km": 42.9,
+    "radius_20min_loiter_km": 27.7
+   }
+  ]
+ }
+}
