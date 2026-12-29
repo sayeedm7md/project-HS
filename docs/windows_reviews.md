@@ -52,3 +52,11 @@ The coordinator uses a temporary Git index and a normal push. See GitHub for the
 ## Component research method review
 
 Update the dedicated clean clone with `git pull --ff-only`. With both CLI accounts signed in, choose **5** in Start-HS.cmd. This one-time mode reviews [the prompt](component_search.md), [register](component_search.csv) and [query log](component_queries.csv) using Claude first and Codex second, for up to six turns. It sends those three files and previous replies to the providers and publishes accepted responses to the session log. Normal subscription limits and overages apply. It has no web tools. Agreement concerns the research method only. Any requested edits still need incorporation and review. For a paused run after fixing the cause use `python -I tools\hs_coordinator.py --components --live --publish --retry --once`. Local reports are in .git/hs-coordinator/components/shared.
+
+## GitHub handoff watcher
+
+In the dedicated Windows checkout, update with `git pull --ff-only` and run **option 6** in `Start-HS.cmd`. The account check runs first. Leave that window open to receive handoffs every minute. Option 1 continues to serve versioned 3D Builds prompts.
+
+Either collaborator can commit an updated [handoff](agent_handoff.json) on the project branch. Include an ID, a specific review question and up to six Markdown or CSV files from docs. A new request or change to one of its listed sources starts a review. The watcher sends those documents to Claude and Codex, exchanges up to six replies, and records the result in [the session log](session_log.md). Journal writes do not restart a review. Only the current handoff is watched. Keep one active handoff watcher.
+
+The reviewers have no web tools in this mode. A supplier search still needs a web-enabled session that commits the resulting evidence. A paused job can be retried after fixing the reported error with `python -I tools\hs_coordinator.py --handoff --live --publish --retry --once`. Run that from the dedicated clone after stopping the watcher. Local reports and errors are in `.git/hs-coordinator/handoff`.

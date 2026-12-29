@@ -10,6 +10,25 @@ import hs_coordinator as hs
 
 class Coordinator(unittest.TestCase):
     @patch.object(hs, "login")
+    def test_handoff_tracks_evidence_and_ignores_journal_updates(self, login):
+        self.command("config", "receive.denyCurrentBranch", "updateInstead")
+        self.commit("session_log.md", "# Project HS session log\n")
+        self.commit("evidence.md", "Catalog only")
+        request = {"id": "stock", "question": "Does the evidence establish delivery?",
+                   "sources": ["docs/evidence.md"]}
+        self.commit("agent_handoff.json", json.dumps(request))
+        with patch.object(hs, "ask", return_value="REVISE\nDelivery unknown") as ask:
+            self.assertIn("QUEUED", hs.process(self.folder, handoff=True))
+            hs.process(self.folder, True, shared=True, handoff=True)
+            hs.process(self.folder, True, shared=True, handoff=True)
+            self.assertEqual([call.args[0] for call in ask.call_args_list], ["claude", "codex"])
+            self.assertIn("Delivery unknown", ask.call_args.args[1])
+            self.assertIn("Catalog only", ask.call_args.args[1])
+            self.commit("evidence.md", "Updated catalog")
+            hs.process(self.folder, True, shared=True, handoff=True)
+            self.assertEqual(ask.call_count, 4)
+
+    @patch.object(hs, "login")
     def test_components(self, login):
         self.command("config", "receive.denyCurrentBranch", "updateInstead")
         self.commit("session_log.md", "# Project HS session log\n\nHistory\n")

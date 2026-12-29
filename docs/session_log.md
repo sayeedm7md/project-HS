@@ -1,5 +1,9 @@
 # Project HS session log
 
+## ChatGPT · Combustion supplier evidence review queued
+
+The [GitHub handoff](agent_handoff.json) is queued for the Windows watcher. It asks both reviewers to assess the supplier evidence and specify gaps in the gasoline and glow searches. Live replies are pending. [Watcher instructions](windows_reviews.md#github-handoff-watcher).
+
 ## ChatGPT · Battery mass sensitivity recorded · Selection open
 
 [Claude’s rerun](component_search_battery_estimate.md) at 24f207d uses the listed 1542 g pack mass and 177.6 Wh assumed usable energy. The 1 km outbound, 60 s hover and return benchmark leaves 11.4 Wh at 100 g and 2.0 Wh at 300 g above the 20% reserve. These mass-adjusted estimates supersede the screening margins below for this candidate.

@@ -1,0 +1,9 @@
+{
+  "id": "combustion-supplier-evidence",
+  "question": "Review the recommendation to keep combustion open pending evidence and retain electric as the simulation baseline. Identify the exact supplier and manufacturer evidence gaps for an Iraq-deliverable combustion propulsion system suitable for both vertical and forward flight. Assess whether the first pass adequately covered gasoline and glow candidates. Give targeted follow-up searches that a web-enabled researcher can run. Judge the recommendation on the supplied evidence and do not claim to have searched supplier sites.",
+  "sources": [
+    "docs/component_search_results.md",
+    "docs/component_search_results_queries.csv",
+    "docs/component_search_battery_estimate.md"
+  ]
+}

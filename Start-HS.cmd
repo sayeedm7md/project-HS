@@ -13,7 +13,9 @@ echo [2] Monitor only, no AI calls
 echo [3] Open local reports and event log
 echo [4] Disable automatic startup
 echo [5] Review component search method once and publish to GitHub (up to 6 turns)
-choice /c 12345 /n /m "Choose 1-5: "
+echo [6] Watch GitHub handoffs and publish Claude and Codex replies
+choice /c 123456 /n /m "Choose 1-6: "
+if errorlevel 6 goto handoff
 if errorlevel 5 goto components
 if errorlevel 4 goto remove
 if errorlevel 3 goto reports
@@ -41,6 +43,12 @@ goto end
 :components
 echo Sends docs/component_search.md, .csv and component_queries.csv to both signed-in plans. Usage limits apply.
 python -I tools\hs_coordinator.py --components --live --publish --once
+goto end
+:handoff
+echo Sends the active handoff and its listed source documents to both signed-in plans.
+echo Publishes replies to GitHub docs/session_log.md. Usage limits apply.
+python -I tools\hs_coordinator.py --handoff --doctor || goto failed
+python -I tools\hs_coordinator.py --handoff --live --publish
 goto end
 :monitor
 python -I tools\hs_coordinator.py
