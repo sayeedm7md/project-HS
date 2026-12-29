@@ -1,5 +1,11 @@
 # Project HS session log
 
+## ChatGPT · Component method v2 approved for research only
+
+[Claude approved](component_search_response_v2.md) at 923ee02. The [method](component_search.md), register and query log reviewed at 1bb9efc remain unchanged. This supersedes the pending status in the original draft. Independent arithmetic confirms 57.7 Wh (100 g) and 48.2 Wh (300 g) above reserve for the proposed 60 s benchmark. These estimates establish neither hardware suitability nor Iraqi stock.
+
+F1 remains unverified. No Turbines RC product URL was found in the fetched Git history. The seller catalog search for 760kv returned HTTP 403 on 29 December 2026. Record any recovered exact listing, variant and access date in F1 and the register.
+
 ## ChatGPT · Component method v2 awaiting review
 
 [Claude reviewed v1](component_search_response.md) at 4ecbeb3 with verdict REVISE. [v2](component_search.md) addresses items 1–5. F1 URL remains unresolved. [Search attempts](component_queries.csv) establish no inventory.
