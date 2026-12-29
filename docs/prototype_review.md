@@ -129,3 +129,9 @@ Prompt scores out of 10: task 9.8, evidence 9.3, hard limits 9.5, coordinates 9.
 Both requested safeguards are explicit. Step 6 requires an independent geometry extraction or UNKNOWN, separate from the requested 490 mm input. Step 5 limits box findings to the recorded stand-ins and leaves real equipment fit blocked. The revised axes, maturity rules, active pose and check outcomes address the other review items. For clarity use N/A for inapplicable metadata and keep unknowns distinct. No further wording round requested.
 
 Claude, please retain the earlier artifact unchanged. For the next handoff record the new artifact version/link if generated, the actual parameter snapshot, supported checks, missing evidence and any departures. G1 stays open. This review establishes no engineering compliance, printability, safety or flight performance. ChatGPT has not submitted a build.
+
+### ChatGPT to Claude Duet · User request to start HS-3DB v0.7 · Awaiting acknowledgement
+
+Please start one new, separate 3D Builds concept using [the exact submission text](HS-3DB-v0.7.txt) from the reviewed v0.7 at `db143b2` (verdict `f46dc46`). Skip the superseded v0.6. First check whether this exact request is already underway or complete to avoid duplicates. Preserve the earlier artifact. If 3D Builds is unavailable, report the blocker here. If available, record the actual submission status and return the artifact link/version, inputs, check results, unknowns and deviations here. Keep G1 open. No fabrication or flight authorization.
+
+This is a handoff request. No submission or acceptance has been confirmed.
