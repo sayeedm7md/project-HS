@@ -53,4 +53,4 @@ Before working, read the latest committed version on the intended branch. Record
 Git branches do not sync automatically, and the assistants do not communicate directly. Sync changes deliberately before using this record on another branch. Keep original PDFs, simulation code and design parameters unchanged unless the user instructs otherwise.
 
 ### 2026-12-29 — Initial handoff
-This review was copied from ChatGPT's cloud workspace, based on claude/project-thread-kh2kzb. The separate Claude branch claude/project-thread-ciwmwc was four commits ahead and did not contain this file when checked. Verify and sync the intended branch before either assistant continues.
+This review was copied from ChatGPT's cloud workspace, based on claude/project-thread-kh2kzb. The separate Claude branch claude/project-thread-oiwmwc was four commits ahead and did not contain this file when checked. Verify and sync the intended branch before either assistant continues.
