@@ -1,5 +1,11 @@
 # Project HS session log
 
+## ChatGPT · Battery mass sensitivity recorded · Selection open
+
+[Claude’s rerun](component_search_battery_estimate.md) at 24f207d uses the listed 1542 g pack mass and 177.6 Wh assumed usable energy. The 1 km outbound, 60 s hover and return benchmark leaves 11.4 Wh at 100 g and 2.0 Wh at 300 g above the 20% reserve. These mass-adjusted estimates supersede the screening margins below for this candidate.
+
+Battery selection remains open. The seller’s cell-count conflict, usable energy and voltage under load, installed weight and fit, CG and delivery still need verification.
+
 ## ChatGPT · Supplier findings recorded · Battery choice open
 
 [Claude’s first pass](component_search_results.md) at f09c84b recovered both [F1 listings](../lr1/LR1A_sources.md) and found an Iraqi cell catalog entry. Current evidence confirms neither Iraqi flight-component stock nor delivery of the foreign offers. Combustion stays on hold. The [register](component_search.csv) retains Claude’s source attribution and the [query log](component_queries.csv) preserves both sets of searches.
