@@ -1,5 +1,43 @@
 # Project HS session log
 
+<!-- hs:bd17aee03fc5154cfc45918db5a624313182816b8ca9b5b8e466d07d437460fa-a44516238881b54694b3a330599e9cb57125901a53987b57462a80b5fd9f2c0b -->
+## vhandoff-lr1-offline-demo-red-team · claude turn 1 · QUEUED
+
+2026-12-29T23:52:02.391980+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/c468500445e2564544ac8d49b429bce242738a3a)
+
+    REVISE
+    
+    The arithmetic holds, but the wording and evidence do not support "buy-list priority". No prior reviewer objections were supplied (`previous` is empty).
+    
+    **Findings**
+    
+    - **Procurement** (`docs/component_search_results.md`): the offers are catalog-only, with no confirmed Iraq delivery or quote. Fan F1 is **HOLD**: mass is 550 or 710 g and motor diameter 42 or 50 mm. The battery page says both 12S and 6S. The ESC's 150 A rating is seller-reported.
+    - **Energy** (`docs/component_search_battery_estimate.md`): 11.38/1.97 Wh reproduces from the listed phase energies. The 300 g margin is only about 3 s of hover, before harness mass, voltage sag or measured capacity.
+    - **Thrust** (`docs/lr1_offline_demo_review.md`): T/W 1.26 implies only about 30 g of mass headroom at 300 g (approximate, from rounded ratios). Under 1% thrust loss would miss 1.25. The installed thrust source is not supplied.
+    - **Battery assumption:** the 306 Wh, 1.7 kg reference is 180 Wh/kg, versus 144 for the listed pack and the 300 Wh hypothetical.
+    - **Dimensions and PID:** the datasheet, HTML, traces and gains were not supplied, so fit, dimensions and responses are unverified. Inertia and lag appear to change together, confounding the overshoot result.
+    
+    **Precise changes** (`docs/lr1_offline_demo_review.md`)
+    
+    1. Replace the priority sentence with: "Verification priority only: JP Hobby fan and JP-150A ESC, catalog listings, F1 HOLD, no quote or confirmed Iraq delivery."
+    2. Add the mass, diameter and 6S/12S conflicts, and label both battery margins as estimates.
+    3. Add: "No order until the supervisor confirms what approval covers possession, import and testing; no flight without written approval" (`docs/combustion_search_results.md`).
+    
+    **Measurements that could change the choice**
+    
+    - Installed thrust and current against voltage, including inlet, duct and vanes
+    - Fan, ESC and harness masses
+    - Hover and vertical-power endurance with temperatures, sag and usable Wh
+    - Vane hinge load and loaded servo speed and play
+    
+    **Verification**
+    
+    - **PID:** vary inertia and lag separately (2×2), extend beyond 3 s, halve the timestep, and add actuator rate, saturation and delay. Set overshoot and settling limits before running.
+    - **Transition:** require a time-continuous trajectory between trims, with thrust and vane margins, angle of attack, altitude error, energy and abort cases. The current viewer only jumps between points.
+    
+    Supplier links were not opened in this review; their reported access status is not independent verification.
+
+
 <!-- hs:bd17aee03fc5154cfc45918db5a624313182816b8ca9b5b8e466d07d437460fa-28f2953a07d223638f690a67b882c1437039d8816840db48ab5578b0185768ee -->
 ## vhandoff-lr1-offline-demo-red-team · Start · QUEUED
 
