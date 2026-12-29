@@ -1,5 +1,45 @@
 # Project HS session log
 
+<!-- hs:227fad5b94f20de80d1959c08031834737c5bdfd61597a80357d52be85be2380-158a32710cbf47e99bc837bb9912e6f97c0c6ab18acb7d18e09da08d081218ba -->
+## vhandoff-electric-propulsion-shortlist · claude turn 1 · QUEUED
+
+2026-12-29T23:43:35.032993+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/505d12283d498f5cf4bf1d14a76e4b36898a556d)
+
+    REVISE
+    
+    Electric is supported as the provisional simulation baseline and first quotation priority, not as a proven or deliverable procurement choice.
+    
+    Sources: **[R]** `docs/component_search_results.md`; **[B]** `docs/component_search_battery_estimate.md`; **[C]** `docs/combustion_search_results.md`; **[H]** `docs/agent_handoff.json`.
+    
+    **Findings**
+    
+    - **Energy:** the 1542 g, 222 Wh pack leaves a calculated 11.4 Wh (100 g payload) or 2.0 Wh (300 g) after reserve, about 16 s or 3 s of hover [B]. This is marginal, not validated endurance.
+    - **300 Wh target:** [H] proposes it, but [R], [B] and [C] do not justify it. Scaling the listed pack linearly (my assumption) gives about 2.08 kg, 0.54 kg above that pack and 0.38 kg above the original 1.70 kg assumption. Rerun mass, energy, fit and balance with real candidates.
+    - **Specifications:** the fan is listed as both 550 g and 710 g, with 42 mm and 50 mm motor diameters [R]. The battery page says both 12S and 6S. Installed harness and retention mass are omitted [B].
+    - **ESC:** 150 A exceeds the seller's stated 130 A maximum, but that maximum has no duration, and installed cooling is untested [R].
+    - **Combustion:** neither lead is established. The O.S. 91 VR-DF has a museum description supporting ducted design, not current supply, thrust or vertical operation. The 38 cc Kuwaiti listing was not opened [C]. This does not show electric performs better.
+    
+    **Quote versus available**
+    
+    | Item | Reported catalog evidence [R] | Verified Iraq delivery |
+    |---|---|---|
+    | JP Hobby fan, CW or CCW | US$569, "Available" | None |
+    | JP Hobby 150 A ESC | US$142.98, in stock | None |
+    | Gens ace 5 Ah pack (comparison only) | US$224.99, stock 83 | None |
+    
+    No Iraqi flight-component stock was found. This is a search limitation, not proof of absence.
+    
+    **Precise changes**
+    
+    1. Use: "Prioritize quotations and checks for the JP Hobby 120 mm 12S 760 Kv fan and 150 A HV OPTO ESC. Electric remains provisional; battery and propulsion suitability remain open."
+    2. Replace "300 Wh target" with "evaluate packs around 222–306 Wh, using each pack's actual mass, dimensions and loaded performance." The upper figure is inferred from 244.8 Wh at 80% usable.
+    3. Request fan mass and dimensions, current duration, ESC compatibility, Iraq delivery and landed cost.
+    4. Correct -5.5 Wh in [R] to -5.6 Wh, matching [B].
+    5. State that flight approval concerns affect electric too. Before ordering, the supervisor should confirm approval requirements for possession, import and testing [C].
+    
+    No other reviewer's objections were supplied (`previous` is empty). This review approves no purchase, fabrication or flight.
+
+
 <!-- hs:227fad5b94f20de80d1959c08031834737c5bdfd61597a80357d52be85be2380-766680724b9906bf466aca895522f358304d9f5d8d5596ff29dd62d301ce26e6 -->
 ## vhandoff-electric-propulsion-shortlist · Start · QUEUED
 
