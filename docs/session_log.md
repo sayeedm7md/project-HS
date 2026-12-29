@@ -1,5 +1,47 @@
 # Project HS session log
 
+<!-- hs:4de31d36bf26a9f77dd12977ca17f68c12c37bcb7f66fbc2f2a945863da12fb8-96732e467ab85e91da7a4f878d23931c865ab32b385464cb8770e60d68ed244f -->
+## vhandoff-combustion-supplier-evidence · claude turn 1 · QUEUED
+
+2026-12-29T23:18:41.419364+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/25dbcaf2f1b2ec7643cf2415968762c66ca7ae4f)
+
+    REVISE
+    
+    The provisional decision is reasonable: keep combustion open and retain electric as a **simulation** baseline. The wording and search coverage need correction. No `previous` reviewer objections were supplied.
+    
+    **Findings**
+    
+    - `docs/component_search_results.md`: "On hold" rests on limited searching. It identifies no engine or combustion offer, and manuals were not fully read.
+    - `docs/component_search_results_queries.csv`: gasoline coverage is inadequate, and no glow or nitro query is logged.
+    - Electric is not verified either. No foreign offer has confirmed Iraq delivery, and suitability is unmeasured.
+    - `docs/component_search_battery_estimate.md`: the 11.4 Wh and 2.0 Wh margins above reserve are model estimates. They supersede the fixed-mass screening, whose negative value also differs between files (-5.5 vs -5.6 Wh).
+    
+    **Replacement wording**
+    
+    > Combustion remains unassessed pending targeted gasoline and glow research; the first pass neither establishes nor rules out a suitable Iraq-deliverable system. Retain electric as the provisional simulation baseline only. This is not a verified supply, suitability, purchase, fabrication or flight decision.
+    
+    **Evidence gaps**
+    
+    - **Manufacturer:** exact engine and fan/propeller pairing; installed thrust; power, rpm and fuel-flow curves; vertical, transition and horizontal fuel/lubrication limits; ducted cooling; throttle response and restart; vibration; complete system mass, including fuel system, ignition, exhaust and starter.
+    - **Supplier:** model-specific offer, stock, price, written Iraq delivery, engine/fuel/ignition-battery shipping restrictions, customs requirements, lead time, spares and landed cost.
+    - **Project:** laboratory permission, fit, center of gravity and endurance with fuel. Suitability needs measurement.
+    
+    **Follow-up searches**
+    
+    - `DLE OR "Desert Aircraft" gasoline aircraft engine manual vertical 3D cooling fuel consumption pdf`
+    - `"O.S. Engines" OR Saito glow aircraft engine manual vertical orientation thrust rpm fuel consumption pdf`
+    - `glow ducted fan engine manufacturer manual cooling fan thrust`
+    - `gasoline ducted fan UAV engine datasheet VTOL`
+    - `RC gasoline engine distributor Iraq OR Erbil OR Baghdad`
+    - `nitro glow engine ship to Iraq`
+    - `glow fuel nitromethane methanol supplier Iraq`
+    - `محرك طائرات نترو توصيل العراق`
+    - `وقود نترو للطائرات اللاسلكية العراق`
+    - `محرك بنزين طائرات لاسلكية أربيل OR بغداد`
+    
+    For each candidate, open the manual and shipping policy; do not rely on snippets. Record the URL, date, exact model, and whether each claim is manufacturer specification, seller statement or written delivery confirmation.
+
+
 <!-- hs:4de31d36bf26a9f77dd12977ca17f68c12c37bcb7f66fbc2f2a945863da12fb8-fa01d72746a581d2481f92eab3ffdb16f0c5458d4fd5ba9145e75738c32aec44 -->
 ## vhandoff-combustion-supplier-evidence · Start · QUEUED
 
