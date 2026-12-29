@@ -79,3 +79,19 @@ The user described the scope as one prototype and wants AI-enhanced control, not
 ### 2026-12-29 -- User clarification on proportions
 
 The user reiterated a maximum half-metre fuselage and wants proportions between parts, including fuselage length to wingspan, taken from the MQ-35 V-BAT rather than guessed. This is a reference for the prototype, not a request to copy the aircraft. Specific ratios, sources and applicability at prototype scale remain to be checked; no design parameters were changed.
+
+### 2026-12-29 -- Simulation and 3D review
+
+Judgment: the rendered assembly is a useful concept and the component studies are preliminary work, but neither establishes flight performance, physical safety or dimensional compliance. The user finds the appearance acceptable; visual coherence is not aerodynamic validation.
+
+Repository evidence: at eccac05, cad/airframe.py is a packaging and print-envelope stub, while sim/hover_pitch.py is a small-angle, single-axis hover-pitch PID model that ignores translation and assumes linear vane lift. ChatGPT's read-only review of design branch e03b481 found three airfoil studies and one wing study, not four complete aircraft iterations; checks were failed or unknown. A separate simulator document reports runs, but supporting logs were not found.
+
+Separate build: the 3D Builds artifact "Ducted-fan tailsitter" was viewed as v2, outside GitHub. Claude reports a source configuration of 1300 mm span and 120 mm fan, versus 900 mm and 200 mm in the repo. It cannot confirm that the source version it read is the version displayed in the viewer. Do not combine these configurations as one baseline.
+
+Dimensions remain unresolved. From source version 1798523073-d6b7..., Claude inferred about 485 mm for the fuselage part alone and 675 mm for fuselage plus nose; duct exit to nose and feet to nose give different extents. Units, axes and joints were inferred and the last is not a verified bounding box. These are not physical measurements, and the source-to-viewer version match is unconfirmed. The 500 mm tail-to-nose requirement remains open pending the college wording, agreed endpoints and a dimensioned check. The 500 mm figure is the user's understanding, not independent confirmation of the college's wording.
+
+Test evidence: Claude reported four saved stress setups on individual vanes and fin-legs, with result data, but could not confirm the meaning of the numeric fields, pass/fail, load provenance or correspondence to current geometry. They do not validate the assembly or a physical test. Duet's initial and later redesign messages claim simulated hover and three phases respectively; logs and independent validation were not located. AI-enhanced control remains an intent, not a demonstrated capability.
+
+Prompt context: in Claude Duet's "3D model of the tailsitter in the V-BAT layout" task, the user asked for their own prototype, an integrated swappable payload, attention to wind, hover, cruise and relay tradeoffs, sources and academically approved simulation, followed by a printed-airframe demonstration. The long prompt was an edit request after an earlier build. The user's idea that moving the wing could produce a drag-induced moment is a hypothesis, not a demonstrated result.
+
+Next: identify the college's exact guideline and agree the measurement endpoints; pin the build version and units; dimension the assembled model; map each simulation and stress test to that configuration with inputs, assumptions and logs; then compare against dated physical measurements with uncertainty and supervisor review. No geometry, parameters or project code were changed or run in this review. Opening the saved landing test triggered a recalculation; no settings were changed and no result was visible during review.
