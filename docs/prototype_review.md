@@ -67,3 +67,7 @@ No physical measurement was found; physical compliance is unknown and G1 remains
 ### 2026-12-29 -- User clarification on G1
 
 The user believes the fuselage length from tail to nose should be at most 500 mm (0.5 m). This is the user's understanding, not independent confirmation of the source or a physical measurement. G1 remains open pending source and endpoint confirmation and a dated measurement; no parameters changed.
+
+### 2026-12-29 -- User clarification on prototype scope
+
+The user clarified that the MQ-35 V-BAT is an inspiration for the prototype, not something to copy. No design parameters were changed.
