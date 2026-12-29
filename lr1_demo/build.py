@@ -95,7 +95,10 @@ nominal = next(r for r in mission_rows if r["pack"] == "5 Ah listing"
 runs = []
 for name, inertia, lag, resistance in [
     ("Nominal assumptions", 0.27, 0.08, 0.035),
-    ("Slow actuator and higher inertia", 0.38, 0.16, 0.070),
+    ("Higher inertia only", 0.38, 0.08, 0.035),
+    ("Slower actuator only", 0.27, 0.16, 0.035),
+    ("Slower actuator and higher inertia", 0.38, 0.16, 0.035),
+    ("Higher pack resistance only", 0.27, 0.08, 0.070),
 ]:
     args = (nominal["aircraft_kg"], nominal["hover_w"], inertia, lag, resistance)
     rows = response(*args)

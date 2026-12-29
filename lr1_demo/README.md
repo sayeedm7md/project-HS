@@ -4,7 +4,9 @@
 
 **Open the demonstration** · Download `LR1-A-demo.html` and double-click it. All data and graphics are embedded. No server, internet, account or 3D Builds service is needed. `mission_cases.csv` and `pitch_trace.csv` contain the numeric outputs. From a repository checkout, regenerate them with `python -B lr1_demo/build.py`. Python uses only the standard library. The viewer reads precomputed LR1-A1 trim, packaging and stability results and reproduces the new bench and energy calculations.
 
-## Quotation and buy list
+## Candidates to verify
+
+**F1 HOLD.** The fan and ESC are catalog leads. Written quotations, Iraqi delivery and landed cost are still open. Baseline geometry is unverified. The 120 mm duct figure is the nominal internal diameter. The actual installed fan envelope still needs a drawing and measurement.
 
 | Part | Quantity and candidate | Before selection |
 |---|---|---|
@@ -27,7 +29,7 @@ The three published catalog prices subtotal **$936.97** before other parts or sh
 | Electrical display | A load trace linked to the virtual thrust response and an assumed battery sag curve. | Constant 44.4 V open circuit and assumed 35/70 mΩ, no state-of-charge or thermal coupling. Power is proportional to thrust to the 3/2 power plus 20 W. A guarded thrust stand with synchronized voltage, current, force and RPM logs supplies replacement maps. |
 | Aero and transition | Existing fan-off mesh convergence and vane-coupled static trim sweep. Viewer shows lean, thrust and required vane authority at each solution, including rejections. | Keep root branches separate. Use measured or justified fan-on forces and moments, with uncertainty at stall and crossflow, before attempting a continuous transition. |
 | Layout | Original axial component intervals and target CG. | 1D packing cannot check enclosure and connector fit. Replace with measured part envelopes and installed moments. Sweep battery and relay changes before moving the wing or duct. |
-| PID versus AI | Conventional illustrative PID traces, timestep-halving check, overshoot and gust metrics. | Replay the same held-out commands and disturbances when adding AI. The current gains have no hardware authority. No AI controller was run. |
+| PID versus AI | Conventional illustrative PID traces with a two-by-two inertia and actuator-lag comparison at fixed pack resistance. A separate resistance case uses the same controller and plant. Includes timestep-halving, overshoot and gust metrics. | Replay the same held-out commands and disturbances when adding AI. The current gains have no hardware authority. No AI controller was run. |
 | Relay | Power included as a shared 20 W auxiliary assumption. | Measure payload power and communications separately. Coverage has no model in this release. |
 
 Do not sum thrust-rig power traces into the mission model. The two calculations use different operating conditions. The viewer combines static results and time traces in one file with distinct labels. Integration into a six-degree-of-freedom plant requires the component maps, SI axes and signs, tolerances, synchronized clocks, calibration and held-out validation logs.
