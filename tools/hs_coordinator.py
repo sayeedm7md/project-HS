@@ -25,20 +25,21 @@ Reassess independent of previous verdicts. Address the other reviewer's concerns
 """
 
 
-def git(*args):
-    return subprocess.run(
+def git(*args, extra=None, data=None, raw=False):
+    output = subprocess.run(
         ["git", *args],
         cwd=ROOT,
-        env=dict(os.environ, GIT_TERMINAL_PROMPT="0"),
+        env=dict(os.environ, GIT_TERMINAL_PROMPT="0", **(extra or {})),
+        input=data.encode() if data is not None else None,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=True,
         timeout=60,
-        encoding="utf-8",
-    ).stdout.strip()
+    ).stdout.decode("utf-8")
+    return output if raw else output.strip()
 
 
-def snapshot():
+def remote_head():
     sha = git("ls-remote", "--exit-code", "origin", REMOTE).split()[0]
     if not re.fullmatch("[0-9a-f]{40,64}", sha):
         raise ValueError("Invalid Git object ID")
@@ -46,6 +47,11 @@ def snapshot():
         ["git", "cat-file", "-e", sha], cwd=ROOT, capture_output=True
     ).returncode:
         git("fetch", "--no-tags", "--no-write-fetch-head", "origin", REMOTE)
+    return sha
+
+
+def snapshot(shared=False):
+    sha = remote_head()
     files = git("ls-tree", "-r", "--name-only", sha, "docs").splitlines()
     versions = re.findall(
         r"^docs/3d_builds_prompt_v(\d+\.\d+(?:\.\d+)?)\.md$", "\n".join(files), re.M
@@ -60,6 +66,15 @@ def snapshot():
     inputs["docs/prototype_review.md"] = git("show", sha + ":docs/prototype_review.md")
     if sum(map(len, inputs.values())) > 55000:
         raise ValueError("Document limit exceeded (55000 characters)")
+    if shared:
+        journal = git("show", sha + ":" + JOURNAL)
+        inputs[JOURNAL] = journal[:10000]
+        if f"<!-- hs:{digest}-done -->" in journal.splitlines():
+            inputs["already_recorded"] = True
+        if "docs/project_handoff.md" in files:
+            inputs["docs/project_handoff.md"] = git(
+                "show", sha + ":docs/project_handoff.md"
+            )[:8000]
     return sha, version, digest, inputs
 
 
@@ -165,8 +180,74 @@ def save(path, obj):
     temp.replace(path)
 
 
-def process(folder, live=False, retry=False):
-    sha, version, key, docs = snapshot()
+JOURNAL = "docs/session_log.md"
+
+
+def publish(path, job):
+    event = job["pending"]
+    base = remote_head()
+    old = git("show", base + ":" + JOURNAL, raw=True)
+    marker = "<!-- hs:" + event["id"] + " -->"
+    if marker not in old.splitlines():
+        title, sep, history = old.partition("\n")
+        if not sep or title != "# Project HS session log":
+            raise ValueError("Unexpected session log header")
+        body = "".join("    " + line + "\n" for line in event["text"].splitlines())
+        entry = (
+            f"\n{marker}\n## v{job['version']} · {event['label']} · {job['status']}\n\n"
+            f"{event['time']} · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/{job['commit']})\n\n{body}\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {"GIT_INDEX_FILE": str(Path(tmp) / "index")}
+            git("read-tree", base, extra=env)
+            blob = git(
+                "hash-object", "-w", "--stdin", data=title + "\n" + entry + history
+            )
+            git("update-index", "--cacheinfo", "100644", blob, JOURNAL, extra=env)
+            tree = git("write-tree", extra=env)
+            commit = git(
+                "-c",
+                "user.name=HS Coordinator",
+                "-c",
+                "user.email=hs@localhost",
+                "commit-tree",
+                tree,
+                "-p",
+                base,
+                "-m",
+                f"Record HS v{job['version']} {event['label']}",
+            )
+            git("push", "origin", commit + ":" + REMOTE)
+    del job["pending"]
+    save(path, job)
+
+
+def record(path, job, key, label, text):
+    stamp = datetime.now(timezone.utc).isoformat()
+    token = (
+        "done" if job["status"] in FINAL else hashlib.sha256(stamp.encode()).hexdigest()
+    )
+    job["pending"] = dict(id=key + "-" + token, time=stamp, label=label, text=text)
+    save(path, job)
+    publish(path, job)
+
+
+FINAL = ("AGREE APPROVE", "AGREE REVISE", "TEAM DECISION")
+
+
+def process(folder, live=False, retry=False, shared=False):
+    if shared:
+        if not live:
+            raise ValueError("Sharing requires live mode")
+        folder = folder / "shared"
+        folder.mkdir(exist_ok=True)
+        for pending in folder.glob("*.json"):
+            saved = json.loads(pending.read_text(encoding="utf-8"))
+            if "pending" in saved:
+                publish(pending, saved)
+    sha, version, key, docs = snapshot(shared)
+    if docs.pop("already_recorded", False):
+        return f"HS v{version} recorded in docs/session_log.md"
     path = folder / (key + ".json")
     if not path.exists():
         save(
@@ -176,13 +257,27 @@ def process(folder, live=False, retry=False):
             ),
         )
     job = json.loads(path.read_text(encoding="utf-8"))
-    if job["status"] in ("AGREE APPROVE", "AGREE REVISE", "TEAM DECISION"):
+    if job["status"] in FINAL:
         return f"HS v{version} {job['status']} — open latest.txt in {folder}"
     if not live:
         return f"v{version} {job['status']} (monitor only)"
     if job["status"] in ("RUNNING", "PAUSED") and not retry:
         return "PAUSED — inspect log, then use --live --retry --once"
-    login()
+    if shared:
+        record(
+            path,
+            job,
+            key,
+            "Resume" if retry or job["turns"] else "Start",
+            "Prompt review only. No build authorized.",
+        )
+    try:
+        login()
+    except Exception as exc:
+        if shared:
+            job["status"] = "PAUSED"
+            record(path, job, key, "Account check", type(exc).__name__)
+        raise
     turns = job["turns"]
     while len(turns) < 6:
         agent = ("codex", "claude")[len(turns) % 2]
@@ -201,9 +296,12 @@ def process(folder, live=False, retry=False):
             )
             if len(reply) > 6000 or not re.match(r"^(APPROVE|REVISE)\n\s*\S", reply):
                 raise ValueError("Malformed review. Check CLI output format.")
-        except Exception:
+        except Exception as exc:
             job["status"] = "PAUSED"
-            save(path, job)
+            if shared:
+                record(path, job, key, agent + " call", type(exc).__name__)
+            else:
+                save(path, job)
             raise
         turns.append(dict(agent=agent, verdict=reply.splitlines()[0], text=reply))
         job["status"] = "QUEUED"
@@ -211,7 +309,10 @@ def process(folder, live=False, retry=False):
             job["status"] = "AGREE " + turns[-1]["verdict"]
         elif len(turns) == 6:
             job["status"] = "TEAM DECISION"
-        save(path, job)
+        if shared:
+            record(path, job, key, f"{agent} turn {len(turns)}", reply)
+        else:
+            save(path, job)
         if job["status"] != "QUEUED":
             break
     summary = f"HS v{version} — {job['status']} @ {job['commit']}\nAdvisory only. No build authorized.\n"
@@ -255,9 +356,11 @@ def notify(message, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ("live", "once", "retry", "doctor"):
+    for option in ("live", "once", "retry", "doctor", "publish"):
         parser.add_argument("--" + option, action="store_true")
     args = parser.parse_args()
+    if args.publish and not args.live:
+        parser.error("--publish requires --live")
     if args.retry and not (args.live and args.once):
         parser.error("--retry requires --live --once")
     folder = Path(git("rev-parse", "--absolute-git-dir")) / "hs-coordinator"
@@ -288,7 +391,7 @@ def main():
     try:
         while True:
             try:
-                message = process(folder, args.live, args.retry)
+                message = process(folder, args.live, args.retry, args.publish)
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 message = "Check failed: " + str(exc)
                 if args.once:

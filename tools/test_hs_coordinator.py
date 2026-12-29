@@ -9,6 +9,52 @@ import hs_coordinator as hs
 
 
 class Coordinator(unittest.TestCase):
+    @patch.object(hs, "login")
+    def test_lost_push_response(self, login):
+        self.command("config", "receive.denyCurrentBranch", "updateInstead")
+        self.commit("session_log.md", "# Project HS session log\n\nEarlier entry\n")
+        real = hs.git
+
+        def interrupted(*args, **kwargs):
+            result = real(*args, **kwargs)
+            if args[0] == "push" and "codex turn" in (
+                self.docs / "session_log.md"
+            ).read_text(encoding="utf8"):
+                raise OSError("lost reply")
+            return result
+
+        with patch.object(hs, "ask", return_value="REVISE\nexample") as ask:
+            with patch.object(hs, "git", side_effect=interrupted), self.assertRaises(
+                OSError
+            ):
+                hs.process(self.folder, True, shared=True)
+            hs.process(self.folder, True, shared=True)
+            self.assertEqual(ask.call_count, 2)
+            self.assertEqual(
+                (self.docs / "session_log.md")
+                .read_text(encoding="utf8")
+                .count("codex turn"),
+                1,
+            )
+
+    @patch.object(hs, "login")
+    def test_publish(self, login):
+        self.command("config", "receive.denyCurrentBranch", "updateInstead")
+        self.commit("session_log.md", "# Project HS session log\n\nEarlier entry\n")
+        head = hs.git("rev-parse", "HEAD")
+        with patch.object(hs, "ask", return_value="APPROVE\nreview example") as ask:
+            hs.process(self.folder, True, shared=True)
+            journal = (self.docs / "session_log.md").read_text(encoding="utf8")
+            self.assertEqual(journal.count("review example"), 2)
+            self.assertIn("AGREE APPROVE", journal)
+            self.assertIn("Earlier entry", journal)
+            hs.process(self.folder, True, shared=True)
+            self.assertEqual(ask.call_count, 2)
+            self.commit("3d_builds_prompt_v0.11.md", "new")
+            hs.process(self.folder, True, shared=True)
+            self.assertIn("review example", ask.call_args.args[1])
+            self.assertEqual(hs.git("rev-parse", "HEAD"), head)
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

@@ -6,7 +6,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 set "HS_SCRIPT=%~dp0Start-HS.cmd"
 set "HS_START=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Project HS reviews.lnk"
-if /i "%~1"=="watch" goto live
+if /i "%~1"=="shared-watch" goto live
 echo Project HS -- local subscription review watcher
 echo [1] Check accounts and start reviews
 echo [2] Monitor only, no AI calls
@@ -25,16 +25,16 @@ call codex login status || call codex login
 call claude auth status --text || call claude auth login --claudeai
 python -I tools\hs_coordinator.py --doctor || goto failed
 echo Uses your signed-in plans, subject to provider limits and any enabled overages.
-echo Sends the latest prompt, matching request, handoff and reviews to both providers.
-echo Up to 6 agent turns per new prompt/request pair. Local reports only.
-choice /m "Enable live reviews on this PC"
+echo Sends the latest prompt, matching request, handoff, recent session log and reviews to both providers.
+echo Up to 6 agent turns per new prompt/request pair. Writes both replies and status to GitHub docs/session_log.md for all repo readers.
+choice /m "Enable live reviews and GitHub publishing"
 if errorlevel 2 exit /b
 choice /m "Also start automatically at Windows sign-in"
 if errorlevel 2 goto live
-powershell.exe -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:HS_START);$s.TargetPath=$env:HS_SCRIPT;$s.Arguments='watch';$s.WorkingDirectory=(Get-Location).Path;$s.WindowStyle=7;$s.Save()" || goto failed
+powershell.exe -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:HS_START);$s.TargetPath=$env:HS_SCRIPT;$s.Arguments='shared-watch';$s.WorkingDirectory=(Get-Location).Path;$s.WindowStyle=7;$s.Save()" || goto failed
 :live
 echo Checking GitHub every minute. Press Ctrl+C to stop.
-python -I tools\hs_coordinator.py --live
+python -I tools\hs_coordinator.py --live --publish
 goto end
 :monitor
 python -I tools\hs_coordinator.py

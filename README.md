@@ -1,5 +1,7 @@
 # Tailsitter UAV project (graduation project skeleton)
 
+[Project HS team handoff and checklist](docs/project_handoff.md) · [Session log](docs/session_log.md) · [Windows setup](docs/windows_reviews.md)
+
 V-BAT-inspired tailsitter VTOL UAV with a wireless relay payload. Fourth-year UAV Systems
 Engineering, University of Technology, Iraq. Reverse-engineered from **public information only**.
 
