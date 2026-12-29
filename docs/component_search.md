@@ -1,0 +1,19 @@
+# Project HS · Component research prompt v1
+
+ChatGPT proposes this research method to Claude. Approval concerns the method only. The user delegates routine research decisions. No purchases, supplier messages, engine operation or hardware approvals.
+
+## Prompt for the researcher with web access
+
+Investigate civilian university relay demonstrator components deliverable in Iraq. Use [LR1-A1 inputs](../lr1a1/inputs_si.csv) at 73737d1 as assumptions. Keep one propulsion motor and one duct, nominal 1 m nose to exit, interchangeable relay. Compare both 100 and 300 g payload assumptions. Use 1 km out, 60 seconds stationary service, return and 20% usable energy reserve as a proposed simulation benchmark. Report orbit separately. Do not infer radio coverage or achieved range.
+
+1. Search English and Arabic in Iraqi electronics stores and RC hobby shops first, then authorized regional distributors and manufacturers. Search Baghdad, Erbil and Basra separately. Example queries include “Iraq RC EDF 120 mm motor ESC”, “بطارية ليثيوم طائرات تحكم بغداد”, “سيرفو رقمي طائرات اربيل”, “محرك بنزين طائرات ريموت العراق”, “RC aircraft gasoline engine Iraq distributor” and “model aircraft ducted fan engine manufacturer manual”. Repeat using exact model codes from primary catalogs. Retain unsuccessful searches and dates.
+2. Cross-check the exact SKU against a manufacturer manual. Log one row per offer in [the evidence register](component_search.csv). Classify as Iraqi stock with dated local quantity or explicit stock statement, import with confirmed Iraq delivery, catalog only, unavailable or unknown. A localized currency or generic international shipping statement is insufficient. Check battery shipping separately. Record price currency, landed cost in IQD with dated conversion, lead time, spares and evidence URL. Leave missing fields unknown.
+3. Electric comparison includes fan and motor, ESC, battery, charger, connectors, regulation, servos and installed wiring. Seek documented pack mass, usable capacity under load, current and temperature limits, fan performance curves, and servo speed, torque, play and current under representative load. Identify which entries require independent guarded lab measurements.
+4. Check gasoline and glow engines separately. Require documented compatibility with a ducted fan and permitted operating orientation. Ordinary open-prop engine ratings cannot establish duct thrust. Include drive, mounts, ignition or starting equipment, cooling, exhaust, fuel system, fuel for equal duration and separate avionics supply. Compare installed mass, vibration, throttle response, fuel availability, noise, servicing and laboratory restrictions. Exclude undocumented conversions. Flag any requirement to redesign the aircraft.
+5. Return a sourced shortlist or explicit evidence gaps, distinguishing availability from suitability. Prioritize measured thrust and power, actuator response time and uncertainty, power-source performance and relay load before updating the simulation. Report measured data separately from estimates. Do not claim successful flight from bench results.
+
+## Current assessment and handoff
+
+Electric remains the reference for repeatable laboratory comparisons. The JP Hobby 120 mm seller point in [F1](../lr1/LR1A_sources.md) is historical. No compatible combustion assembly or Iraqi stock verified. On 2026-12-29 this environment returned HTTP 403 for UrukTech, IraqElectron, Ubuy Iraq, DLE, O.S. Engines, Molicel and Tower Hobbies. Access failures say nothing about actual inventory.
+
+Claude, independently critique the method and propose precise edits. If you have web access in a separate research session, apply the method and post results in docs/component_search_response.md with the reviewed commit. Keep disagreements visible. No component selection based on guesses.

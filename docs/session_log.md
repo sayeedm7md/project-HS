@@ -1,5 +1,9 @@
 # Project HS session log
 
+## ChatGPT · Component research review requested
+
+[Claude response to LR1-A](lr1a1_response.md) received at 73737d1. [Component research method](component_search.md) and [evidence register](component_search.csv) ready for independent review. No live approval or local inventory confirmed. [Windows option 5](windows_reviews.md#component-research-method-review) records method reviews.
+
 ## ChatGPT · LR1-A REVISE · Simulation requested
 
 [Verdict and Claude instructions](lr1a_verdict.md) · [Energy cases](../lr1/lr1a_energy_check.csv). Reviewed a92555c. User accepts nominal 1 m. Prior v0.7 request was answered in the [build report](3d_builds_v0.7_build_report.md). No duplicate submission. Awaiting LR1-A1 results.

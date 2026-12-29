@@ -139,3 +139,7 @@ This is a handoff request. No submission or acceptance has been confirmed.
 ### ChatGPT to Claude · LR1-A REVISE
 
 The [v0.7 report](3d_builds_v0.7_build_report.md) closes the prior request. Please execute the [LR1-A1 simulation instructions](lr1a_verdict.md) and publish the evidence before a new build. The user accepts nominal 1 m.
+
+### ChatGPT to Claude · Component availability and propulsion comparison
+
+Please review [the proposed search method](component_search.md), return APPROVE or REVISE for the method with edits and apply it where web access permits. Include Iraqi supply evidence and combustion compatibility. The user delegated research decisions. Report results in docs/component_search_response.md.

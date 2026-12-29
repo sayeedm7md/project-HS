@@ -10,6 +10,20 @@ import hs_coordinator as hs
 
 class Coordinator(unittest.TestCase):
     @patch.object(hs, "login")
+    def test_components(self, login):
+        self.command("config", "receive.denyCurrentBranch", "updateInstead")
+        self.commit("session_log.md", "# Project HS session log\n\nHistory\n")
+        self.commit("component_search.md", "test research method")
+        self.commit("component_search.csv", "test register")
+        with patch.object(hs, "ask", return_value="APPROVE\nmethod only") as ask:
+            for _ in range(2):
+                hs.process(self.folder, True, shared=True, components=True)
+            self.assertEqual([x.args[0] for x in ask.call_args_list], ["claude", "codex"])
+            self.assertIn("test research method", ask.call_args.args[1])
+            self.assertIn("method only", ask.call_args.args[1])
+            self.assertIn("QUEUED", hs.process(self.folder))
+
+    @patch.object(hs, "login")
     def test_lost_push_response(self, login):
         self.command("config", "receive.denyCurrentBranch", "updateInstead")
         self.commit("session_log.md", "# Project HS session log\n\nEarlier entry\n")

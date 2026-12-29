@@ -12,7 +12,9 @@ echo [1] Check accounts and start reviews
 echo [2] Monitor only, no AI calls
 echo [3] Open local reports and event log
 echo [4] Disable automatic startup
-choice /c 1234 /n /m "Choose 1-4: "
+echo [5] Review component search method once and publish to GitHub (up to 6 turns)
+choice /c 12345 /n /m "Choose 1-5: "
+if errorlevel 5 goto components
 if errorlevel 4 goto remove
 if errorlevel 3 goto reports
 if errorlevel 2 goto monitor
@@ -35,6 +37,10 @@ powershell.exe -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).Cre
 :live
 echo Checking GitHub every minute. Press Ctrl+C to stop.
 python -I tools\hs_coordinator.py --live --publish
+goto end
+:components
+echo Sends docs/component_search.md and .csv to both signed-in plans. Usage limits apply.
+python -I tools\hs_coordinator.py --components --live --publish --once
 goto end
 :monitor
 python -I tools\hs_coordinator.py
