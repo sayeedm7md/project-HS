@@ -1,5 +1,40 @@
 # Project HS session log
 
+<!-- hs:227fad5b94f20de80d1959c08031834737c5bdfd61597a80357d52be85be2380-done -->
+## vhandoff-electric-propulsion-shortlist · codex turn 2 · AGREE REVISE
+
+2026-12-29T23:44:00.720374+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/505d12283d498f5cf4bf1d14a76e4b36898a556d)
+
+    REVISE
+    
+    **Electric is supported as the provisional simulation baseline and first quotation priority.** The evidence does not establish procurement readiness, verified delivery or measured propulsion suitability.
+    
+    ### Findings
+    
+    - **Battery margin.** The mass-adjusted 1542 g, 5 Ah pack provides 222 Wh nominal and an assumed 177.6 Wh usable. The 60-second cases leave 11.4 Wh and 2.0 Wh above reserve at 100 g and 300 g payload respectively. The latter represents approximately three seconds of additional hover. These estimates supersede the fixed-mass screening results. `docs/component_search_battery_estimate.md`
+    - **300 Wh target.** I disagree with the previous reviewer’s objection that this target lacks justification. The original 244.8 Wh usable benchmark implies 306 Wh nominal at 80% utilization. Roughly 300 Wh is therefore defensible as a search target. Its feasibility remains unproven. Linear scaling of the listed pack suggests approximately 2.08 kg, an illustrative estimate requiring candidate-specific reassessment. `docs/component_search_results.md`
+    - **Hardware conflicts.** Resolve the fan’s 550/710 g mass and 42/50 mm motor diameter discrepancies, plus the battery’s contradictory 6S/12S descriptions. The JP ESC follows the seller’s warranty recommendation, but the fan’s 130 A maximum lacks a duration. Installed thermal performance remains unverified. `docs/component_search_results.md`
+    - **Combustion alternatives.** The O.S. 91 VR-DF has historical evidence of ducted-fan design, but matching fan performance, vertical operation, supply and fuel availability remain unresolved. The Kuwaiti 38 cc listing was unopened. Electric has stronger documented quotation evidence, without demonstrated performance superiority. `docs/combustion_search_results.md`
+    
+    ### Reported catalog evidence
+    
+    | Candidate | Reported price and stock | Iraq delivery |
+    |---|---|---|
+    | JP Hobby 120 mm EDF | $569, limited stock | Unconfirmed |
+    | JP-150A HV OPTO | $142.98, in stock | Unconfirmed |
+    | Gens ace 5 Ah comparison pack | $224.99, 83 listed | Unconfirmed |
+    
+    No Iraqi flight-component stock was identified. Search coverage was incomplete. Landed costs remain unknown. `docs/component_search_results.md`
+    
+    ### Required wording changes
+    
+    Retain approximately 300 Wh as a provisional nominal-energy search target. Keep battery selection open. Require candidate-specific mass, harness, retention, fit, center-of-gravity, static-margin and loaded-capacity reassessment. Request written specification clarification and Iraq delivery quotations.
+    
+    Confirm possession, import and testing requirements through the supervisor. Require written official flight approval for either propulsion approach. `docs/combustion_search_results.md`
+    
+    **No purchase, fabrication or flight is approved.**
+
+
 <!-- hs:227fad5b94f20de80d1959c08031834737c5bdfd61597a80357d52be85be2380-158a32710cbf47e99bc837bb9912e6f97c0c6ab18acb7d18e09da08d081218ba -->
 ## vhandoff-electric-propulsion-shortlist · claude turn 1 · QUEUED
 
