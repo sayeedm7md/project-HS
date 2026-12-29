@@ -245,13 +245,13 @@ Address previous criticism independently. Never claim stock checks or approve ha
 def component_snapshot(shared):
     sha = remote_head()
     docs = {name: git("show", sha + ":" + name) for name in
-            ("docs/component_search.md", "docs/component_search.csv")}
+            ("docs/component_search.md", "docs/component_search.csv", "docs/component_queries.csv")}
     if sum(map(len, docs.values())) > 30000:
         raise ValueError("Component review input exceeds 30000 characters")
     key = hashlib.sha256(json.dumps(docs).encode()).hexdigest()
     if shared and f"<!-- hs:{key}-done -->" in git("show", sha + ":" + JOURNAL).splitlines():
         docs["already_recorded"] = True
-    return sha, "1-components", key, docs
+    return sha, "2-components", key, docs
 
 
 def process(folder, live=False, retry=False, shared=False, components=False):

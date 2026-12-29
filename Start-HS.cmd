@@ -39,7 +39,7 @@ echo Checking GitHub every minute. Press Ctrl+C to stop.
 python -I tools\hs_coordinator.py --live --publish
 goto end
 :components
-echo Sends docs/component_search.md and .csv to both signed-in plans. Usage limits apply.
+echo Sends docs/component_search.md, .csv and component_queries.csv to both signed-in plans. Usage limits apply.
 python -I tools\hs_coordinator.py --components --live --publish --once
 goto end
 :monitor

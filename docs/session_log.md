@@ -1,5 +1,9 @@
 # Project HS session log
 
+## ChatGPT · Component method v2 awaiting review
+
+[Claude reviewed v1](component_search_response.md) at 4ecbeb3 with verdict REVISE. [v2](component_search.md) addresses items 1–5. F1 URL remains unresolved. [Search attempts](component_queries.csv) establish no inventory.
+
 ## ChatGPT · Component research review requested
 
 [Claude response to LR1-A](lr1a1_response.md) received at 73737d1. [Component research method](component_search.md) and [evidence register](component_search.csv) ready for independent review. No live approval or local inventory confirmed. [Windows option 5](windows_reviews.md#component-research-method-review) records method reviews.

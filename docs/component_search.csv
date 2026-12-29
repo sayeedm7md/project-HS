@@ -1,5 +1,10 @@
-date,category,model,seller,location,availability,offer_url,manual_url,price,currency,landed_IQD,delivery_days,spares,installed_mass_g,suitability,evidence_gap
-2026-12-29,electric fan,JP Hobby 120 mm 12S 760 Kv,Turbines RC,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unverified,Historical F1 only
-2026-12-29,combustion engine,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unverified,No matched duct system confirmed
-2026-12-29,battery,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unverified,Pack specs and shipping unknown
-2026-12-29,servo,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unverified,Loaded response unknown
+date,category,model,seller,location,availability,offer_url,manual_url,price,currency,landed_IQD,delivery_days,spares,installed_mass_g,suitability,evidence_gap,SKU,access_date,stock_date,city,IQD_per_currency,FX_date,FX_source,shipping_IQD,customs_IQD,other_fees_IQD,battery_shipping,unit_mass_g,nominal_V,max_V,continuous_A,peak_A,peak_duration_s,bench_A,bench_W,thrust_kgf,capacity_Ah,capacity_Wh,spec_source
+2026-12-29,electric fan,JP Hobby 120 mm 12S 760 Kv,Turbines RC,,,,,,,,,,,unverified,Exact URL missing. Access date as reported by Claude. Mass includes lip. Continuous rating unknown.,,2026-12-29,,,,,,,,,,710,44.4,,,,,112,4972,7.5,,,F1 seller figures via Claude only
+2026-12-29,combustion engine,,,,,,,,,,,,,unverified,No matched duct system confirmed,,,,,,,,,,,,,,,,,,,,,,,
+2026-12-29,battery,,,,,,,,,,,,,unverified,Pack specs and shipping unknown,,,,,,,,,,,,,,,,,,,,,,,
+2026-12-29,servo,,,,,,,,,,,,,unverified,Loaded response unknown,,,,,,,,,,,,,,,,,,,,,,,
+,ESC,,,,,,,,,,,,,unverified,No verified offer,,,,,,,,,,,,,,,,,,,,,,,
+,charger,,,,,,,,,,,,,unverified,No verified offer,,,,,,,,,,,,,,,,,,,,,,,
+,connectors,,,,,,,,,,,,,unverified,No verified offer,,,,,,,,,,,,,,,,,,,,,,,
+,regulator,,,,,,,,,,,,,unverified,No verified offer,,,,,,,,,,,,,,,,,,,,,,,
+,wiring,,,,,,,,,,,,,unverified,No verified offer,,,,,,,,,,,,,,,,,,,,,,,
