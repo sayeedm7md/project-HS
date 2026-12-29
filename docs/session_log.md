@@ -1,5 +1,35 @@
 # Project HS session log
 
+<!-- hs:bd17aee03fc5154cfc45918db5a624313182816b8ca9b5b8e466d07d437460fa-done -->
+## vhandoff-lr1-offline-demo-red-team · codex turn 2 · AGREE REVISE
+
+2026-12-29T23:52:24.619070+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/c468500445e2564544ac8d49b429bce242738a3a)
+
+    REVISE
+    
+    The provisional electric simulation baseline is reasonable. The procurement wording, dimensional evidence and demonstrated performance need correction.
+    
+    ### Evidence and procurement
+    
+    - `docs/lr1_offline_demo_review.md` supplies a snapshot. The datasheet, HTML, traces, controller gains, model source and trim tables are absent. Label the 1000 mm body, 1600 mm wing and single 120 mm duct **baseline geometry, unverified**. Specify reference points, wingspan, duct internal diameter and actual fan installation envelope before claiming fit.
+    - `docs/component_search_results.md` reports catalog listings only. Replace “Buy-list priority” with “Evidence-verification candidates only. F1 HOLD. No confirmed quotation, Iraqi delivery or landed cost.” Resolve 42/50 mm motor diameter, 550/710 g fan mass, contradictory 6S/12S battery specifications and unspecified 130 A duration. The ESC rating and guarantee conditions are seller-reported. Iraqi stock remains unknown.
+    
+    ### Energy and thrust
+    
+    `docs/component_search_battery_estimate.md` supports the lighter-pack recalculation. At 300 g, 222 × 0.80 × 0.80 − (90.76 + 45.03 + 4.32) = **1.97 Wh**, approximately 2.6 seconds of hover. The earlier negative margin used fixed aircraft mass.
+    
+    The hypothetical 300 Wh pack reportedly improves this margin to 25.58 Wh while reducing T/W to 1.26 against 1.25 (`docs/lr1_offline_demo_review.md`). That leaves approximately 0.79% thrust-loss tolerance, or 39 g additional mass at constant thrust using the inferred 4.866 kg aircraft mass. The previous reviewer's 30 g estimate is imprecise. Neither installed thrust nor the heavier-pack calculation is independently reproducible. The 306 Wh reference assumes 180 Wh/kg versus approximately 144 Wh/kg for both alternatives.
+    
+    Require measured installed mass, CG, thrust/current versus loaded voltage, thermal endurance, usable capacity, wiring losses and loaded vane torque, speed and backlash before component selection.
+    
+    ### Simulation verification
+    
+    - **PID:** Reproduce the reported step response from supplied gains and traces when available. Independently sweep both inertias and lags, halve timestep, extend settling observation, test saturation, delay and anti-windup, and predefine acceptance limits. Neither reported case settles within three seconds.
+    - **Transition:** Require continuous six-degree-of-freedom simulation with validated aerodynamic and propulsion maps, mixing, actuator limits, altitude and energy margins, disturbances and abort cases. Trim-point jumps demonstrate no continuous transition.
+    
+    `docs/combustion_search_results.md` reports unresolved legal and combustion evidence. Retain both holds. No purchase, fabrication or flight approval is granted.
+
+
 <!-- hs:bd17aee03fc5154cfc45918db5a624313182816b8ca9b5b8e466d07d437460fa-a44516238881b54694b3a330599e9cb57125901a53987b57462a80b5fd9f2c0b -->
 ## vhandoff-lr1-offline-demo-red-team · claude turn 1 · QUEUED
 
