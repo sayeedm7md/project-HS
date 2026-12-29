@@ -1,0 +1,56 @@
+# Project HS | Prototype and relay review 0.1
+
+Working agreement for the two teams, subject to supervisor review. Record the date, source, units, configuration and reviewer with each new measurement. Keep previous entries in version control.
+
+## Proposed UAV Chapter 1 revisions
+
+### 1.8 Aim
+
+This project aims to develop a small, predominantly 3D-printed ducted-fan tailsitter demonstrator and to evaluate how closely its measured control responses agree with simulation under comparable laboratory conditions. The simulated mission covers vertical take-off, hover in wind, forward transition, cruise to a designated relay location, return to hover and station keeping. Physical demonstrations will distinguish sensor and actuator response, measured thrust and aircraft motion. Flight testing is conditional on technical readiness and written approval.
+
+### 1.9 Scope clarification
+
+The fuselage length shall not exceed 500 mm. The team will document the measurement endpoints on a dimensioned drawing and report overall aircraft length separately. Public V-BAT proportions are a design preference subject to component availability and measured constraints. A restrained demonstration cannot establish free-flight stability. Any scale-up study remains preliminary and unvalidated.
+
+### 1.10 Methodology
+
+The team will document available components, measure the assembled demonstrator and update the simulation to match its configuration. Each comparison will use the same input history, initial conditions and physical constraints. The team will compare time-aligned records across repeated trials and report measurement uncertainty. Separate trials will be reserved for evaluation after model adjustments. Simulated mission phases without matching experiments will be identified explicitly.
+
+### 1.11 Significance
+
+The study will identify which behaviours of a student-built demonstrator can be predicted from a simplified simulation, where prediction errors arise and which questions require further testing. The resulting interface record will allow the relay team to evaluate compatibility independently.
+
+## Proposed relay Chapter 1 clarification for sections 1.8–1.9
+
+The primary evaluation compares direct and relayed communication under documented ground conditions. A raised support permits testing independently of aircraft readiness. The teams will verify physical and electrical compatibility separately. An airborne comparison requires aircraft readiness and written approval. Ground measurements alone cannot establish airborne performance.
+
+## Shared evidence register
+
+| ID | Question | Current evidence | Next evidence and owner |
+|---|---|---|---|
+| G1 | Does the fuselage fit? | 500 mm maximum per student. Current 600 mm model exceeds it. | UAV team, drawing and measured length |
+| G2 | How close are the proportions? | Reference dimensions unverified | UAV team, same-variant span, length, body diameter and wing area with sources |
+| P1 | What can be purchased in Iraq? | No verified stock or installed masses | Purchasing team, dated quotes and complete parts list |
+| I1 | What does the relay require? | 100 g placeholder only | Relay team, measured installed mass including cables, dimensions, mounting position, supply voltage, average and peak input power |
+| I2 | Can the aircraft accept it? | Undetermined | Joint review, available space, mass, balance, power and interference checks |
+| S1 | Does the model cover the mission? | Single-axis hover pitch only | Simulation team, phase logs, wind assumptions, attitude and position errors |
+| B1 | Do sensors and vanes respond? | Pending | UAV team, propulsion disconnected, independent angle reference, recorded commands and measured deflections |
+| B2 | Does thrust match prediction? | Pending | Lab supervisor, approved guarded stand, calibrated force readings and uncertainty |
+| R1 | Does the relay improve communication? | Single-link estimate only | Relay team, matched direct and relayed trials, delivery, latency and gaps |
+
+## Procurement record
+
+For each option record supplier, date, model, domestic stock or import, price in IQD, lead time, spare availability, included parts, mass source and bench evidence. Compare complete installed systems for the same demonstration duration. Count the fan, duct, drive, mounting, wiring and controls once. Include battery and speed controller for electric, or engine accessories, tank, fuel, ignition and exhaust where applicable for combustion. Record any separate avionics supply. Keep unknown masses blank.
+
+## Demonstration limits
+
+Use a propulsion-disconnected attitude demonstration with the rotor removed and pinch points guarded. Powered tests require a lab-approved fixture, containment, remote shutdown and supervision. Do not hand-hold a running aircraft or suspend it from a ceiling string. Compare constrained motion only with a model of the same fixture. Agree on error limits before evaluation and report unsuccessful trials.
+
+## ChatGPT–Claude handoff
+
+Before working, read the latest committed version on the intended branch. Record the date, agent, branch or commit, scope, evidence, changes, open questions and next steps. Preserve earlier entries and distinguish measured results from simulation.
+
+Git branches do not sync automatically, and the assistants do not communicate directly. Sync changes deliberately before using this record on another branch. Keep original PDFs, simulation code and design parameters unchanged unless the user instructs otherwise.
+
+### 2026-12-29 — Initial handoff
+This review was copied from ChatGPT's cloud workspace, based on claude/project-thread-kh2kzb. The separate Claude branch claude/project-thread-ciwmwc was four commits ahead and did not contain this file when checked. Verify and sync the intended branch before either assistant continues.
