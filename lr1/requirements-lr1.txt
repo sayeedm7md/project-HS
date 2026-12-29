@@ -1,0 +1,4 @@
+# LR1 scripts, as run on 29 Dec 2026 (Python 3.13)
+aerosandbox==4.6.2
+numpy==2.5.3
+matplotlib==3.11.2

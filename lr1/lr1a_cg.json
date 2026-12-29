@@ -1,0 +1,67 @@
+{
+ "target_cg_m": 0.554,
+ "items": {
+  "fan_unit": {
+   "kg": 0.71,
+   "x_m": 0.93
+  },
+  "duct_shroud_vanes_legs": {
+   "kg": 0.3,
+   "x_m": 0.94
+  },
+  "servos_vanes": {
+   "kg": 0.12,
+   "x_m": 0.92
+  },
+  "esc": {
+   "kg": 0.2,
+   "x_m": 0.8
+  },
+  "wiring_misc": {
+   "kg": 0.12,
+   "x_m": 0.6
+  },
+  "wing": {
+   "kg": 0.365,
+   "x_m": 0.6
+  },
+  "fuselage_shell": {
+   "kg": 0.451,
+   "x_m": 0.43
+  },
+  "fc_gnss_rx_telemetry": {
+   "kg": 0.15,
+   "x_m": 0.08
+  },
+  "companion_computer": {
+   "kg": 0.07,
+   "x_m": 0.12
+  }
+ },
+ "payload_100g": {
+  "total_kg": 4.286,
+  "battery_centre_m": 0.35,
+  "battery_span_m": [
+   0.14,
+   0.56
+  ]
+ },
+ "payload_200g": {
+  "total_kg": 4.386,
+  "battery_centre_m": 0.346,
+  "battery_span_m": [
+   0.136,
+   0.556
+  ]
+ },
+ "payload_300g": {
+  "total_kg": 4.486,
+  "battery_centre_m": 0.343,
+  "battery_span_m": [
+   0.133,
+   0.553
+  ]
+ },
+ "cg_shift_100_to_300g_without_battery_move_mm": 2.7,
+ "battery_slide_per_mm_cg_mm": 2.52
+}
