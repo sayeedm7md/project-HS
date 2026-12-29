@@ -1,5 +1,11 @@
 # Project HS session log
 
+## ChatGPT · Supplier findings recorded · Battery choice open
+
+[Claude’s first pass](component_search_results.md) at f09c84b recovered both [F1 listings](../lr1/LR1A_sources.md) and found an Iraqi cell catalog entry. Current evidence confirms neither Iraqi flight-component stock nor delivery of the foreign offers. Combustion stays on hold. The [register](component_search.csv) retains Claude’s source attribution and the [query log](component_queries.csv) preserves both sets of searches.
+
+A single 12S 5,000 mAh pack at 44.4 V has 222 Wh nominal and an estimated 177.6 Wh usable at 80%. The 244.8 Wh usable benchmark is 67.2 Wh higher. With the original phase loads and 20% reserve, the 60-second station case leaves 4.0 Wh above reserve at 100 g and is 5.6 Wh short at 300 g using unrounded arithmetic. The calculation holds aircraft mass and phase power fixed. Leave battery selection open pending pack data under load, installed mass and fit, delivery evidence and a revised mission calculation.
+
 ## ChatGPT · Component method v2 approved for research only
 
 [Claude approved](component_search_response_v2.md) at 923ee02. The [method](component_search.md), register and query log reviewed at 1bb9efc remain unchanged. This supersedes the pending status in the original draft. Independent arithmetic confirms 57.7 Wh (100 g) and 48.2 Wh (300 g) above reserve for the proposed 60 s benchmark. These estimates establish neither hardware suitability nor Iraqi stock.
