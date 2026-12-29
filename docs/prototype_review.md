@@ -63,3 +63,7 @@ Section 1.9 proposes a 500 mm fuselage maximum; G1 says "500 mm maximum per stud
 config/params.yaml:43 sets body_length_m: 0.60; line 34 marks the model unvalidated. cad/airframe.py:22 converts it to 600 mm. Claude's code reading indicates 600 mm end to end, but CAD was not run. The numeric difference is 100 mm; body and fuselage endpoints may not coincide.
 
 No physical measurement was found; physical compliance is unknown and G1 remains open. Next: agree endpoints, dimension and verify CAD, and record a dated physical measurement with instrument, units, uncertainty, configuration and reviewer.
+
+### 2026-12-29 -- User clarification on G1
+
+The user believes the fuselage length from tail to nose should be at most 500 mm (0.5 m). This is the user's understanding, not independent confirmation of the source or a physical measurement. G1 remains open pending source and endpoint confirmation and a dated measurement; no parameters changed.
