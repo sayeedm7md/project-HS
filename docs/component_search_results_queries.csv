@@ -1,0 +1,23 @@
+date,site,query,result
+2026-12-29,web search,JP Hobby 120mm EDF 12S 760KV turbines-rc,listing URLs found
+2026-12-29,turbines-rc.com,CW and CCW listings; delivery page,read; Iraq not mentioned
+2026-12-29,web search,Iraq RC EDF 120mm motor ESC shop Baghdad,no local RC shop or 120 mm EDF offer
+2026-12-29,web search,بطارية ليثيوم طائرات تحكم بغداد متجر,no Baghdad seller
+2026-12-29,web search,سيرفو رقمي طائرات اربيل متجر الكترونيات,no Erbil seller
+2026-12-29,web search,محرك بنزين طائرات ريموت العراق,no Iraqi engine seller
+2026-12-29,web search,محل طائرات ريموت كنترول هواية البصرة محرك سيرفو بطارية ليبو,no Basra seller
+2026-12-29,web search,Basra electronics store RC brushless motor lipo battery servo Iraq online shop,no local seller
+2026-12-29,web search,Erbil RC hobby shop airplane drone parts LiPo servo Kurdistan store,no local seller
+2026-12-29,web search,متجر الكترونيات العراق محرك براشلس ESC بطارية ليبو سيرفو توصيل بغداد دينار,ecity-iq.com lead
+2026-12-29,web search,Iraq online electronics store brushless motor ESC LiPo servo price IQD,industrial supplier in Erbil only
+2026-12-29,web search,RC aircraft gasoline engine Iraq distributor; ducted fan gasoline engine manual,no distributor or ducted manual
+2026-12-29,web search,DLE gasoline engine user manual ducted fan inverted vertical mounting,no statement found in snippets
+2026-12-29,ecity-iq.com,"home, categories, EVE 25P page","18650 cells in IQD; no LiPo, ESC or RC servo seen"
+2026-12-29,web search,JP Hobby 150A 12S HV ESC,offer found
+2026-12-29,web search,Hobbywing FlyFun 160A HV OPTO V5; Platinum 150A V5,manufacturer page found; Platinum 150A is 3-8S
+2026-12-29,web search,12S 5000mAh lipo 44.4V,offer found
+2026-12-29,web search,Molicel INR-21700-P45B datasheet,retailer snippets only
+2026-12-29,imrbatteries.com,molicel_p45b.pdf,HTTP 404
+2026-12-29,web search,KST X10 servo specifications,manufacturer sheet found
+2026-12-29,web search,Ubuy Iraq lipo battery shipping restrictions,carrier snippets only
+2026-12-29,ubuy.iq,shipping policy,"HTTP 403, unknown"
