@@ -1,0 +1,186 @@
+{
+ "cg_target_m": 0.551,
+ "payload_centre_m": 0.635,
+ "payload_100g": {
+  "total_kg": 4.286,
+  "battery_m": [
+   0.1312,
+   0.5512
+  ],
+  "stations": [
+   [
+    "avionics_bay",
+    [
+     0.02,
+     0.11
+    ]
+   ],
+   [
+    "battery_12S2P_21700",
+    [
+     0.1312,
+     0.5512
+    ]
+   ],
+   [
+    "spar_tube_12mm",
+    [
+     0.563,
+     0.575
+    ]
+   ],
+   [
+    "payload_bay",
+    [
+     0.585,
+     0.685
+    ]
+   ],
+   [
+    "wing_rear_pin",
+    [
+     0.7,
+     0.71
+    ]
+   ],
+   [
+    "esc_in_tail_cone",
+    [
+     0.7625,
+     0.8375
+    ]
+   ],
+   [
+    "duct",
+    [
+     0.87,
+     1.0
+    ]
+   ]
+  ],
+  "gaps": [
+   {
+    "between": "avionics_bay / battery_12S2P_21700",
+    "gap_mm": 21.2,
+    "ok": true
+   },
+   {
+    "between": "battery_12S2P_21700 / spar_tube_12mm",
+    "gap_mm": 11.8,
+    "ok": true
+   },
+   {
+    "between": "spar_tube_12mm / payload_bay",
+    "gap_mm": 10.0,
+    "ok": true
+   },
+   {
+    "between": "payload_bay / wing_rear_pin",
+    "gap_mm": 15.0,
+    "ok": true
+   },
+   {
+    "between": "wing_rear_pin / esc_in_tail_cone",
+    "gap_mm": 52.5,
+    "ok": true
+   },
+   {
+    "between": "esc_in_tail_cone / duct",
+    "gap_mm": 32.5,
+    "ok": true
+   }
+  ],
+  "all_gaps_ok": true
+ },
+ "payload_300g": {
+  "total_kg": 4.486,
+  "battery_m": [
+   0.1213,
+   0.5413
+  ],
+  "stations": [
+   [
+    "avionics_bay",
+    [
+     0.02,
+     0.11
+    ]
+   ],
+   [
+    "battery_12S2P_21700",
+    [
+     0.1213,
+     0.5413
+    ]
+   ],
+   [
+    "spar_tube_12mm",
+    [
+     0.563,
+     0.575
+    ]
+   ],
+   [
+    "payload_bay",
+    [
+     0.585,
+     0.685
+    ]
+   ],
+   [
+    "wing_rear_pin",
+    [
+     0.7,
+     0.71
+    ]
+   ],
+   [
+    "esc_in_tail_cone",
+    [
+     0.7625,
+     0.8375
+    ]
+   ],
+   [
+    "duct",
+    [
+     0.87,
+     1.0
+    ]
+   ]
+  ],
+  "gaps": [
+   {
+    "between": "avionics_bay / battery_12S2P_21700",
+    "gap_mm": 11.3,
+    "ok": true
+   },
+   {
+    "between": "battery_12S2P_21700 / spar_tube_12mm",
+    "gap_mm": 21.7,
+    "ok": true
+   },
+   {
+    "between": "spar_tube_12mm / payload_bay",
+    "gap_mm": 10.0,
+    "ok": true
+   },
+   {
+    "between": "payload_bay / wing_rear_pin",
+    "gap_mm": 15.0,
+    "ok": true
+   },
+   {
+    "between": "wing_rear_pin / esc_in_tail_cone",
+    "gap_mm": 52.5,
+    "ok": true
+   },
+   {
+    "between": "esc_in_tail_cone / duct",
+    "gap_mm": 32.5,
+    "ok": true
+   }
+  ],
+  "all_gaps_ok": true
+ }
+}

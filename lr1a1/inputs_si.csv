@@ -1,0 +1,39 @@
+name,value,unit,category,source_or_basis,used_in
+fuselage_length_nose_to_duct_exit,1.000,m,assumed (user decision),"user: stick to the 1 meter fuselage; ch1 says shorter than 1 m (G1 open)",all
+body_max_diameter,0.075,m,assumed,packaging choice,drag; packaging; VLM fuselage
+air_density_design,1.11,kg/m3,assumed,about 45 C near Baghdad,all
+air_density_ISA,1.225,kg/m3,supplier/standard,ISA,checks
+fan_diameter,0.120,m,supplier,turbines-rc JP Hobby 120 mm listing (F1),sizing
+fan_hub_diameter,0.055,m,assumed,not listed by seller,exit area
+fan_bench_thrust,73.6,N,supplier,F1: 7.5 kgf at 44.4 V,T/W; hover power
+fan_bench_power,4972,W,supplier,F1,hover efficiency calibration
+fan_unit_mass,0.710,kg,supplier,F1 (with lip),mass; CG
+installed_thrust_fraction,0.90,-,assumed,body blockage and vanes,T/W
+required_T_over_W,1.25,-,supplier/patent,US 9365290 (P1),check
+cruise_fan_motor_esc_efficiency,0.40|0.52|0.65,-,assumed,pessimistic|central|optimistic,range
+drag_factor,1.35|1.15|1.00,-,assumed,pessimistic|central|optimistic,range
+battery_mass,1.70,kg,assumed,12S2P 21700 high-drain pack,mass; energy
+battery_specific_energy,150|180|200,Wh/kg,assumed,pack level,range
+battery_usable_fraction,0.80,-,assumed,,energy
+reserve_fraction_of_usable,0.20,-,assumed,,energy
+vertical_phase_time,110,s,assumed,"climb 60 m at 2 m/s + 10 s transition + 10 s back-transition + 60 m descent at 1 m/s",energy
+aux_electrical_load,0|10|20,W,unknown (cases),"flight controller, radios, relay; not specified by the relay team",energy
+loiter_power_factor,1.15,-,assumed,about 30 deg bank,energy
+payload_relay_mass,0.10|0.30,kg,unknown (cases),shared review placeholder | Claude upper case,mass; CG
+wing_span,1.60,m,assumed,design choice,all aero
+wing_root_tip_chord,0.230|0.1265,m,assumed,design choice,all aero
+wing_airfoil,MH 45,-,assumed,NeuralFoil polar at Re 2.7e5,trim; stall
+wing_incidence,4,deg,assumed,VLM trim sweep,trim
+wing_root_LE_station,0.500,m,assumed,VLM trim sweep,stability
+CLmax_3D,1.05,-,assumed,"aligned in LR1-A1 (was 1.15 in sizing, 1.05 in transition)",stall; transition
+span_efficiency,0.85,-,assumed,,induced drag
+duct_chord,0.130,m,assumed,fan 80 mm + stators/vanes 50 mm,VLM; drag
+duct_inlet_station,0.870,m,assumed,"aligned in LR1-A1 (was 0.880 in transition, 0.870 in VLM)",VLM; trim points
+duct_mean_radius,0.064,m,supplier/assumed,120 ID / 136 OD,VLM
+vanes,8 x 0.032 x 0.048,m,assumed,Hogge area fraction 0.92 (P5),control capacity
+vane_CLmax,0.85,-,assumed,,control capacity
+duct_fins,4 x 0.090 span; 0.10/0.07 chord,m,assumed,,stability; stance
+cg_target,0.551,m,assumed,"8% MAC on the fuselage-corrected fan-off neutral point (LR1-A1)",trim; packaging
+spar_station,0.569,m,assumed,30% root chord (LR1-A1),packaging
+payload_bay,0.585-0.685,m,assumed,moved 20 mm aft of the spar (LR1-A1),packaging
+measured_values,none,-,unknown,no measurement of this airframe exists,
