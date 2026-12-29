@@ -1,0 +1,104 @@
+{
+ "placement": {
+  "x_le": 0.23686190066410673,
+  "x_np": 0.28343333645964086,
+  "x_cg": 0.27475740305847185,
+  "SM": 0.06228704673834108,
+  "mac": 0.13928952897085262,
+  "mass": 3.4421117315016567,
+  "S": 0.25245,
+  "Cnb": 0.03029835998160946,
+  "Clb": -0.02180681795611932,
+  "te_root": 0.40686190066410677,
+  "te_ok": false,
+  "lay": {
+   "x_bat": 0.1975,
+   "x_pay": 0.3325,
+   "packed_to": 0.37000000000000005
+  },
+  "payload_first": false,
+  "S_with_cutout": 0.24534203825384152
+ },
+ "mass_items": {
+  "fan_unit": {
+   "kg": 0.71,
+   "x": 0.41
+  },
+  "duct_shroud_vanes_legs": {
+   "kg": 0.3,
+   "x": 0.445
+  },
+  "servos_vanes": {
+   "kg": 0.12,
+   "x": 0.465
+  },
+  "esc_in_nose": {
+   "kg": 0.2,
+   "x": 0.06
+  },
+  "fc_gnss_rx_telemetry": {
+   "kg": 0.15,
+   "x": 0.05
+  },
+  "wiring_misc": {
+   "kg": 0.1,
+   "x": 0.25
+  },
+  "fuselage_shell": {
+   "kg": 0.192,
+   "x": 0.19
+  },
+  "battery": {
+   "kg": 1.2,
+   "x": 0.198
+  },
+  "payload_relay": {
+   "kg": 0.1,
+   "x": 0.333
+  },
+  "wing": {
+   "kg": 0.37,
+   "x": 0.308
+  }
+ },
+ "cg_shift_100_to_300g_mm": 3.1708306168696243,
+ "trim": [
+  {
+   "i_w": 5.0,
+   "trim_alpha": 0.7536289050554074,
+   "CL_trim": 0.5168754938046878,
+   "Cm_alpha_per_rad": -0.3429213164433061
+  },
+  {
+   "i_w": 6.0,
+   "trim_alpha": 0.7365829509371532,
+   "CL_trim": 0.6036000246389489,
+   "Cm_alpha_per_rad": -0.3429025289540978
+  },
+  {
+   "i_w": 7.0,
+   "trim_alpha": 0.7200081889303489,
+   "CL_trim": 0.6906963440941479,
+   "Cm_alpha_per_rad": -0.34288199177531753
+  }
+ ],
+ "cl_target_best_range": 0.704,
+ "ground_tipover_wind_ms_face_on": 9.85814796165107,
+ "cg_height_above_feet_m": 0.22524259694152815
+}
+{'V': 0, 'theta_deg': 90.0, 'T_over_Tmax': 0.56, 'vane_use': 0.0, 'vane_cap_Nm': np.float64(1.88)}
+{'V': 2, 'theta_deg': 86.79, 'T_over_Tmax': 0.56, 'M_aero_Nm': np.float64(-0.14), 'vane_cap_Nm': np.float64(1.88), 'vane_use': np.float64(0.07)}
+{'V': 4, 'theta_deg': 81.09, 'T_over_Tmax': 0.56, 'M_aero_Nm': np.float64(-0.3), 'vane_cap_Nm': np.float64(1.89), 'vane_use': np.float64(0.16)}
+{'V': 6, 'theta_deg': 73.12, 'T_over_Tmax': 0.55, 'M_aero_Nm': np.float64(-0.49), 'vane_cap_Nm': np.float64(1.89), 'vane_use': np.float64(0.26)}
+{'V': 8, 'theta_deg': 63.61, 'T_over_Tmax': 0.52, 'M_aero_Nm': np.float64(-0.66), 'vane_cap_Nm': np.float64(1.86), 'vane_use': np.float64(0.36)}
+{'V': 10, 'theta_deg': 53.66, 'T_over_Tmax': 0.48, 'M_aero_Nm': np.float64(-0.81), 'vane_cap_Nm': np.float64(1.8), 'vane_use': np.float64(0.45)}
+{'V': 12, 'theta_deg': 44.3, 'T_over_Tmax': 0.43, 'M_aero_Nm': np.float64(-0.91), 'vane_cap_Nm': np.float64(1.7), 'vane_use': np.float64(0.54)}
+{'V': 14, 'theta_deg': 36.12, 'T_over_Tmax': 0.38, 'M_aero_Nm': np.float64(-0.97), 'vane_cap_Nm': np.float64(1.6), 'vane_use': np.float64(0.61)}
+{'V': 16, 'theta_deg': 3.18, 'T_over_Tmax': 0.02, 'M_aero_Nm': np.float64(0.09), 'vane_cap_Nm': np.float64(0.27), 'vane_use': np.float64(0.34)}
+{'V': 16, 'theta_deg': 5.34, 'T_over_Tmax': 0.03, 'M_aero_Nm': np.float64(-0.04), 'vane_cap_Nm': np.float64(0.29), 'vane_use': np.float64(0.12)}
+{'V': 16, 'theta_deg': 29.26, 'T_over_Tmax': 0.33, 'M_aero_Nm': np.float64(-1.0), 'vane_cap_Nm': np.float64(1.5), 'vane_use': np.float64(0.67)}
+{'V': 18, 'theta_deg': 1.09, 'T_over_Tmax': 0.02, 'M_aero_Nm': np.float64(0.1), 'vane_cap_Nm': np.float64(0.3), 'vane_use': np.float64(0.34)}
+{'V': 18, 'theta_deg': 8.29, 'T_over_Tmax': 0.05, 'M_aero_Nm': np.float64(-0.34), 'vane_cap_Nm': np.float64(0.44), 'vane_use': np.float64(0.78)}
+{'V': 18, 'theta_deg': 23.64, 'T_over_Tmax': 0.29, 'M_aero_Nm': np.float64(-1.01), 'vane_cap_Nm': np.float64(1.42), 'vane_use': np.float64(0.72)}
+{'V': 20, 'theta_deg': 10.86, 'T_over_Tmax': 0.09, 'M_aero_Nm': np.float64(-0.62), 'vane_cap_Nm': np.float64(0.7), 'vane_use': np.float64(0.9)}
+{'V': 20, 'theta_deg': 19.07, 'T_over_Tmax': 0.25, 'M_aero_Nm': np.float64(-1.01), 'vane_cap_Nm': np.float64(1.35), 'vane_use': np.float64(0.75)}

@@ -1,0 +1,585 @@
+{
+ "span_sweep": [
+  {
+   "span": 1.6,
+   "c_root": 0.19,
+   "taper": 0.6,
+   "eval": {
+    "name": "LR1-B",
+    "fan": "EDF120",
+    "L_total": 0.5,
+    "d_fus": 0.075,
+    "span": 1.6,
+    "S": 0.2432,
+    "AR": 10.53,
+    "mac": 0.1552,
+    "mass_kg": 3.395,
+    "mass": {
+     "fan_unit": 0.71,
+     "duct_shroud_vanes_legs": 0.3,
+     "servos_vanes": 0.12,
+     "esc_in_nose": 0.2,
+     "fc_gnss_rx_telemetry": 0.15,
+     "wiring_misc": 0.1,
+     "fuselage_shell": 0.192,
+     "battery": 1.2,
+     "payload_relay": 0.1,
+     "wing": 0.323
+    },
+    "T_max_N": 60.0,
+    "T_over_W": 1.8,
+    "meets_1p25": true,
+    "hover_W": 1863,
+    "hover_A": 42,
+    "batt_C_hover": 7.8,
+    "V_stall": 14.6,
+    "V_trans_end_1p25Vs": 18.3,
+    "cruise": {
+     "V": 19.5,
+     "CL": 0.649,
+     "LD": 16.448,
+     "D": 2.024,
+     "P": 72.478,
+     "eta_p": 0.838,
+     "m_per_Wh": 968.569
+    },
+    "E_usable_Wh": 192,
+    "E_vertical_Wh": 63,
+    "E_reserve_Wh": 38,
+    "E_cruise_Wh": 91,
+    "still_air_range_km": 88.1,
+    "radius_no_loiter_km": 44.1,
+    "loiter_W": 83,
+    "hover_vs_cruise_power": 25.7,
+    "hover_1min_Wh": 31,
+    "loiter_1min_Wh": 1.4,
+    "radius_vs_station_loiter": [
+     {
+      "time_on_station_min": 0,
+      "radius_km": 44.1
+     },
+     {
+      "time_on_station_min": 10,
+      "radius_km": 37.3
+     },
+     {
+      "time_on_station_min": 20,
+      "radius_km": 30.6
+     },
+     {
+      "time_on_station_min": 30,
+      "radius_km": 23.9
+     }
+    ],
+    "radius_vs_station_hover": [
+     {
+      "time_hovering_on_station_min": 0,
+      "radius_km": 44.1
+     },
+     {
+      "time_hovering_on_station_min": 2,
+      "radius_km": 14.0
+     },
+     {
+      "time_hovering_on_station_min": 5,
+      "radius_km": 0.0
+     }
+    ]
+   },
+   "sensitivity": [
+    {
+     "case": "pessimistic",
+     "eta_cruise": 0.4,
+     "drag_factor": 1.35,
+     "batt_Whkg": 150.0,
+     "LD": 14.079,
+     "cruise_W": 132.642,
+     "range_km": 25.7,
+     "radius_km": 12.8,
+     "radius_20min_loiter_km": 0.4
+    },
+    {
+     "case": "central",
+     "eta_cruise": 0.52,
+     "drag_factor": 1.15,
+     "batt_Whkg": 180.0,
+     "LD": 15.257,
+     "cruise_W": 96.759,
+     "range_km": 53.5,
+     "radius_km": 26.7,
+     "radius_20min_loiter_km": 13.6
+    },
+    {
+     "case": "optimistic",
+     "eta_cruise": 0.65,
+     "drag_factor": 1.0,
+     "batt_Whkg": 200.0,
+     "LD": 16.448,
+     "cruise_W": 72.478,
+     "range_km": 88.1,
+     "radius_km": 44.1,
+     "radius_20min_loiter_km": 30.6
+    }
+   ]
+  },
+  {
+   "span": 1.8,
+   "c_root": 0.17,
+   "taper": 0.65,
+   "eval": {
+    "name": "LR1-B",
+    "fan": "EDF120",
+    "L_total": 0.5,
+    "d_fus": 0.075,
+    "span": 1.8,
+    "S": 0.2525,
+    "AR": 12.83,
+    "mac": 0.1424,
+    "mass_kg": 3.442,
+    "mass": {
+     "fan_unit": 0.71,
+     "duct_shroud_vanes_legs": 0.3,
+     "servos_vanes": 0.12,
+     "esc_in_nose": 0.2,
+     "fc_gnss_rx_telemetry": 0.15,
+     "wiring_misc": 0.1,
+     "fuselage_shell": 0.192,
+     "battery": 1.2,
+     "payload_relay": 0.1,
+     "wing": 0.37
+    },
+    "T_max_N": 60.0,
+    "T_over_W": 1.78,
+    "meets_1p25": true,
+    "hover_W": 1902,
+    "hover_A": 43,
+    "batt_C_hover": 7.9,
+    "V_stall": 14.5,
+    "V_trans_end_1p25Vs": 18.1,
+    "cruise": {
+     "V": 18.5,
+     "CL": 0.704,
+     "LD": 17.97,
+     "D": 1.878,
+     "P": 64.061,
+     "eta_p": 0.835,
+     "m_per_Wh": 1039.64
+    },
+    "E_usable_Wh": 192,
+    "E_vertical_Wh": 64,
+    "E_reserve_Wh": 38,
+    "E_cruise_Wh": 90,
+    "still_air_range_km": 93.2,
+    "radius_no_loiter_km": 46.6,
+    "loiter_W": 74,
+    "hover_vs_cruise_power": 29.7,
+    "hover_1min_Wh": 32,
+    "loiter_1min_Wh": 1.2,
+    "radius_vs_station_loiter": [
+     {
+      "time_on_station_min": 0,
+      "radius_km": 46.6
+     },
+     {
+      "time_on_station_min": 10,
+      "radius_km": 40.2
+     },
+     {
+      "time_on_station_min": 20,
+      "radius_km": 33.8
+     },
+     {
+      "time_on_station_min": 30,
+      "radius_km": 27.5
+     }
+    ],
+    "radius_vs_station_hover": [
+     {
+      "time_hovering_on_station_min": 0,
+      "radius_km": 46.6
+     },
+     {
+      "time_hovering_on_station_min": 2,
+      "radius_km": 13.7
+     },
+     {
+      "time_hovering_on_station_min": 5,
+      "radius_km": 0.0
+     }
+    ]
+   },
+   "sensitivity": [
+    {
+     "case": "pessimistic",
+     "eta_cruise": 0.4,
+     "drag_factor": 1.35,
+     "batt_Whkg": 150.0,
+     "LD": 15.28,
+     "cruise_W": 120.268,
+     "range_km": 26.9,
+     "radius_km": 13.4,
+     "radius_20min_loiter_km": 1.4
+    },
+    {
+     "case": "central",
+     "eta_cruise": 0.52,
+     "drag_factor": 1.15,
+     "batt_Whkg": 180.0,
+     "LD": 16.673,
+     "cruise_W": 85.434,
+     "range_km": 56.4,
+     "radius_km": 28.2,
+     "radius_20min_loiter_km": 15.8
+    },
+    {
+     "case": "optimistic",
+     "eta_cruise": 0.65,
+     "drag_factor": 1.0,
+     "batt_Whkg": 200.0,
+     "LD": 17.97,
+     "cruise_W": 64.061,
+     "range_km": 93.2,
+     "radius_km": 46.6,
+     "radius_20min_loiter_km": 33.8
+    }
+   ]
+  },
+  {
+   "span": 2.0,
+   "c_root": 0.16,
+   "taper": 0.65,
+   "eval": {
+    "name": "LR1-B",
+    "fan": "EDF120",
+    "L_total": 0.5,
+    "d_fus": 0.075,
+    "span": 2.0,
+    "S": 0.264,
+    "AR": 15.15,
+    "mac": 0.134,
+    "mass_kg": 3.455,
+    "mass": {
+     "fan_unit": 0.71,
+     "duct_shroud_vanes_legs": 0.3,
+     "servos_vanes": 0.12,
+     "esc_in_nose": 0.2,
+     "fc_gnss_rx_telemetry": 0.15,
+     "wiring_misc": 0.1,
+     "fuselage_shell": 0.192,
+     "battery": 1.2,
+     "payload_relay": 0.1,
+     "wing": 0.384
+    },
+    "T_max_N": 60.0,
+    "T_over_W": 1.77,
+    "meets_1p25": true,
+    "hover_W": 1913,
+    "hover_A": 43,
+    "batt_C_hover": 8.0,
+    "V_stall": 14.2,
+    "V_trans_end_1p25Vs": 17.7,
+    "cruise": {
+     "V": 17.5,
+     "CL": 0.755,
+     "LD": 19.392,
+     "D": 1.747,
+     "P": 56.654,
+     "eta_p": 0.83,
+     "m_per_Wh": 1112.01
+    },
+    "E_usable_Wh": 192,
+    "E_vertical_Wh": 64,
+    "E_reserve_Wh": 38,
+    "E_cruise_Wh": 89,
+    "still_air_range_km": 99.3,
+    "radius_no_loiter_km": 49.7,
+    "loiter_W": 65,
+    "hover_vs_cruise_power": 33.8,
+    "hover_1min_Wh": 32,
+    "loiter_1min_Wh": 1.1,
+    "radius_vs_station_loiter": [
+     {
+      "time_on_station_min": 0,
+      "radius_km": 49.7
+     },
+     {
+      "time_on_station_min": 10,
+      "radius_km": 43.6
+     },
+     {
+      "time_on_station_min": 20,
+      "radius_km": 37.6
+     },
+     {
+      "time_on_station_min": 30,
+      "radius_km": 31.5
+     }
+    ],
+    "radius_vs_station_hover": [
+     {
+      "time_hovering_on_station_min": 0,
+      "radius_km": 49.7
+     },
+     {
+      "time_hovering_on_station_min": 2,
+      "radius_km": 14.2
+     },
+     {
+      "time_hovering_on_station_min": 5,
+      "radius_km": 0.0
+     }
+    ]
+   },
+   "sensitivity": [
+    {
+     "case": "pessimistic",
+     "eta_cruise": 0.4,
+     "drag_factor": 1.35,
+     "batt_Whkg": 150.0,
+     "LD": 16.505,
+     "cruise_W": 106.082,
+     "range_km": 28.5,
+     "radius_km": 14.3,
+     "radius_20min_loiter_km": 2.9
+    },
+    {
+     "case": "central",
+     "eta_cruise": 0.52,
+     "drag_factor": 1.15,
+     "batt_Whkg": 180.0,
+     "LD": 18.0,
+     "cruise_W": 75.463,
+     "range_km": 60.0,
+     "radius_km": 30.0,
+     "radius_20min_loiter_km": 18.3
+    },
+    {
+     "case": "optimistic",
+     "eta_cruise": 0.65,
+     "drag_factor": 1.0,
+     "batt_Whkg": 200.0,
+     "LD": 19.392,
+     "cruise_W": 56.654,
+     "range_km": 99.3,
+     "radius_km": 49.7,
+     "radius_20min_loiter_km": 37.6
+    }
+   ]
+  }
+ ],
+ "placement": {
+  "x_le": 0.23686190066410673,
+  "x_np": 0.28343333645964086,
+  "x_cg": 0.27475740305847185,
+  "SM": 0.06228704673834108,
+  "mac": 0.13928952897085262,
+  "mass": 3.4421117315016567,
+  "S": 0.25245,
+  "Cnb": 0.03029835998160946,
+  "Clb": -0.02180681795611932,
+  "te_root": 0.40686190066410677,
+  "te_ok": false,
+  "lay": {
+   "x_bat": 0.1975,
+   "x_pay": 0.3325,
+   "packed_to": 0.37000000000000005
+  },
+  "payload_first": false,
+  "S_with_cutout": 0.24534203825384152
+ },
+ "mass_items": {
+  "fan_unit": {
+   "kg": 0.71,
+   "x": 0.41
+  },
+  "duct_shroud_vanes_legs": {
+   "kg": 0.3,
+   "x": 0.445
+  },
+  "servos_vanes": {
+   "kg": 0.12,
+   "x": 0.465
+  },
+  "esc_in_nose": {
+   "kg": 0.2,
+   "x": 0.06
+  },
+  "fc_gnss_rx_telemetry": {
+   "kg": 0.15,
+   "x": 0.05
+  },
+  "wiring_misc": {
+   "kg": 0.1,
+   "x": 0.25
+  },
+  "fuselage_shell": {
+   "kg": 0.192,
+   "x": 0.19
+  },
+  "battery": {
+   "kg": 1.2,
+   "x": 0.198
+  },
+  "payload_relay": {
+   "kg": 0.1,
+   "x": 0.333
+  },
+  "wing": {
+   "kg": 0.37,
+   "x": 0.308
+  }
+ },
+ "cg_shift_100_to_300g_mm": 3.1708306168696243,
+ "trim": [
+  {
+   "i_w": 5.0,
+   "trim_alpha": 0.7536289050554074,
+   "CL_trim": 0.5168754938046878,
+   "Cm_alpha_per_rad": -0.3429213164433061
+  },
+  {
+   "i_w": 6.0,
+   "trim_alpha": 0.7365829509371532,
+   "CL_trim": 0.6036000246389489,
+   "Cm_alpha_per_rad": -0.3429025289540978
+  },
+  {
+   "i_w": 7.0,
+   "trim_alpha": 0.7200081889303489,
+   "CL_trim": 0.6906963440941479,
+   "Cm_alpha_per_rad": -0.34288199177531753
+  }
+ ],
+ "cl_target_best_range": 0.704,
+ "transition": [
+  {
+   "V": 0,
+   "theta_deg": 90.0,
+   "T_over_Tmax": 0.5627743571691064,
+   "vane_use": 0.0,
+   "vane_cap_Nm": 1.8769480618968621
+  },
+  {
+   "V": 2,
+   "theta_deg": 86.78680188513552,
+   "T_over_Tmax": 0.5631655781160201,
+   "M_aero_Nm": -0.13686327475170923,
+   "vane_cap_Nm": 1.881864010393673,
+   "vane_use": 0.07272750527976693
+  },
+  {
+   "V": 4,
+   "theta_deg": 81.08557852604206,
+   "T_over_Tmax": 0.5611318101765741,
+   "M_aero_Nm": -0.30212478722732533,
+   "vane_cap_Nm": 1.8914875867448722,
+   "vane_use": 0.15972866507004815
+  },
+  {
+   "V": 6,
+   "theta_deg": 73.12488029527188,
+   "T_over_Tmax": 0.5501098947832274,
+   "M_aero_Nm": -0.4853487770324789,
+   "vane_cap_Nm": 1.8909510458825363,
+   "vane_use": 0.2566691391029423
+  },
+  {
+   "V": 8,
+   "theta_deg": 63.612856934648924,
+   "T_over_Tmax": 0.5241222647990869,
+   "M_aero_Nm": -0.6637247091445884,
+   "vane_cap_Nm": 1.8619615571336445,
+   "vane_use": 0.3564653129392986
+  },
+  {
+   "V": 10,
+   "theta_deg": 53.65996327946788,
+   "T_over_Tmax": 0.4826720223787949,
+   "M_aero_Nm": -0.8111595102178203,
+   "vane_cap_Nm": 1.796288376510442,
+   "vane_use": 0.4515753265595464
+  },
+  {
+   "V": 12,
+   "theta_deg": 44.30046845942902,
+   "T_over_Tmax": 0.4316167242697673,
+   "M_aero_Nm": -0.9139655757815256,
+   "vane_cap_Nm": 1.7026657831383976,
+   "vane_use": 0.5367850724625949
+  },
+  {
+   "V": 14,
+   "theta_deg": 36.11863330084592,
+   "T_over_Tmax": 0.37866896049870225,
+   "M_aero_Nm": -0.9747135357734917,
+   "vane_cap_Nm": 1.5987016279805608,
+   "vane_use": 0.6096907132100222
+  },
+  {
+   "V": 16,
+   "theta_deg": 3.180220510468042,
+   "T_over_Tmax": 0.022397315912739437,
+   "M_aero_Nm": 0.09089050435352838,
+   "vane_cap_Nm": 0.26941149066818076,
+   "vane_use": 0.3373668440351462
+  },
+  {
+   "V": 16,
+   "theta_deg": 5.3374930864366545,
+   "T_over_Tmax": 0.027368999537141288,
+   "M_aero_Nm": -0.0366722518674715,
+   "vane_cap_Nm": 0.29417524399099276,
+   "vane_use": 0.12466124399167441
+  },
+  {
+   "V": 16,
+   "theta_deg": 29.26443050964805,
+   "T_over_Tmax": 0.329369129279314,
+   "M_aero_Nm": -1.004115112246168,
+   "vane_cap_Nm": 1.499914436998252,
+   "vane_use": 0.6694482614992913
+  },
+  {
+   "V": 18,
+   "theta_deg": 1.0877981372230083,
+   "T_over_Tmax": 0.020989712748238316,
+   "M_aero_Nm": 0.10356720572211854,
+   "vane_cap_Nm": 0.3023933902440148,
+   "vane_use": 0.3424916319716695
+  },
+  {
+   "V": 18,
+   "theta_deg": 8.293729262082643,
+   "T_over_Tmax": 0.04944908364280767,
+   "M_aero_Nm": -0.3448834966794608,
+   "vane_cap_Nm": 0.4434444354176453,
+   "vane_use": 0.7777377933599331
+  },
+  {
+   "V": 18,
+   "theta_deg": 23.643347675793255,
+   "T_over_Tmax": 0.28632280491209916,
+   "M_aero_Nm": -1.0131898525400282,
+   "vane_cap_Nm": 1.4156214089532395,
+   "vane_use": 0.7157209167168619
+  },
+  {
+   "V": 20,
+   "theta_deg": 10.86136153162705,
+   "T_over_Tmax": 0.09333117348510306,
+   "M_aero_Nm": -0.6234610917338288,
+   "vane_cap_Nm": 0.6960851274790715,
+   "vane_use": 0.8956678818749418
+  },
+  {
+   "V": 20,
+   "theta_deg": 19.071151493417137,
+   "T_over_Tmax": 0.2501115889544282,
+   "M_aero_Nm": -1.0101813919031006,
+   "vane_cap_Nm": 1.3498608141882147,
+   "vane_use": 0.7483596688526795
+  }
+ ],
+ "ground_tipover_wind_ms_face_on": 9.85814796165107,
+ "cg_height_above_feet_m": 0.22524259694152815
+}
