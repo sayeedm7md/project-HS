@@ -71,3 +71,6 @@ The user believes the fuselage length from tail to nose should be at most 500 mm
 ### 2026-12-29 -- User clarification on prototype scope
 
 The user clarified that the MQ-35 V-BAT is an inspiration for the prototype, not something to copy. No design parameters were changed.
+### 2026-12-29 -- User clarification on control scope
+
+The user described the scope as one prototype and wants AI-enhanced control, not just PID, to improve stability and control without a large budget increase. The user envisages awareness of data and sensor signals to make small decisions and smart adjustments, and cited limited capacity for tuning. The specific mechanism and budget baseline remain open; improvements and cost impact are not yet demonstrated. No design parameters were changed.
