@@ -1,0 +1,50 @@
+[
+  {
+    "payload_g": 100,
+    "case": "pessimistic",
+    "aircraft_kg": 4.238,
+    "thrust_to_weight": 1.44,
+    "above_reserve_wh": 4.53,
+    "battery_centre_mm": 302.0
+  },
+  {
+    "payload_g": 100,
+    "case": "central",
+    "aircraft_kg": 4.238,
+    "thrust_to_weight": 1.44,
+    "above_reserve_wh": 6.21,
+    "battery_centre_mm": 302.0
+  },
+  {
+    "payload_g": 100,
+    "case": "optimistic",
+    "aircraft_kg": 4.238,
+    "thrust_to_weight": 1.44,
+    "above_reserve_wh": 7.24,
+    "battery_centre_mm": 302.0
+  },
+  {
+    "payload_g": 300,
+    "case": "pessimistic",
+    "aircraft_kg": 4.438,
+    "thrust_to_weight": 1.38,
+    "above_reserve_wh": -5.05,
+    "battery_centre_mm": 291.1
+  },
+  {
+    "payload_g": 300,
+    "case": "central",
+    "aircraft_kg": 4.438,
+    "thrust_to_weight": 1.38,
+    "above_reserve_wh": -3.29,
+    "battery_centre_mm": 291.1
+  },
+  {
+    "payload_g": 300,
+    "case": "optimistic",
+    "aircraft_kg": 4.438,
+    "thrust_to_weight": 1.38,
+    "above_reserve_wh": -2.22,
+    "battery_centre_mm": 291.1
+  }
+]

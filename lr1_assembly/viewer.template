@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project HS — LR1-A hardware assembly</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#111c22;color:#edf4f3;--muted:#a4bfbd;--line:#385058;--green:#9ce1c8}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1350px;padding:clamp(16px,4vw,54px)}header p{color:var(--muted);max-width:65ch;line-height:1.6}h1{font-size:clamp(33px,5vw,58px);letter-spacing:-.045em;margin:6px 0}h2{margin:0 0 14px;font-size:21px}.tag{color:var(--green);font:500 13px ui-monospace,monospace;letter-spacing:.09em}.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(260px,1fr);gap:16px}.panel{border:1px solid var(--line);border-radius:14px;background:#192a31;padding:16px}canvas{background:radial-gradient(ellipse at center,#345158,#142329 75%);width:100%;height:auto;border-radius:10px;touch-action:none;display:block;cursor:grab}canvas:active{cursor:grabbing}button,select{border:1px solid #547076;background:#21363d;color:inherit;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#9ce1c8;color:#143035}button:focus-visible,canvas:focus-visible{outline:2px solid #e4a94e}.controls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.quiet{color:var(--muted);font-size:14px;line-height:1.55}.metric{color:var(--green);font-weight:700}.warn{color:#ffc49f}ul{padding-left:0;list-style:none}li{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.4}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}.mono{font-variant-numeric:tabular-nums}.readout{line-height:1.6;margin-top:10px}.caption{margin-bottom:0}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+</style>
+<header><div class="tag">PROJECT HS · LR1-A · OFFLINE 3D ASSEMBLY</div>
+<h1>Hardware inside the airframe</h1>
+<p>Rotate the 1 m tail-sitter, hide the shell, or separate the components. The assembly shows the packaging baseline for the 1 km outbound relay mission.</p></header>
+<div class="grid">
+<section class="panel" aria-label="Interactive assembly">
+<div class="controls"><button id="outer" aria-pressed="false">Exterior</button><button id="open" aria-pressed="true">Shell off</button><button id="explode" aria-pressed="false">Exploded</button><button id="top">Top</button><button id="side">Side</button><button id="reset">Reset view</button></div>
+<canvas id="view" width="1100" height="720" tabindex="0" aria-label="Rotatable model. Drag or use arrow keys to rotate."></canvas>
+<p class="quiet caption">Drag or use arrow keys to rotate. Mouse wheel or + / − zooms. Orange fan blades and vanes are schematic.</p>
+</section>
+<aside class="panel">
+<h2>Selected layout</h2>
+<div class="quiet">1,000 mm nose to duct exit · 1,600 mm wing · 75 mm maximum body · 120 mm duct bore</div>
+<ul>
+<li><span class="key" style="background:#e4a94e"></span><strong>Battery</strong><br><span class="quiet">12S 5 Ah Gens ace candidate. 360 × 48 × 44 mm fit budget at 302 mm from nose.</span></li>
+<li><span class="key" style="background:#d8a557"></span><strong>One JP Hobby 120 mm EDF</strong><br><span class="quiet">12S 760 Kv lead. Actual outline and mass need confirmation.</span></li>
+<li><span class="key" style="background:#657fd4"></span><strong>JP-150A HV OPTO</strong><br><span class="quiet">310 g reported. Box shows the 75 × 42 × 30 mm space allocation.</span></li>
+<li><span class="key" style="background:#5d9be6"></span><strong>Avionics bay</strong> <span class="quiet">Blue in nose</span><br><span class="key" style="background:#d88289"></span><strong>Relay bay</strong> <span class="quiet">Pink under wing root</span></li>
+</ul>
+<h2>Mission check</h2>
+<label>Relay <select id="payload"><option value="100">100 g design case</option><option value="300">300 g sensitivity</option></select></label>
+<div id="result" class="readout mono"></div>
+<p class="quiet">1 km out, 60 s hover, 1 km return. LR1-A1 estimates include a 20% usable-energy reserve and the 310 g ESC. Fit budgets are airframe allocations. Supplier dimensions, loaded battery capacity, installed clearances and Iraq delivery remain open.</p>
+</aside></div>
+<script>
+const data = /* DATA */;
+const el=id=>document.getElementById(id), canvas=el("view"), ctx=canvas.getContext("2d");
+const groups={battery:160,avionics:160,relay:-155,esc:160,fan:150,cg:0};
+let yaw=-0.54, tilt=0.64, scale=0.53, mode="open", drag=null;
+function project([x,y,z],offset){
+ x-=545; z+=offset;
+ const u=x*Math.cos(yaw)-y*Math.sin(yaw), v=x*Math.sin(yaw)+y*Math.cos(yaw);
+ return [550+scale*u,360+scale*(v*Math.cos(tilt)-z*Math.sin(tilt)),v*Math.sin(tilt)+z*Math.cos(tilt)];
+}
+function shade(hex,k){
+ const rgb=hex.slice(1).match(/../g).map(v=>Math.round(Math.min(255,parseInt(v,16)*k)));
+ return "rgb("+rgb.join(",")+")";
+}
+function draw(){
+ ctx.clearRect(0,0,1100,720);
+ const polys=[];
+ for(const part of data.parts){
+  if(part.group==="shell" && mode!=="outer")continue;
+  if(mode==="outer" && !["shell","structure","fan"].includes(part.group))continue;
+  const v=part.vertices.map(p=>project(p,mode==="explode"?(groups[part.group]||0):0));
+  for(const face of part.faces){
+   const points=face.map(i=>v[i]), [a,b,c]=points;
+   const u=b.map((x,i)=>x-a[i]), w=c.map((x,i)=>x-a[i]);
+   const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+   const magnitude=Math.hypot(...n);
+   if(magnitude<0.00001)continue;
+   const light=Math.abs((n[0]*-.2+n[1]*-.45+n[2]*.87)/magnitude);
+   polys.push({points,depth:points.reduce((t,p)=>t+p[2],0)/points.length,color:shade(part.color,.55+.47*light)});
+  }
+ }
+ polys.sort((a,b)=>a.depth-b.depth);
+ for(const poly of polys){
+  ctx.beginPath();poly.points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+  ctx.fillStyle=poly.color;ctx.fill();ctx.strokeStyle=poly.color;ctx.lineWidth=.7;ctx.stroke();
+ }
+ if(mode!=="outer"){
+  const labels=[[73,0,14,"Avionics","avionics"],[302,0,24,"Battery","battery"],
+    [635,0,9,"Relay","relay"],[800,0,17,"ESC","esc"],[930,0,29,"EDF","fan"]];
+  ctx.font="16px system-ui";ctx.textBaseline="middle";
+  for(const [x,y,z,label,key] of labels){
+   const [sx,sy]=project([x,y,z],mode==="explode"?groups[key]:0);
+   const direction=key==="relay"?1:-1, ly=sy+direction*(key==="esc"?32:47);
+   ctx.strokeStyle="#d4e8e3";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx,ly);ctx.stroke();
+   const w=ctx.measureText(label).width+15;
+   ctx.fillStyle="#11282e";ctx.fillRect(sx-w/2,ly-12,w,24);
+   ctx.fillStyle="#edf4f3";ctx.fillText(label,sx-w/2+7,ly);
+  }
+ }
+}
+function setMode(id){mode=id;for(const name of ["outer","open","explode"])el(name).setAttribute("aria-pressed",String(id===name));draw();}
+for(const m of ["outer","open","explode"])el(m).onclick=()=>setMode(m);
+el("top").onclick=()=>{yaw=0;tilt=0;draw();};
+el("side").onclick=()=>{yaw=0;tilt=Math.PI/2;draw();};
+el("reset").onclick=()=>{yaw=-.54;tilt=.64;scale=.53;setMode("open");};
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;tilt+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw();};
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;};
+function zoom(factor){scale=Math.min(2.6,Math.max(.2,scale*factor));draw();}
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001));},{passive:false});
+canvas.onkeydown=e=>{
+ const keys={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]};
+ if(keys[e.key]){e.preventDefault();yaw+=keys[e.key][0];tilt+=keys[e.key][1];draw();}
+ if(e.key==="+"||e.key==="=")zoom(1.12);if(e.key==="-")zoom(1/1.12);
+};
+function mission(){
+ const matches=data.cases.filter(s=>s.payload_g===Number(el("payload").value));
+ const r=matches.find(s=>s.case==="central");
+ el("result").innerHTML="<strong class='"+(r.above_reserve_wh>=0?"metric":"warn")+"'>"+
+ r.above_reserve_wh.toFixed(2)+" Wh relative to reserve</strong><br>"+r.aircraft_kg.toFixed(3)+" kg modeled mass · "+r.thrust_to_weight.toFixed(2)+" thrust/weight";
+}
+el("payload").onchange=mission;mission();draw();
+</script>
+</html>
