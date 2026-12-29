@@ -2,6 +2,8 @@
 
 **Current decision** · [LR1-A verdict and next simulation](lr1a_verdict.md). User accepts nominal 1 m. The 500 mm option and v0.7 are historical. G1 remains open.
 
+**Flight approval · both propulsion options.** The [supplier report](combustion_search_results.md#flight-approval-affects-the-whole-project-electric-included) cites news coverage of an Iraqi Interior Ministry statement on launches without official approval. The project still needs primary rules and the competent authority’s written scope. Keep free and tethered flight out of the test plan until the college has written approval covering the intended test. Ask the supervisor to verify the rules for possession, import and stationary bench work separately. Continue simulation. Use electric as the simulation baseline and keep combustion and battery selection open.
+
 29 December 2026 · ChatGPT · Decision summary from this conversation, not a verbatim archive.
 
 [Session log](session_log.md) · [Shared engineering review](prototype_review.md) · [Current concept prompt](3d_builds_prompt_v0.7.md) · [Continuation instructions](continuation_prompt.md) · [Windows automation](windows_reviews.md)
