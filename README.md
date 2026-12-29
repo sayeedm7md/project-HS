@@ -23,6 +23,25 @@ So "pusher" and "ducted fan" are the same design here, not two options.
   (how much hover power and vane authority the duct gives), not an alternative design.
 - **Still to confirm:** supervisor (Dr. Huda) approval. Record it in `docs/` when given.
 
+## Design iteration workflow (any part)
+
+```
+request -> designs/<part>/<id>.yaml -> CAD -> geometry checks -> simulation
+        -> prototype constraints -> results/<id>/report.md + designs/LOG.md -> next config
+```
+
+```bash
+python -m workflow run designs/airfoil/airfoil_v001.yaml   # or: make iter CFG=...
+python -m workflow new designs/airfoil/airfoil_v002.yaml   # copy to airfoil_v003, set parent
+python -m workflow list                                    # all iterations + check status
+```
+
+- Claude drives it with the skill in `.claude/skills/design-iteration/SKILL.md`.
+- Why skill + scripts, CAD choice and solvers: `docs/workflow.md`.
+- Prototype limits: `config/prototype_constraints.yaml` (mostly `null` = not decided yet).
+- First test: NACA 0012 test section, `airfoil_v001` (free transition) and `airfoil_v002`
+  (forced transition). Findings in `designs/LOG.md`.
+
 ## Layout
 
 | Folder | What it does | State |
@@ -33,6 +52,9 @@ So "pusher" and "ducted fan" are the same design here, not two options.
 | `sim/` | hover pitch model with vane control, PID baseline, CG-offset case, plots | working, single-axis |
 | `relay/` | free-space link budget and radio horizon | working, free space only |
 | `docs/` | report outline, source log | drafts |
+| `workflow/` | generic design iteration runner + part plugins (`airfoil_section` so far) | working |
+| `designs/` | one config per iteration + `LOG.md` | airfoil v001, v002 |
+| `results/` | per-iteration report, CSV, plots, STEP (STL is regenerated, not committed) | generated |
 | `tests/` | hand-checked values (momentum theory, FSPL), sim settles, CAD exports | 7 tests |
 
 ## Run

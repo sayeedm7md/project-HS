@@ -3,3 +3,6 @@ matplotlib>=3.8
 pyyaml>=6.0
 pytest>=8.0
 cadquery>=2.4   # CAD step only; the rest runs without it (run_all.py --skip-cad)
+aerosandbox>=4.2   # wing aero (VLM, AeroBuildup); also pulls neuralfoil
+neuralfoil>=0.3   # 2D airfoil solver (neural net trained on XFOIL)
+# XFOIL (optional, needs gfortran): pip install git+https://github.com/daniel-de-vries/xfoil-python
