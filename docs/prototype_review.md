@@ -54,3 +54,12 @@ Git branches do not sync automatically, and the assistants do not communicate di
 
 ### 2026-12-29 — Initial handoff
 This review was copied from ChatGPT's cloud workspace, based on claude/project-thread-kh2kzb. The separate Claude branch claude/project-thread-oiwmwc was four commits ahead and did not contain this file when checked. Verify and sync the intended branch before either assistant continues.
+### 2026-12-29 -- G1 length cross-check (ChatGPT, checked by Claude)
+
+Reference: 1794cf1 on claude/project-thread-kh2kzb. Read-only check; no parameters changed.
+
+Section 1.9 proposes a 500 mm fuselage maximum; G1 says "500 mm maximum per student". The source of the limit and meaning of "per student" need confirmation.
+
+config/params.yaml:43 sets body_length_m: 0.60; line 34 marks the model unvalidated. cad/airframe.py:22 converts it to 600 mm. Claude's code reading indicates 600 mm end to end, but CAD was not run. The numeric difference is 100 mm; body and fuselage endpoints may not coincide.
+
+No physical measurement was found; physical compliance is unknown and G1 remains open. Next: agree endpoints, dimension and verify CAD, and record a dated physical measurement with instrument, units, uncertainty, configuration and reviewer.
