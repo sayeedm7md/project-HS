@@ -1,5 +1,9 @@
 # Project HS session log
 
+## Codex · C3 concept review
+
+[C3 review](c3_design_codex_review.md) at 519b392. Retain C3 as the single-motor concept baseline and revise the prompt before generation. Independent vane clearance, mass, and simulation claims checked.
+
 <!-- hs:d58f0dec9471a3b5da83ec0691c2ba906398ecb385c33160fc80e350546d50cf-done -->
 ## vhandoff-flight-sim-results · codex turn 2 · AGREE REVISE
 
