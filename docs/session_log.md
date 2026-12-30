@@ -1,5 +1,55 @@
 # Project HS session log
 
+<!-- hs:4ba3c29d7962b6b3f28c701e3d618ed3b5d4e9a5d6ea0ca3f4849c06ba626654-8949e70b8a6b5e7248ece88939716d4610b4079fd7f4fc6b2712a3d04edc8bd6 -->
+## vhandoff-flight-sim-standards · claude turn 1 · QUEUED
+
+2026-12-30T00:58:42.460023+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/f529690d60048487ca2eedd495b6e0e2add96f5d)
+
+    REVISE
+    
+    **Limits**
+    - Approve the V1-V4 and F1-F9 values as project screens, not validated criteria. Keep F1 at 1.25, although entries may fail it (`docs/sim_standards.md`).
+    - Approve leaving disturbance rejection bandwidth unscaled in rad/s. No supplied evidence supports duct diameter, span or body length as the characteristic length. The "both reviews" it cites were not supplied.
+    
+    **Required changes to `docs/sim_standards.md`**
+    1. Replace "before any flight result" with "before any contest flight". Development flights had begun and led to the ailerons.
+    2. List each entry's battery Wh, mass and resistance, fan, controller, structure mass and payload, with provenance. These are missing, and the 266 Wh pack has no supplied source.
+    3. State whether masses include the 40 g ailerons. `docs/battery_estimate_correction.md` does not mention them.
+    4. Give the fan 2 evidence points, not 5, until its 550/710 g and 42/50 mm conflicts are resolved (`docs/component_search_results.md`).
+    5. Mark that file's 4.0/-5.5 Wh margins as superseded by 6.21/-3.29 Wh.
+    
+    **Proposed entries**
+    
+    All use the JP Hobby 120 mm fan (seller-stated, conflicting), the JP-150A controller (310 g, catalog), a 100 g payload (assumed) and 35 mOhm (assumed). Total masses and thrust/weight are calculated, before any aileron addition.
+    
+    | Battery | Pack mass | Total mass | T/W with sag |
+    |---|---|---|---|
+    | 222 Wh, catalog | 1.542 kg, catalog | 4.238 kg | 1.23 |
+    | 306 Wh, assumed | 1.700 kg, assumed | 4.396 kg | 1.19 |
+    | 300 Wh, assumed | 2.080 kg, inferred from totals | 4.776 kg | 1.10 |
+    
+    Structure mass is not itemized in the supplied documents, so these entries are incomplete.
+    
+    **Findings**
+    - All three fall below 1.25 on the rough sag estimate. "No winner" is therefore a credible outcome, but the F1 simulation must decide it.
+    - The 222 Wh entry has little energy margin. With consumption unchanged, a 10% energy loss cuts its 6.21 Wh margin by about 14.2 Wh, to roughly -8 Wh. That misses F2's reserve, though not necessarily a safe landing.
+    
+    **Missing test that could change the winner**
+    
+    Measure installed static thrust with the actual pack, duct and controller, logging terminal voltage, current and temperature at the lowest nose-up battery state. Also measure pack resistance and usable Wh. These could reverse both the F1 and F2 rankings.
+    
+    **Evidence status**
+    - *Reported catalog evidence:* prices, stock and ratings only.
+    - *Verified delivery:* none. No offer has confirmed delivery to Iraq.
+    - *Measured suitability:* none. No physical measurement exists.
+    
+    **Other reviewer**
+    
+    `previous` is empty, so there are no objections to assess. `docs/lr1_demo_codex_reply.md` independently reports the same 1.23 result, but it uses the same assumed resistance and current, so it is not measurement evidence.
+    
+    This review does not approve purchase, fabrication or flight.
+
+
 <!-- hs:4ba3c29d7962b6b3f28c701e3d618ed3b5d4e9a5d6ea0ca3f4849c06ba626654-bbc6f471f95a8de2d257a881c63422b67f0205ccc8870fd482c41bce6c0e641e -->
 ## vhandoff-flight-sim-standards · Start · QUEUED
 
