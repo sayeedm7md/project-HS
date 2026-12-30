@@ -1,0 +1,117 @@
+{
+ "arms": {
+  "stress_MPa": 231.37724,
+  "duct_moves_mm": 0.79537,
+  "lowest_shake_Hz": 139.4072,
+  "skin_g": 46.33632,
+  "core_g": 3.07699,
+  "thrust_stress_MPa": 0.93277
+ },
+ "arm_mass_with_ring_g": 71.4,
+ "arm_cda": 0.0015560629876026665,
+ "c4_cda": 0.00166,
+ "legs": {
+  "200": {
+   "foot_radius_mm": 200,
+   "angle_deg": 22.54306,
+   "length_mm": 114.76933,
+   "force_N": 823.9057,
+   "sink_mm": 12.13996,
+   "stress_MPa": 729.39891,
+   "breaks_at_MPa": 900.0,
+   "root_moment_Nm": 36.25185,
+   "each_g": 13.69193,
+   "cda_round": 0.00018
+  },
+  "240": {
+   "foot_radius_mm": 240,
+   "angle_deg": 38.39516,
+   "length_mm": 135.24792,
+   "force_N": 419.52805,
+   "sink_mm": 26.54964,
+   "stress_MPa": 709.04731,
+   "breaks_at_MPa": 900.0,
+   "root_moment_Nm": 35.24036,
+   "each_g": 15.24286,
+   "cda_round": 0.00093
+  },
+  "280": {
+   "foot_radius_mm": 280,
+   "angle_deg": 49.4749,
+   "length_mm": 163.13185,
+   "force_N": 275.92114,
+   "sink_mm": 45.89608,
+   "stress_MPa": 688.40113,
+   "breaks_at_MPa": 900.0,
+   "root_moment_Nm": 34.21422,
+   "each_g": 17.35462,
+   "cda_round": 0.00205
+  }
+ },
+ "facts": {
+  "C4": {
+   "mass_g": 4023.3316,
+   "balance": 0.08,
+   "cda": 0.00546,
+   "tip_angle_deg": 12.384,
+   "wind_that_tips_it": 7.30721,
+   "slide_that_tips_it": 0.58
+  },
+  "arms": {
+   "mass_g": 4039.20696,
+   "balance": 0.08,
+   "cda": 0.00535,
+   "tip_angle_deg": 12.384,
+   "wind_that_tips_it": 7.32161,
+   "slide_that_tips_it": 0.58
+  },
+  "legs200": {
+   "mass_g": 4070.89506,
+   "balance": 0.08,
+   "cda": 0.00554,
+   "tip_angle_deg": 15.8419,
+   "wind_that_tips_it": 8.35588,
+   "slide_that_tips_it": 0.75
+  },
+  "legs200f": {
+   "mass_g": 4078.89506,
+   "balance": 0.08,
+   "cda": 0.00541,
+   "tip_angle_deg": 15.8419,
+   "wind_that_tips_it": 8.36408,
+   "slide_that_tips_it": 0.75
+  },
+  "legs240": {
+   "mass_g": 4077.09876,
+   "balance": 0.08,
+   "cda": 0.00628,
+   "tip_angle_deg": 18.80441,
+   "wind_that_tips_it": 9.16038,
+   "slide_that_tips_it": 0.91
+  },
+  "legs240f": {
+   "mass_g": 4085.09876,
+   "balance": 0.08,
+   "cda": 0.00563,
+   "tip_angle_deg": 18.80441,
+   "wind_that_tips_it": 9.16936,
+   "slide_that_tips_it": 0.91
+  },
+  "legs280": {
+   "mass_g": 4085.5458,
+   "balance": 0.08,
+   "cda": 0.0074,
+   "tip_angle_deg": 21.66624,
+   "wind_that_tips_it": 9.90458,
+   "slide_that_tips_it": 1.07
+  },
+  "legs280f": {
+   "mass_g": 4093.5458,
+   "balance": 0.08,
+   "cda": 0.00597,
+   "tip_angle_deg": 21.66624,
+   "wind_that_tips_it": 9.91428,
+   "slide_that_tips_it": 1.07
+  }
+ }
+}

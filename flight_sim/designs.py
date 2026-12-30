@@ -53,6 +53,11 @@ EXTRA = [dict(entry("C2", "Light build with vanes that fit", "Claude", companion
 # C4: C3 with a 150 mm wing and the closed rear shell replaced by 8 carbon tubes. Chosen and sized in c4_study.py, which explains every number here
 EXTRA.append(dict(EXTRA[1], key="C4", name="Narrow wing, open tube truss", by="user's idea, sized by Claude, checked by ChatGPT", note="tuned in c4_study.py",
     wing=dict(cr=0.15, taper=0.48, mass=0.2303, cd0=0.01282, clmax=1.0004), open_tail=dict(end=0.765, lside=0.8, mass=0.0555, station=0.82, old_struts=0.0, cda=0.00166)))
+# C5: C4 with 4 flat bent arms in place of the tubes and 4 legs that spread to a 480 mm circle. Sized and compared in c5_study.py
+C4_ = next(x for x in EXTRA if x["key"] == "C4")
+EXTRA.append(dict(C4_, key="C5", name="Bent arms, wide legs", by="user's idea from a reference photo, sized by Claude", note="flies with C4's controller settings",
+    open_tail={'end': 0.765, 'lside': 0.8, 'mass': 0.071375, 'station': 0.8, 'old_struts': 0.0, 'cda': 0.001556},
+    legs={'mass': 0.037892, 'station': 1.0, 'radius': 0.2, 'cda': 0.000927, 'foot': 0.24}))
 
 def planform(e):
     """Wing sizes of an entry: root chord, taper, area, aspect ratio, mean chord, lift slope. Entries without their own wing use the shared one."""
@@ -83,6 +88,7 @@ def items(e):
     if tail:
         d = out["duct, vanes, legs"]; out["duct, vanes, legs"] = (d[0] - tail["old_struts"], *d[1:])
         out["tail truss"] = (tail["mass"], tail["station"], 0.11, 0.05)
+    if "legs" in e: out["wide legs, extra"] = (e["legs"]["mass"], e["legs"]["station"], 0.11, e["legs"]["radius"])
     return out
 
 def build(e, **over):
@@ -116,7 +122,7 @@ def build(e, **over):
     D = SZ.Design("x", "EDF120", 1.0, BODY, SPAN, CR, TAPER, 0.1, 1.7)
     keep = SZ.FANS["EDF120"]
     SZ.FANS["EDF120"] = dict(keep, OD=f["OD"] * n, L=f["L"], D=f["D"])
-    cda = SZ.drag_area_parasite(D, 20.0, RHO) * 1.15 + (tail["cda"] if tail else 0.0); SZ.FANS["EDF120"] = keep
+    cda = SZ.drag_area_parasite(D, 20.0, RHO) * 1.15 + (tail["cda"] if tail else 0.0) + e.get("legs", {}).get("cda", 0.0); SZ.FANS["EDF120"] = keep
     T0r = f["t0"]; ae1 = ae / n
     eta_s = 0.5 * T0r * math.sqrt(T0r / (1.225 * ae1)) / f["pw"]
     if e["fan"] == "PROP16": eta_s = 0.5 * 43.22 * math.sqrt(43.22 / (1.225 * ae1)) / 865.5   # 80% row, near hover thrust

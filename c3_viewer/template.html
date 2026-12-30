@@ -121,6 +121,32 @@ body[data-view=fly] .p,body[data-view=parts] .f{display:none!important}
 <p>The narrow wing needs its own controller settings. With C3's settings it crashed in more than half of the test missions, because this wing only starts to carry the aircraft at about 20 m/s. If real stall behaves differently from the simulation, the speed-up after take-off is where it would show first.</p>
 <p>The wing's drag and lift limits at this small size are estimates. The spar is drawn as a 10 mm tube with a 6 mm bore, because a thinner wall would be stressed about 48% more than in C3. Nothing here has been measured on a real aircraft.</p></section>
 <!--/C4-->
+<!--C5-->
+<section><h2>What changed from C4</h2>
+<p>C5 is a trial version of C4 with 2 changes. Four bent arms carry the duct in place of the 8 tubes, and the legs lean outward to a wider circle. The rest is the same.</p>
+<div class="scroll"><table><thead><tr><th>In the simulator</th><th>C4, tubes and straight legs</th><th>C5, bent arms and wide legs</th></tr></thead><tbody>
+<tr><th scope="row">Circle through the 4 feet</th><td>312 mm</td><td>480 mm</td></tr>
+<tr><th scope="row">Lean before it falls over</th><td>/*TIPA*/ deg</td><td>/*TIPB*/ deg</td></tr>
+<tr><th scope="row">Wind that tips it over while parked</th><td>/*WIA*/ m/s</td><td>/*WIB*/ m/s</td></tr>
+<tr><th scope="row">Total mass</th><td>/*MAA*/ g</td><td>/*MAB*/ g</td></tr>
+<tr><th scope="row">Energy left after a mission in still air</th><td>/*REA*/%</td><td>/*REB*/%</td></tr>
+<tr><th scope="row">Missions that got down, of 400</th><td>/*DNA*/</td><td>/*DNB*/</td></tr>
+<tr><th scope="row">Of those, fell over after touchdown</th><td>/*FELLA*/</td><td>/*FELLB*/</td></tr>
+<tr><th scope="row">Got down and stayed standing</th><td>/*UPA*/</td><td>/*UPB*/</td></tr>
+<tr><th scope="row">Passed all the random-mission checks</th><td>/*FUA*/</td><td>/*FUB*/</td></tr>
+<tr><th scope="row">Passed all the checks and stayed standing</th><td>/*BOA*/</td><td>/*BOB*/</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">The wide legs halve the falls. Their drag and weight use more battery, so fewer missions end with the required 20% energy left. Both versions flew the same 400 random missions with the controller settings tuned for C4. C5 has not been tuned yet.</p>
+<p>A separate calculation decides whether the aircraft falls. It assumes the worst case: the slide, the lean and the wind all push toward the gap between 2 feet. Real landings should do better than these numbers in both columns.</p></section>
+
+<section><h2>The arms and the legs</h2>
+<p>The 4 arms weigh about 16 g more than the tubes and have slightly less drag. On their own they gave no clear gain in flight: in 200 missions they came down in 190, against 197 for the tubes. The reason to choose them is the simple, smooth shape. By hand calculation a hard landing stresses them to about 230 MPa. The strength of the finished arm needs a test.</p>
+<p>The legs are glass fibre rods that lean out 38 deg. If 1 leg takes the whole landing at 1.5 m/s, it bends about 27 mm and reaches about 80% of its breaking stress, so a test piece must be bent before the aircraft is built.</p>
+<p>A 560 mm circle gave fewer falls still, but used more battery. A thin fairing around each rod gave no clear gain.</p></section>
+
+<section><h2>How much to trust this</h2>
+<p>Nothing here has been measured on a real aircraft. The drag of the arms and legs is a hand estimate. The effect of the arms on the air entering the fan has not been calculated, and the same was true of the tubes. The replayed missions stop at touchdown and do not show a fall.</p></section>
+<!--/C5-->
 <footer>Drawn with three.js 0.170 (MIT licence). Flight data: flight_sim logs in the project repository.</footer>
 <script type="application/json" id="data">/*DATA*/</script>
 <script type="module">/*BUNDLE*/</script>

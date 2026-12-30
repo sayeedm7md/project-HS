@@ -1,0 +1,26 @@
+{
+ "C4": {
+  "calm_full": true,
+  "calm_reserve": 31.6,
+  "calm_min_tw": 1.389,
+  "of": 400,
+  "down": 390,
+  "full": 191,
+  "fell_over": 133,
+  "down_and_standing": 257,
+  "full_and_standing": 139,
+  "median_reserve": 19.9
+ },
+ "legs240": {
+  "calm_full": true,
+  "calm_reserve": 29.8,
+  "calm_min_tw": 1.367,
+  "of": 400,
+  "down": 385,
+  "full": 148,
+  "fell_over": 67,
+  "down_and_standing": 318,
+  "full_and_standing": 132,
+  "median_reserve": 18.4
+ }
+}
