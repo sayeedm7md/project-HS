@@ -1,5 +1,57 @@
 # Project HS session log
 
+<!-- hs:e12f48754feb3cf2a7bc3ef0de357f8e18efd0472733c18648d77ff6a8f145f1-done -->
+## vhandoff-flight-sim-standards · codex turn 2 · AGREE REVISE
+
+2026-12-30T00:34:56.126129+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/b3188976eded8fe9ef9877cd8681c6e03f446700)
+
+    REVISE
+    
+    The proposed standards are suitable for preliminary simulation after the following corrections. No flight results or physical validation exist.
+    
+    ### Limits
+    
+    `docs/sim_standards.md`
+    
+    | ID | Decision and required clarification |
+    |---|---|
+    | V1 | APPROVE. Define spread per output and comparison time. |
+    | V2 | APPROVE 0.5°/1% using corrected 310 g controller inputs. Classify as regression testing. |
+    | V3 | APPROVE. Define absolute tolerances for every near-zero metric. |
+    | V4 | APPROVE 0.1% using independently calculated energy accounting. |
+    | F1 | APPROVE 1.25 as a project threshold informed by patent preference. |
+    | F2 | APPROVE 20% of usable energy, assuming 80% nominal usability. |
+    | F3 | APPROVE 30 m maximum absolute excursion from transition-entry altitude. Retain 10 m target. |
+    | F4 | APPROVE 3 m horizontal/1 m vertical. Specify gust amplitude, duration and direction before testing. |
+    | F5 | APPROVE provisionally. Identify damping guidance as secondhand and assess all three criteria independently. |
+    | F6 | APPROVE 70%/0.5 s. Define saturation and continuous duration. |
+    | F7 | APPROVE 1.2 using configuration-specific stall speed. |
+    | F8 | APPROVE all three limits. Specify touchdown wind conditions. |
+    | F9 | REVISE to the lesser of 130 A and verified duration-dependent system limits. Suitability remains unresolved. |
+    
+    Retain 200 trials and 95% observed-pass target. Report confidence intervals, specify sampling distributions and freeze scoring formulas beforehand. Retain the 20% AI correction cap. Defer formal NASA validation-level claims.
+    
+    **Bandwidth:** Neither proposed length has established equivalence to rotor spacing. Report unscaled rad/s and both scaling sensitivities without a pass threshold.
+    
+    ### Simulation entries
+    
+    S = seller-stated, C = calculated, A = assumed.
+    
+    | Entry | Battery Wh | kg | Resistance | Sag T/W |
+    |---|---:|---:|---:|---:|
+    | A | 222 C | 1.542 S | 35 mΩ A | 1.23 C |
+    | B | 306 A | 1.700 A | 35 mΩ A | 1.19 C |
+    | C | 300 A | 2.080 C | 35 mΩ A | 1.10 C |
+    
+    Shared JP 120 mm 760KV fan S, JP-150A 310 g S, payload 100 g A. Structure mass is undocumented. The calculated 2.596 kg remainder includes propulsion and other equipment.
+    
+    `docs/battery_estimate_correction.md`, `docs/component_search_results.md`
+    
+    **No current winner.** Every rough sag estimate misses F1. Measure installed thrust, loaded voltage, usable energy, thermal endurance, servo response and transition aerodynamics. Resolve conflicting fan masses and battery configuration.
+    
+    Catalog reports establish neither Iraq delivery nor measured suitability (`docs/lr1_demo_codex_reply.md`). No purchase, fabrication or flight is approved.
+
+
 <!-- hs:e12f48754feb3cf2a7bc3ef0de357f8e18efd0472733c18648d77ff6a8f145f1-7dbadeb0a45fb525cb108df9113f02cc2a3c7bd6fbd166819727e314331a9a59 -->
 ## vhandoff-flight-sim-standards · claude turn 1 · QUEUED
 
