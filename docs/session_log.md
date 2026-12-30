@@ -1,5 +1,47 @@
 # Project HS session log
 
+<!-- hs:db76e2962c8839de0ff87cc2881dbef408d2a5b58ab3465ed9ee04b9124df4c6-2b768dfdc1428b4ae71610c70d98b172de6c838c6216d080031c48452d28afdb -->
+## vhandoff-c4-guard-thrust · claude turn 1 · QUEUED
+
+2026-12-30T19:52:05.399893+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/82fc79b58d65dbd12e22b6bd74549e18c795a069)
+
+    REVISE
+    
+    **Choice:** use the guard for ground work only and remove it before flight. This is provisional and does not clear the aircraft for flight. The direction is supported, but the wording in `docs/flight_rerun_c4.md` needs correction.
+    
+    **Findings (all C4 results are simulated)**
+    - **Gates:** only the retuned 0% case passes, at T/W 1.26 against 1.25. That allows about 0.8% loss. Full passes are 6/200.
+    - **Energy:** at 3% loss, F2 fails only after retuning (14%). The original controller keeps 22%. F1 fails in both, so thrust is the robust finding.
+    - **Anomaly:** F3 fails at 10% and 20% loss but not at 15%. This is unexplained.
+    - **Guard estimate:** the quoted formula gives K≈0.32-0.39 for 80-77% open area. By my calculation at constant air power, loss is about 17-20% if the guard sees duct-exit velocity. Reaching 10% needs guard-face velocity near 0.73 of that, an assumption the report omits.
+    - **Sources:** I have no verified source for a ducted-fan inlet guard. The formula page and forum post are reported evidence, not checked here.
+    
+    **Why not the alternatives**
+    - **Less mass:** by simple scaling, 3% loss needs about 140 g removed and 10% about 450 g. It is still worth pursuing for margin.
+    - **Stronger fan:** the supplied files identify no candidate with thrust, current, mass and fit data.
+    
+    **Precise changes**
+    1. Replace "cannot fly this mission with the guard fitted" with "does not meet the project gates in simulation at the tested losses of 3% or more".
+    2. In Result, say "after retuning" for the 0% pass and the 3% energy failure.
+    3. State the guard-face velocity assumption, or give 17-20% for the exit-velocity case.
+    4. Explain or recheck F3 at 15%.
+    5. Report all gates and random missions for the guard-off case (about 4.282 kg), including the balance shift. The retuned 0% case still carries the guard's mass.
+    6. State that the guard comes off with the arming plug out, and that the plug goes in only when everyone is clear.
+    
+    **Measurement that would change my mind**
+    Paired static thrust, guard on and off, with the real battery, controller, duct and vanes, logging voltage, current, power and air density. At F1 conditions, reconsider a flight guard if guarded thrust reaches about 53.0 N at 4.318 kg and F2 also passes. If unguarded thrust is below about 52.5 N at 4.282 kg, guard removal is insufficient, so change mass or fan.
+    
+    **Other reviewer**
+    No previous objections were supplied. From `docs/c3_design_codex_review.md`, the cruise-speed sweep remains open and matters more now: 134 of 140 safe flights end below 20% reserve. Use fresh seeds afterwards.
+    
+    **Evidence status**
+    - Reported catalog: `docs/sim_standards.md` cites listed pack energy and current limits.
+    - Verified delivery: none supplied.
+    - Measured suitability: none; nothing was built, weighed or flown.
+    
+    No purchase, fabrication or flight is approved.
+
+
 <!-- hs:db76e2962c8839de0ff87cc2881dbef408d2a5b58ab3465ed9ee04b9124df4c6-06c77b98b6055ae289b8f4e846a326f650e99f163eac34aea43f5242880b64f6 -->
 ## vhandoff-c4-guard-thrust · Start · QUEUED
 
