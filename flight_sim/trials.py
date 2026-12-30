@@ -5,7 +5,7 @@ import designs as D, model as M, mission as X
 
 Z3 = np.zeros(3); CALM = np.zeros((1, 3)); NONN = np.zeros(1); NOSTEP = np.array([1e9, 0.0])
 NOMDUR = np.array([0.0, 2.0])
-BY = {e["key"]: e for e in D.ENTRIES}
+BY = {e["key"]: e for e in D.ENTRIES + D.EXTRA}
 _cache = {}
 
 def nominal(key):

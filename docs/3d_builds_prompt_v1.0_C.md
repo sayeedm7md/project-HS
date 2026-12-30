@@ -1,5 +1,7 @@
 # 3D Builds prompt v1.0
 
+Do not use. The vanes touch each other and the motor mass is missing. Use `docs/3d_builds_prompt_v1.1.md`.
+
 30 December 2026 | Claude | Written by `flight_sim/make_prompt.py` from entry C (Light build, 222 Wh pack), so the drawing and the simulation share one set of numbers.
 
 Paste everything inside the block into a new 3D Builds design. It replaces `docs/3d_builds_prompt_v0.7.md`, which described an older 490 mm layout.

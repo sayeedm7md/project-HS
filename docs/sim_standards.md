@@ -85,3 +85,4 @@ NASA-STD-7009B rates credibility factors by level. Its validation level 2 needs 
 
 - V3 failed at a 0.001 s step for entries A, B, C and G1 (peak current, energy or height by more than 1%). The calm mission of every entry was rerun at 0.0005 s and checked at 0.00025 s with unchanged limits. All pass except the peak current of C (93.4 A against 82.9 A, limit 130 A). One gate result changed: F6 for G1, from fail to pass. The 200 random missions use the fast code and were not rerun.
 - The body is 82 mm wide, not 75 mm, because the listed 6.0 Ah pack does not fit in 75 mm. Changed before the contest seeds were used.
+- The contest vanes touch each other at full travel. Follow-up designs C2 and C3 use vanes that clear and fly seeds 2000-2199. They are not contest entries. See `docs/flight_sim_results.md`.

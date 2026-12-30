@@ -41,7 +41,7 @@ def step_test(key, g, nn=NONN):
 STRESS = [("mass +10%", dict(m=1.1)), ("thrust -10%", dict(t0=0.9)), ("pack resistance x2", dict(r=2.0)), ("energy -10%", dict(cap=0.9)), ("vane lag x2", dict(tau_vane=2.0)),
           ("CG 10 mm forward", dict(dcg=-0.010)), ("CG 10 mm aft", dict(dcg=0.010)), ("aero forces +20%", dict(aero=1.2))]
 
-def main(key, trials=200):
+def main(key, trials=200, first=1000):
     t0 = time.time(); g = gains(key); pn, info, tab, vc, vs = nominal(key); f = LIMIT_A[BY[key]["fan"]]; out = dict(entry=key, name=BY[key]["name"])
     (HERE / "results").mkdir(exist_ok=True); (HERE / "logs").mkdir(exist_ok=True)
     L, s, c = J.fly(pn, pn, tab, g, vc, 0.001, 420.0, every=20); m = metrics(L, s, c, info); np.savez_compressed(HERE / f"logs/{key}_calm_jsbsim.npz", log=L.astype(np.float32))
@@ -66,7 +66,7 @@ def main(key, trials=200):
     out["stress"] = []
     for nm, o in STRESS:
         a = calm(key, g, over=o)[0]; out["stress"].append(dict(test=nm, **{k: r(a[k]) for k in ("completed", "safe", "full", "reserve", "min_thrust_ratio", "height_dev_m", "hover_radius_m")}))
-    R = [random_trial(key, s_, g) for s_ in range(1000, 1000 + trials)]
+    R = [random_trial(key, s_, g) for s_ in range(first, first + trials)]
     with open(HERE / f"results/{key}_trials.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, R[0], lineterminator="\n"); w.writeheader(); w.writerows([{k: r(v, 4) for k, v in x.items()} for x in R])
     def wil(k, n, z=1.96): p = k / n; d = 1 + z * z / n; a = p + z * z / (2 * n); b = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [r((a - b) / d), r((a + b) / d)]
@@ -74,4 +74,4 @@ def main(key, trials=200):
     out["seconds"] = r(time.time() - t0, 0); json.dump(out, open(HERE / f"results/{key}_gates.json", "w"), indent=1)
     print(key, out["gates"], "TW", out["mission"]["min_thrust_ratio"], "res", out["mission"]["reserve"], "random", out["random_completed"]["rate"], out["random_safe"]["rate"], out["random_full"]["rate"], "V3", all(v3.values()), out["seconds"], "s")
 
-if __name__ == "__main__": main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 200)
+if __name__ == "__main__": main(sys.argv[1], *map(int, sys.argv[2:]))

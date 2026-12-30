@@ -46,6 +46,11 @@ ENTRIES = [
     entry("G2", "Baseline, assumed 300 Wh pack", "ChatGPT", batt="300Wh", note="ChatGPT entry C: battery is not a product"),
 ]
 
+# Follow-up after the contest, not a contest entry: C with vanes that clear each other at full travel (vane_clearance.py). C2: 36 mm chord, 22 to 58.1 mm from the duct centre line
+EXTRA = [dict(entry("C2", "Light build with vanes that fit", "Claude", companion=0.0, scale=0.88, note="C with 36 x 36 mm vanes from 22 to 58 mm; tuned again"), vane=dict(avane=0.036 * 0.0361, rv=0.04005)),
+    # tapered: 15 mm chord at 13 mm radius, 36 mm from 22 mm radius to the tip at 58.1 mm. Same area and arm as the contest vane within 2%
+    dict(entry("C3", "Light build with tapered vanes", "Claude", companion=0.0, scale=0.88, note="C with vanes that taper toward the root; controller of C, not tuned again"), vane=dict(avane=0.001529, rv=0.0367))]
+
 def items(e):
     f, b, k, n = FAN[e["fan"]], BATT[e["batt"]], e["scale"], e["n"]
     lf = 1.0 - f["L"] - 0.05
@@ -67,7 +72,7 @@ def items(e):
 
 def build(e, **over):
     """Return (P, info). over: multipliers or shifts used by the stress tests."""
-    f, b, n = FAN[e["fan"]], BATT[e["batt"]], e["n"]
+    f, b, n = dict(FAN[e["fan"]], **e.get("vane", {})), BATT[e["batt"]], e["n"]
     it = items(e)
     ae = n * math.pi / 4 * (f["D"] ** 2 - f["hub"] ** 2)
     # tail lift: ring part scaled with annular-wing theory from the project's VLM value (0.108 for one 120 mm duct), fins 0.099

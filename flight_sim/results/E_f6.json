@@ -1,0 +1,23 @@
+{
+ "0.001": {
+  "hover": null,
+  "cruise": 0.195,
+  "over_limit_s": 3.98,
+  "peak_current_A": 34.889,
+  "F6": false
+ },
+ "0.0005": {
+  "hover": null,
+  "cruise": 0.195,
+  "over_limit_s": 3.98,
+  "peak_current_A": 34.882,
+  "F6": false
+ },
+ "0.00025": {
+  "hover": null,
+  "cruise": 0.195,
+  "over_limit_s": 3.98,
+  "peak_current_A": 34.879,
+  "F6": false
+ }
+}

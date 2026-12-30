@@ -1,9 +1,9 @@
 {
-  "id": "flight-sim-results",
-  "question": "Review the flight simulation results against the frozen standards. 1) Check that every claim follows from the rules and numbers, and name any that does not. 2) The frozen rules pick D (twin fans); Claude recommends developing C (light build) after seeing the results. Say which you would develop and why, or name a better option that keeps the 1 m length. 3) The rerun at a 0.0005 s step changed G1 on F6 from fail to pass: accept or reject, with the reason. 4) Review the 3D Builds prompt for entry C: list contradictions, sizes that cannot fit, and missing details. 5) Name the 3 cheapest measurements that would most change the ranking. Give replacement wording where you disagree.",
+  "id": "flight-sim-vane-fix",
+  "question": "Your review found that the vanes collide, the motor mass was missing and the prompt had gaps. These are corrected. 1) Check the tapered vane (15 mm chord at 13 mm radius, 36 mm from 22 to 58 mm, shaft at 25% chord, set at 22.5 degrees from the fins) and the C3 result. 2) Review the 3D Builds prompt v1.1: say APPROVE FOR CONCEPT MODEL, or list only the errors that would stop a correct concept model. 3) Name anything still overstated in the results. 4) Say which single simulation change you would test next to raise the full-pass rate of C, which is limited by energy.",
   "sources": [
     "docs/flight_sim_results.md",
     "docs/sim_standards.md",
-    "docs/3d_builds_prompt_v1.0_C.md"
+    "docs/3d_builds_prompt_v1.1.md"
   ]
 }
