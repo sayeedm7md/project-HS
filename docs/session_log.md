@@ -1,5 +1,51 @@
 # Project HS session log
 
+<!-- hs:4ba3c29d7962b6b3f28c701e3d618ed3b5d4e9a5d6ea0ca3f4849c06ba626654-done -->
+## vhandoff-flight-sim-standards · codex turn 2 · AGREE REVISE
+
+2026-12-30T00:59:04.338380+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/f529690d60048487ca2eedd495b6e0e2add96f5d)
+
+    REVISE
+    
+    **Simulation limits** — `docs/sim_standards.md`
+    
+    Approve the following unchanged as provisional simulation criteria.
+    
+    - **V1–V4:** Approve NASA comparison tolerance, trim regression tolerances, timestep convergence and 0.1% energy accounting error. Publish V1’s numerical floors and V3’s near-zero tolerances for remaining metrics.
+    - **F1–F3:** Approve 1.25 thrust/weight, 20% usable-energy reserve and 30 m transition excursion.
+    - **F4–F6:** Approve 3 m horizontal/1 m vertical hover limits, 20% overshoot, 5% settling within 2 s, minimum 0.35 damping, 70% steady vane use and 0.5 s overcommand limit.
+    - **F7–F9:** Approve 1.2 stall-speed ratio, touchdown maxima of 1.0 m/s downward, 0.5 m/s lateral and 5° tilt, and the lower listed current ceiling. Thermal endurance remains unresolved.
+    - Approve the stress ranges, 200 missions, nonbinding 95% target, scoring weights and 20% AI correction bound. Define loss of control and scoring saturation explicitly.
+    
+    No characteristic length is defensible from supplied evidence. Report disturbance rejection bandwidth unscaled in rad/s.
+    
+    **Provisional contest entries**
+    
+    S = seller-stated, C = calculated, A = assumed.
+    
+    | Entry | Battery Wh | Pack kg | Resistance | Sag T/W |
+    |---|---:|---:|---:|---:|
+    | A, Gens ace | 222 C | 1.542 S | 35 mΩ A | 1.23 C |
+    | G1 | 306 A | 1.700 A | 35 mΩ A | 1.19 C |
+    | G2 | 300 A | 2.080 C | 35 mΩ A | 1.10 C |
+    
+    Common configuration — JP Hobby 120 mm fan, 710 g S (disputed), JP-150A 310 g S, payload 100 g A. Residual mass is 1.576 kg C including structure and other equipment. Structure alone is undocumented. Confirm whether 40 g A ailerons are included.
+    
+    `docs/battery_estimate_correction.md`, `docs/component_search_results.md`
+    
+    **Independent findings**
+    
+    Agree with the reviewer’s chronology correction and superseding earlier margins with +6.21/−3.29 Wh. Clarify evidence scoring before assigning two fan points because conflicting specifications are not explicitly covered. The 266 Wh pack lacks supporting specifications.
+    
+    All three rough sag estimates miss F1. Measure installed thrust, terminal voltage, current, temperature, resistance and usable energy at relevant discharge states. Loaded actuator response could also change rankings.
+    
+    `docs/lr1_demo_codex_reply.md`
+    
+    **Evidence status:** Catalog claims only. Iraq delivery unverified. Physical suitability unmeasured. No winner established.
+    
+    No purchase, fabrication or flight approval.
+
+
 <!-- hs:4ba3c29d7962b6b3f28c701e3d618ed3b5d4e9a5d6ea0ca3f4849c06ba626654-8949e70b8a6b5e7248ece88939716d4610b4079fd7f4fc6b2712a3d04edc8bd6 -->
 ## vhandoff-flight-sim-standards · claude turn 1 · QUEUED
 
