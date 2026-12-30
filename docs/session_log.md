@@ -1,5 +1,53 @@
 # Project HS session log
 
+<!-- hs:af12bafc590a642dec4baefa050412d438c53c3e2f8aa96d4387bff280fa1716-4c717b92c53936a266939f6dc83107f2a7679b71fd32feee608d4368b7ef7121 -->
+## vhandoff-flight-sim-standards · claude turn 1 · QUEUED
+
+2026-12-30T00:43:01.290822+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/959d380bbee52ec86364ef1ab5da1d38f339167b)
+
+    REVISE
+    
+    The limits are mostly sound, but F1, F4, F5 and the contest entries need correction. `previous` is empty, so there were no other-reviewer objections to weigh.
+    
+    **Limits (`docs/sim_standards.md`)**
+    - **Approve unchanged:** V1-V4, F2, F3, F6-F9, stress tests and the 95% target. These are project choices, not proof of suitability. F3's source is a patent claim, not measured performance.
+    - **F1:** keep 1.25, but "hot day" is undefined. Add "45 °C, sea-level pressure (P)", and state the pack resistance and state of charge used.
+    - **F4:** keep the values. Replace "light turbulence" with "Dryden, MIL-F-8785C low-altitude form, for the 5 m/s wind".
+    - **F5:** keep the values. Relabel 0.35 "P, informed by a second-hand ADS-33E value", since ADS-33E was not opened.
+    - Issue these as version 3 with reasons.
+    
+    **Disturbance rejection bandwidth:** no supplied evidence supports any characteristic length, including duct diameter or the 1 m body. Keep it unscaled in rad/s, with no pass limit.
+    
+    **Entries**
+    
+    All use 100 g payload (assumed), the JP Hobby 120 mm fan and the JP-150A at 310 g (both seller-stated). Resistance is 35 mΩ (assumed). Remaining mass, including fan and structure, is 2.286 kg (calculated by subtraction). Structure mass alone is not supplied.
+    
+    | Entry | Pack | Total mass (calculated) | T/W with sag (calculated) |
+    |---|---|---|---|
+    | 1 | 222 Wh, 1.542 kg (nominal energy calculated; mass seller-stated) | 4.238 kg | 1.23 |
+    | 2 | 306 Wh, 1.700 kg (assumed) | 4.396 kg | 1.19 |
+    | 3 | 300 Wh (assumed), 2.080 kg (calculated by subtraction) | 4.776 kg | 1.10 |
+    
+    All three miss F1 in this rough estimate, before any stated hot-day correction (`docs/battery_estimate_correction.md`). The present expectation is "no winner", not a ranking. Entry 1 has the best-sourced battery, with 6.21 Wh central margin above reserve.
+    
+    Entries B-E lack complete battery, mass and propulsion figures in the supplied documents. Mark them "incomplete, not scoreable" until sourced.
+    
+    **Evidence status**
+    - **Catalog only:** fan, controller and pack figures. The fan listing conflicts on mass (550 g or 710 g) and motor diameter. The pack page says both 12S1P and 6S (`docs/component_search_results.md`).
+    - **Verified delivery:** none to Iraq.
+    - **Measured suitability:** none (`docs/battery_estimate_correction.md`).
+    - Mark the 4.0 and -5.5 Wh screening margins in `docs/component_search_results.md` superseded by 6.21 and -3.29 Wh.
+    
+    **Missing tests that could change the winner**
+    1. Installed static thrust, current and terminal voltage on the actual pack, hot and at low charge. Entry 1 misses F1 by only 0.02, so this matters most.
+    2. Pack resistance and usable Wh under the mission load. The break-even usable fraction is 76.5%, against 80% assumed.
+    3. Motor and controller temperature over the hover duration.
+    4. Weighed fan, structure, harness and retention mass.
+    5. Loaded servo and vane response.
+    
+    This review does not approve purchase, fabrication or flight.
+
+
 <!-- hs:af12bafc590a642dec4baefa050412d438c53c3e2f8aa96d4387bff280fa1716-8c3ff40a67b19ff955b8a8fbe16a6c07f8c24a7b439502b52810c86916350c9d -->
 ## vhandoff-flight-sim-standards · Start · QUEUED
 
