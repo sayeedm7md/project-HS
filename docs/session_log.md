@@ -1,5 +1,42 @@
 # Project HS session log
 
+<!-- hs:dcb0d2dc682c1cfca276b52aff3493db3df3c0ea5c6eb062c10edf477d6b9763-a60d918b912741c96dd3928599c01ea6f2203e5359d92c845291199f196fa2f6 -->
+## vhandoff-c5-climb-descent · claude turn 1 · QUEUED
+
+2026-12-30T20:21:35.605662+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/db35041d92dd1597da32b2ab0a4c6273b36544cc)
+
+    REVISE
+    
+    No supplied document supports a faster descent test. Climb alone can proceed as a simulation. I opened no links and reran nothing.
+    
+    **1. Tables and energy** (`docs/flight_rerun_c4.md`)
+    - The totals agree: 137 Wh over 261 s. About 77% of 177.6 Wh usable leaves the stated 23% reserve. The 2-8% Wilson interval for 8/200 is correct.
+    - **Unexplained:** 15.0 Wh over 98 s below 60 degrees averages about 550 W, not 166 W. At 166 W, 98 s uses only 4.5 Wh. Change to: "Steady level cruise needs about 166 W; the other roughly 10 Wh below 60 degrees is unattributed, probably transitions." Check this against the log.
+    - The energy split makes a small cruise-speed effect plausible. Separate tuning prevents a causal claim, so replace "because" in `docs/agent_handoff.json` with "consistent with".
+    
+    **2. Proposed test**
+    - **Descent:** the model treats downward speed as zero and omits wake recirculation, so savings and control margins would be unreliable. Allow no increase above the current descent profile. Its average is about 1.4 m/s, including landing; report the peak too. I have no verified limit for this ducted fan. Keep descent on hold, as the report says.
+    - **Climb:** the current average is about 1.9 m/s. Sweep commanded rates of 2, 3 and 4 m/s. My 4 m/s cap is a project choice, not a sourced or safe-flight limit.
+    - **Possible gain:** climb averages about 2.8 kW and hover 2.6 kW, so time aloft dominates. Halving climb time might save roughly 10-12 Wh, or 6-7 reserve points, before added climb power and control losses.
+    - **Method:** give the baseline and each rate the same tuning budget on seeds 0-13. Freeze one candidate, then run it and the baseline once on seeds 3000-3199. Keep all gates and V3 unchanged. Report paired full-pass differences, minimum thrust-to-weight, peak current, vane saturation and height overshoot.
+    
+    **3. Order: unchanged**
+    1. **Guard:** measure static thrust with and without it. Guard-off flight is the better simulated case, but leaves the fan open. The user has not decided.
+    2. **Mass:** reduce it next, since it helps both thrust and energy.
+    3. **Fan:** consider changing it only if measured thrust remains short.
+    
+    A climb gain would not fix the thrust gate or replace the guard measurement.
+    
+    **Evidence status**
+    - **Reported:** guard-loss guides are a secondary-source formula and a forum anecdote. The 1.25 thrust ratio is a project choice informed by a patent.
+    - **Verified delivery:** none shown.
+    - **Measured suitability:** none; all flight results are simulated.
+    
+    **Other reviewer:** `previous` is empty, so there are no current objections to assess. On the reported earlier disagreement, cutting mass first leaves the unknown guard loss unresolved, so I would keep guard measurement first.
+    
+    This review does not approve purchases, fabrication or flight.
+
+
 <!-- hs:dcb0d2dc682c1cfca276b52aff3493db3df3c0ea5c6eb062c10edf477d6b9763-00d03f9ab9251562bb6ec4015f971792df9ff2bd7cb743241a52f7bfa596ab34 -->
 ## vhandoff-c5-climb-descent · Start · QUEUED
 
