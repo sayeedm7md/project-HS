@@ -1,0 +1,37 @@
+﻿# Parts for C4 that can be bought in Iraq
+
+Read from public shop pages on 30 December 2026 by Claude. No shop was called and nothing was ordered. Prices in IQD. Stock is what the page stated.
+
+## Permission comes first
+
+- 24 June 2026: the Supreme Judicial Council told courts to apply Counter-Terrorism Law 13 of 2005 to anyone who makes, uses or holds drones used for unlawful purposes. An unnamed Interior Ministry official told the paper that drones with official permits are not banned. [Asharq Al-Awsat](https://aawsat.com/node/5288055)
+- 10 August 2026: the Interior Ministry said any drone launched without approvals is treated as terrorism. [Ultra Iraq](https://ultrairaq.ultrasawt.com)
+- Not confirmed: which body approves a university project, and whether approval covers building, import and bench tests. Radio licence rules were not confirmed either.
+
+## On sale in Iraq
+
+| Part | Price | Stock | Shop |
+|---|---|---|---|
+| LiPo 3S 11.1 V 5200 mAh, "120C", XT60 | 67,000 | in | SinaaStore (Nanotik) |
+| LiPo 3S 2200 mAh 30C | 39,750 | in | UrukTech |
+| Molicel P42A 21700 cell | 11,750 | listed | SinaaStore |
+| MG90S metal gear servo | 8,000 | in, quantity not shown | SinaaStore (Nanotik) |
+| GPS NEO-8M, no compass mentioned | 24,250 | in | SinaaStore (Nanotik) |
+| XT90 pair | 7,000 | in | SinaaStore (Nanotik) |
+| Load cell with HX711, 5, 10 or 20 kg | 13,250 | 20 kg in; others listed | SinaaStore (Nanotik) |
+| EDF 50 mm with 40 A ESC, 3-4S, up to 0.77 kg on 3S | 89,000 | in | UrukTech |
+| ESC XXD 80 A, voltage limit not stated | 37,250 | in | SinaaStore (Nanotik) |
+| PETG, ASA, PLA-CF per kg | 19,250, 32,000, 37,750 | in | Filament.IQ |
+
+## Listed but out of stock at UrukTech
+
+Pixhawk 2.4.8 (223,750), GPS NEO-M8N for Pixhawk (38,750), FlySky FS-iA6 receiver (25,250), 433 MHz telemetry (185,750), B6AC charger (59,250), 22.2 V 4200 mAh LiPo (85,000).
+
+## Not found in Iraq
+
+120 mm EDF, 150 A 12S speed controller, ready 12S pack, carbon tubes in the C4 sizes, laminating epoxy.
+
+## Battery options
+
+- 4 of the 3S 5200 mAh packs in series give 12S 5200 mAh for 268,000. Weight and true current are not stated. XT60 is rated 60 A and C4 peaks near 90 A in the simulator, so the plugs must change.
+- 24 Molicel P42A cells (12S2P) are too weak. With 15 to 20 mOhm per cell assumed, thrust to weight falls from 1.39 to between 0.98 and 1.09, and 0 to 4 of 60 random missions got down against 59 with the LiPo.
