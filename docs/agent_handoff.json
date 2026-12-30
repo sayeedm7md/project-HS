@@ -1,10 +1,10 @@
 {
-  "id": "lr1-offline-demo-red-team",
-  "question": "Red-team the LR1-A prototype datasheet and demo findings. Identify misleading dimensions or procurement claims, the measurements that could change electric component choice, and specific verification steps for the virtual bench PID and future continuous transition. Give priority to missing source evidence and check the 300 g energy and thrust tradeoff. Only claim checks you can perform from the supplied documents.",
+  "id": "flight-sim-standards",
+  "question": "Review the proposed flight simulation standards before any flight result exists. For each limit say approve or give a changed value with the reason. Say which characteristic length is defensible for scaled disturbance rejection bandwidth. Propose up to 3 contest entries (battery Wh, kg and resistance; fan; controller; structure mass; payload) using only figures in the supplied documents, and mark each figure as seller-stated, calculated or assumed. Name any missing test that could change the winner. Use corrected 310 g controller figures only.",
   "sources": [
-    "docs/lr1_offline_demo_review.md",
-    "docs/component_search_results.md",
-    "docs/component_search_battery_estimate.md",
-    "docs/combustion_search_results.md"
+    "docs/sim_standards.md",
+    "docs/battery_estimate_correction.md",
+    "docs/lr1_demo_codex_reply.md",
+    "docs/component_search_results.md"
   ]
 }
