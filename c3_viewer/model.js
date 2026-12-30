@@ -1,19 +1,22 @@
-// C3 as named parts. Units mm. x = -station (nose tip at 0, duct exit at -1000), y = right wing, z = belly.
+// The aircraft as named parts; sizes that differ between C3 and C4 are in design.js. Units mm. x = -station (nose tip at 0, duct exit at -1000), y = right wing, z = belly.
 // Sizes marked "prompt" come from docs/3d_builds_prompt_v1.1.md; anything else is a drawing choice.
 import * as THREE from 'three';
 import {mergeGeometries, toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
+import {G} from './design.js';
+
 const D2R = Math.PI / 180, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 export const VANE_ANGLES = [...Array(8)].map((_, i) => (22.5 + 45 * i) * D2R), FIN_ANGLES = [45, 135, 225, 315].map(a => a * D2R);
-export const SPARZ = -2.4;      // the spar sits in the middle of the wing section, 2.4 above the body centre line; at 0 it would break the lower skin near its ends
+export const SPARZ = G.sparZ;      // the spar sits in the middle of the wing section, a little above the body centre line; at 0 it would break the lower skin near its ends
+const dB = G.batt - 284, lead = y => 557.5 - .25 * chordAt(y);      // battery shift from C3; station of the wing's front edge
 export const LIMIT = 25 * D2R;
 // Log sign convention: +uy pushes the tail right, +uz pushes the tail toward the belly, +ur rolls right.
 // A vane turned by +angle sends air toward its +normal, so the force on the aircraft is the other way: hence the minus.
 export const vaneAngle = (a, uy, uz, ur) => -LIMIT * Math.min(Math.max(uz * Math.cos(a) - uy * Math.sin(a) + .6 * ur, -1), 1);
 
 export const bodyR = s => s < 120 ? 41 * Math.sqrt(Math.max(1 - (1 - s / 120) ** 2, 0)) : s <= 760 ? 41 : s < 870 ? 41 - 13.5 * (1 - Math.cos(Math.PI * (s - 760) / 110)) / 2 : 27.5;
-export const chordAt = y => 230 * (1 - .45 * Math.abs(y) / 800);
+export const chordAt = y => G.cr * (1 - (1 - G.tp) * Math.abs(y) / 800);
 export const ductOut = s => s < 884 ? 64 + 4 * Math.sqrt(Math.max(1 - ((884 - s) / 14) ** 2, 0)) : 68 - 6 * ((s - 884) / 116) ** 1.5;
 export const ductIn = s => s < 890 ? 64 - 4 * Math.sqrt(Math.max(1 - ((890 - s) / 20) ** 2, 0)) : 60;
 export const vaneChord = r => r < 22 ? 15 + 21 * (r - 13) / 9 : 36;
@@ -78,30 +81,30 @@ export function buildModel() {
   part('hatch', 'Battery hatch', {group: 'shell', size: '351 long, 96 deg wide', src: 'drawn', text: 'Flush cover with 8 screws, like the access panels in the photos.'}, [0, 0, -215], true);
   add(shell(126.6, 477.4, bodyR, 2, Math.PI - hh + .012, 2 * hh - .024, 6), M.shell); add([133, 245, 358, 471].flatMap(s => [-1, 1].map(k => screw(s, Math.PI + k * (hh - .12), 41))), M.steel);
 
-  part('batt', 'Battery, 12 cells', {mass: 1542, st: 284, size: '330 x 52 x 47', src: 'seller', text: 'The heaviest part. It slides 3 forward or 20 back to set the balance. To take it out, slide it 20 back and lift it through the hatch. Size is from a similar listed pack.'}, [0, 0, -125]);
-  add(box(284, 0, 0, 326, 51.6, 46.6, 4), M.blue); add([box(121.5, 0, 0, 5, 48, 43, 1.5), box(446.5, 0, 0, 5, 48, 43, 1.5)], M.dark); add(box(300, 0, -23.2, 130, 34, .6, 0), M.shell);
+  part('batt', 'Battery, 12 cells', {mass: 1542, st: G.batt, size: '330 x 52 x 47', src: 'seller', text: `The heaviest part. It slides 3 forward or 20 back to set the balance. ${G.open ? 'It lifts straight out through the hatch.' : 'To take it out, slide it 20 back and lift it through the hatch.'} Size is from a similar listed pack.`}, [0, 0, -125]);
+  add(box(G.batt, 0, 0, 326, 51.6, 46.6, 4), M.blue); add([box(121.5 + dB, 0, 0, 5, 48, 43, 1.5), box(446.5 + dB, 0, 0, 5, 48, 43, 1.5)], M.dark); add(box(300 + dB, 0, -23.2, 130, 34, .6, 0), M.shell);
 
   part('rails', 'Battery rails and strap', {size: '2 rails, 363 long', src: 'drawn', text: 'The pack slides on these and the strap holds it.'}, [0, 0, -48]);
-  add([-19, 19].map(y => box(298, y, 26.4, 363, 7, 3, .8)), M.carbon); add([box(284, 0, -24.6, 20, 55, 1.4, .3), box(284, 27, 0, 20, 1.4, 50, .3), box(284, -27, 0, 20, 1.4, 50, .3)], M.orange);
+  add([-19, 19].map(y => box(298 + dB, y, 26.4, 363, 7, 3, .8)), M.carbon); add([box(G.batt, 0, -24.6, 20, 55, 1.4, .3), box(G.batt, 27, 0, 20, 1.4, 50, .3), box(G.batt, -27, 0, 20, 1.4, 50, .3)], M.orange);
 
-  part('spar', 'Wing spar', {size: '12 dia, 1000 long', src: 'design', text: 'One carbon tube through the body. Both wing halves slide onto it. A tapered strip carries on to the tips.'}, [0, 0, 0]);
-  add(tube([-569, -500, SPARZ], [-569, 500, SPARZ], 6, 6, 32), M.carbon); add([-1, 1].map(k => tube([-569, k * 500, SPARZ], [-566, k * 788, -1.5], 3, 1.6)), M.carbon); add([-1, 1].map(k => box(569, k * 31, SPARZ, 22, 7, 18, 1.5)), M.steel);
+  part('spar', 'Wing spar', {size: `${2 * G.sparR} dia, ${2 * G.sparEnd} long`, src: 'design', text: 'One carbon tube through the body. Both wing halves slide onto it. A tapered strip carries on to the tips.'}, [0, 0, 0]);
+  add(tube([-569, -G.sparEnd, SPARZ], [-569, G.sparEnd, SPARZ], G.sparR, G.sparR, 32), M.carbon); add([-1, 1].map(k => tube([-569, k * G.sparEnd, SPARZ], [-566, k * 788, G.open ? -.4 : -1.5], 3, 1.6)), M.carbon); add([-1, 1].map(k => box(569, k * 31, SPARZ, 22, 7, 18, 1.5)), M.steel);
 
-  for (const side of [1, -1]) { const R = side > 0, n = R ? 'Right' : 'Left'; const p = part(R ? 'wingR' : 'wingL', `${n} wing`, {group: 'wing', size: 'half of 1600 span, chord 230 to 126.5', src: 'design', text: 'Pulls off for transport. The root swells gently into the round body, which adds about 11 to the chord at the join.'}, [0, side * 190, 0], true);
+  for (const side of [1, -1]) { const R = side > 0, n = R ? 'Right' : 'Left'; const p = part(R ? 'wingR' : 'wingL', `${n} wing`, {group: 'wing', size: `half of 1600 span, chord ${G.cr} to ${+(G.cr * G.tp).toFixed(1)}`, src: 'design', text: 'Pulls off for transport. The root swells gently into the round body, which adds about 11 to the chord at the join.'}, [0, side * 190, 0], true);
     const Y = [39, 44, 50, 57, 65, 74, 84]; add([loft([...Y.map(y => { const e = (1 - (y - 39) / 45) ** 2; return wingSec(y, side, 0, 1, 1 + .85 * e, 16 * e); }), wingSec(320, side)]), loft([320.3, 480, 640, 793.7].map(y => wingSec(y, side, 0, .742))), loft([[794, 1], [797, .9], [799, .62], [800, .15]].map(([y, k]) => wingSec(y, side, 0, 1, k)))], M.shell);
     const hinge = y => { const q = wingSec(y, side, .75, 1); return V3(...q[0]).add(V3(...q[q.length - 1])).multiplyScalar(.5); }, a = hinge(323), b = hinge(792), piv = new THREE.Group(); piv.position.copy(a); p.add(piv);
     const mv = g => { g.translate(-a.x, -a.y, -a.z); return g; }; add(mv(loft([323, 792].map(y => wingSec(y, side, .754, .93)))), M.grey, piv); add(mv(loft([323, 792].map(y => wingSec(y, side, .931, 1)))), M.orange, piv);
     ailerons.push({o: piv, axis: b.sub(a).multiplyScalar(side).normalize(), side});
     // servo cover, horn and pushrod under the wing (belly side)
-    const c = new THREE.SphereGeometry(1, 28, 16); c.scale(24, 17, 9); c.translate(-616, side * 450, 5.5); add(clean(c), M.shell); const h = hinge(462), hx = h.x - 6; add(tube([-630, side * 462, 9], [hx, side * 462, h.z + 11], .9), M.steel); add(mv(loft([symSec(0, 6, 12, 1.6, 6), symSec(9, 3, 6, 1.4, 6)].map(q => q.map(([x, r, t]) => [hx + x - 3, side * 462 + t, h.z + 3 + r])))), M.dark, piv);
-    const lamp = new THREE.SphereGeometry(1, 20, 14); lamp.scale(9, 3, 3.2); lamp.translate(-535, side * 796.9, -1.6); add(clean(lamp), R ? M.lampG : M.red);
+    const c = new THREE.SphereGeometry(1, 28, 16); c.scale(24, 17, 9); c.translate(4 - G.servo, side * 450, 5.5); add(clean(c), M.shell); const h = hinge(462), hx = h.x - 6; add(tube([-10 - G.servo, side * 462, 9], [hx, side * 462, h.z + 11], .9), M.steel); add(mv(loft([symSec(0, 6, 12, 1.6, 6), symSec(9, 3, 6, 1.4, 6)].map(q => q.map(([x, r, t]) => [hx + x - 3, side * 462 + t, h.z + 3 + r])))), M.dark, piv);
+    const lamp = new THREE.SphereGeometry(1, 20, 14); lamp.scale(9, 3, 3.2); lamp.translate(-lead(800) - 9, side * 796.9, -1.6); add(clean(lamp), R ? M.lampG : M.red);
     part(R ? 'antR' : 'antL', `${n} relay antenna`, {size: '2 dia, 130 long', src: 'drawn', text: 'Points along the body: upright while hovering at the relay point, and edge-on to the air in cruise. Length must be set by the radio frequency.'}, [70, side * 190, 0]);
-    add([tube([-512, side * 250, -3.5], [-378, side * 250, -3.5], 1, .7), tube([-512, side * 250, -3.5], [-494, side * 250, -3.5], 3, 1.6)], M.carbon);
-    part(R ? 'aservoR' : 'aservoL', `${n} aileron servo`, {mass: 20, st: 620, size: '23 x 24 x 10', src: 'assumed', text: 'Lies flat in the wing. It is thicker than the wing here, so a small cover closes over it. Drawn 10 ahead of the planned 630 to clear the aileron hinge.'}, [0, side * 190, 60]); add(box(620, side * 450, 5.4, 23, 24, 10, 1), M.dark); }
+    add([tube([-lead(250) - 4, side * 250, -3.5], [130 - lead(250), side * 250, -3.5], 1, .7), tube([-lead(250) - 4, side * 250, -3.5], [14 - lead(250), side * 250, -3.5], 3, 1.6)], M.carbon);
+    part(R ? 'aservoR' : 'aservoL', `${n} aileron servo`, {mass: 20, st: G.servo, size: '23 x 24 x 10', src: 'assumed', text: `Lies flat in the wing. It is thicker than the wing here, so a small cover closes over it. Drawn ${630 - G.servo} ahead of the simulated 630 to clear the aileron hinge.`}, [0, side * 190, 60]); add(box(G.servo, side * 450, 5.4, 23, 24, 10, 1), M.dark); }
 
-  part('rear', 'Rear shell', {group: 'shell', size: '82 dia, narrowing to 55 at station 870', src: 'design', text: 'Holds the wing, relay and speed controller. Cooling air enters and leaves through the grilles.'}, [-45, 0, 0], true);
-  const dh = 36 * D2R; add([shell(500, 580, bodyR, 2, 0, 2 * Math.PI, 2), shell(580, 690, bodyR, 2, dh, 2 * Math.PI - 2 * dh, 2), shell(690, 751, bodyR, 2, 0, 2 * Math.PI, 2), shell(775, 815, bodyR, 2, 0, 2 * Math.PI, 14), shell(835, 888.8, bodyR, 2, 0, 2 * Math.PI, 16), ...[[751, 775, .3 * .82], [815, 835, .34 * .82]].flatMap(([a, b, h]) => [1, 3].map(k => shell(a, b, bodyR, 2, k * Math.PI / 2 + h, Math.PI - 2 * h, 10)))], M.shell); add([band(742, 41)], M.line);
-  for (const k of [-1, 1]) { grille(748, 778, k * Math.PI / 2, .3); grille(812, 838, k * Math.PI / 2, .34); } add([0, 1, 2, 3, 4, 5].map(k => screw(508, k * Math.PI / 3 + .5, 41)), M.steel);
+  part('rear', 'Rear shell', {group: 'shell', size: G.open ? '82 dia, station 500 to 765' : '82 dia, narrowing to 55 at station 870', src: 'design', text: G.open ? 'Holds the wing and relay, and ends in an open ring. The speed controller and motor sit behind it in the open air.' : 'Holds the wing, relay and speed controller. Cooling air enters and leaves through the grilles.'}, [-45, 0, 0], true);
+  const dh = 36 * D2R; add([shell(500, 580, bodyR, 2, 0, 2 * Math.PI, 2), shell(580, 690, bodyR, 2, dh, 2 * Math.PI - 2 * dh, 2), ...G.open ? [shell(690, G.open, bodyR, 2, 0, 2 * Math.PI, 2)] : [shell(690, 751, bodyR, 2, 0, 2 * Math.PI, 2), shell(775, 815, bodyR, 2, 0, 2 * Math.PI, 14), shell(835, 888.8, bodyR, 2, 0, 2 * Math.PI, 16), ...[[751, 775, .3 * .82], [815, 835, .34 * .82]].flatMap(([a, b, h]) => [1, 3].map(k => shell(a, b, bodyR, 2, k * Math.PI / 2 + h, Math.PI - 2 * h, 10)))]], M.shell); if (G.open) add(lathe([[761, 27], [761, 39], [763, 39], [763, 27], [761, 27]]), M.carbon); else add([band(742, 41)], M.line);
+  if (!G.open) for (const k of [-1, 1]) { grille(748, 778, k * Math.PI / 2, .3); grille(812, 838, k * Math.PI / 2, .34); } add([0, 1, 2, 3, 4, 5].map(k => screw(508, k * Math.PI / 3 + .5, 41)), M.steel);
 
   part('door', 'Relay door', {group: 'shell', size: '108 long, 72 deg wide', src: 'drawn', text: 'Opens the relay bay from the belly.'}, [-45, 0, 185], true);
   add(shell(580.3, 689.7, bodyR, 2, -dh + .007, 2 * dh - .014, 2), M.shell); add([587, 683].flatMap(s => [-1, 1].map(k => screw(s, k * (dh - .13), 41))), M.steel);
@@ -109,18 +112,22 @@ export function buildModel() {
   part('relay', 'Relay radio', {mass: 100, st: 635, size: '100 x 45 x 32', src: 'assumed', text: 'The payload, and the reason the aircraft flies. It passes a radio signal on while hovering.'}, [-45, 0, 105]);
   add(box(635, 0, 1, 98, 44, 24, 2), M.yellow); add([...Array(9)].map((_, i) => box(600 + i * 8.6, 0, -13, 2, 40, 5, 0)), M.dark); add([-12, 12].map(y => tube([-585.6, y, 2], [-593, y, 2], 3.2)), M.copper);
 
-  part('esc', 'Speed controller', {mass: 310, st: 800, size: '75 x 42 x 30', src: 'mass seller, size assumed', text: 'Drives the motor. Placed between the 2 pairs of cooling grilles.'}, [-45, 0, -115]);
-  add(box(800, 0, 3, 73, 41, 21, 2), M.orange); add([...Array(11)].map((_, i) => box(800, -18.5 + 3.7 * i, -11, 66, 1.3, 7, 0)), M.steel);
+  part('esc', 'Speed controller', {mass: 310, st: 800, size: '75 x 42 x 30', src: 'mass seller, size assumed', text: G.open ? 'Drives the motor. It sits on a small tray in the open truss, so the air drawn into the fan flows over its cooling fins. It needs protection from rain and dust.' : 'Drives the motor. Placed between the 2 pairs of cooling grilles.'}, [-45, 0, -115]);
+  add(box(800, 0, 3, 73, 41, 21, 2), M.orange); add([...Array(11)].map((_, i) => box(800, -18.5 + 3.7 * i, -11, 66, 1.3, 7, 0)), M.steel); if (G.open) add([box(803, 0, 14.6, 78, 36, 1.6, .4), box(767, 0, 14.6, 9, 66, 1.6, .4)], M.carbon);
 
-  part('wires', 'Power wires', {size: '5 dia pair', src: 'drawn', text: 'Run from the battery past the spar and relay to the speed controller, then to the motor. Drawn for the pack in its middle position: the first 40 must be flexible, with spare length for the slide. The mass table counts 120 g for all wiring.'}, [-20, 45, 0]);
-  for (const [z, m] of [[12.5, M.wire], [-14.6, M.wireB]]) add(wire([[-449, 12, z * .5], [-471, 13, z * .5], [-492, 25, z], [-520, 32, z], [-640, 32, z], [-722, 31, z], [-750, 20, z * .6], [-764, 12, z * .5]], 2.4), m);
-  for (const k of [-1, 0, 1]) add(wire([[-836, k * 9, 3], [-858, k * 8, 2], [-888, k * 7, 0]], 1.7), [M.wire, M.wireB, M.blue][k + 1]);
+  part('wires', 'Power wires', {size: '5 dia pair', src: 'drawn', text: `Run from the battery past the spar and relay to the speed controller, ${G.open ? 'then over the duct lip to a stator and the motor' : 'then to the motor'}. Drawn for the pack in its middle position: the first 40 must be flexible, with spare length for the slide. The mass table counts 120 g for all wiring.`}, [-20, 45, 0]);
+  for (const [z, m] of [[12.5, M.wire], [-14.6, M.wireB]]) add(wire([[-449 - dB, 12, z * .5], [-471 - dB, 13, z * .5], [-492 - dB, 25, z], [-520 - dB, 32, z], [-640, 32, z], [-722, 31, z], [-750, 20, z * .6], [-764, 12, z * .5]], 2.4), m);
+  for (const k of [-1, 0, 1]) { const q = (52 + 3.1 * k) * D2R, P = (s, r) => [-s, r * Math.cos(q), r * Math.sin(q)];      // C4: along the truss, over the duct lip and in beside a stator, because the front of the hub turns
+    add(wire(G.open ? [[-836, k * 9, 3], [-846, 14 + k * 5, 12], P(860, 52), P(868, 67), P(878, 71), P(900, 70.2), P(938, 68.4), P(947, 66), P(949, 60.8)] : [[-836, k * 9, 3], [-858, k * 8, 2], [-888, k * 7, 0]], 1.7), [M.wire, M.wireB, M.blue][k + 1]); }
 
+  if (G.open) { part('struts', 'Tube truss, 8 tubes', {mass: 42, st: 820, group: 'truss', size: '5 outside, 3 inside, 119 long', src: 'sized in c4_study.py', text: 'Carries the duct, motor and legs in place of the closed tail. The tubes meet in V pairs so each one is only pushed or pulled. Printed sockets hold the ends.'}, [-95, 0, 0]);
+    const T = [], J = []; for (const f of FIN_ANGLES) for (const d of [-45, 45]) { const g = f + d * D2R, a = V3(-765, 36 * Math.cos(g), 36 * Math.sin(g)), b = V3(-871, 64.4 * Math.cos(f + d * .0012), 64.4 * Math.sin(f + d * .0012)), u = b.clone().sub(a).normalize(); T.push(tube(a.toArray(), b.toArray(), 2.5)); J.push(tube(a.toArray(), a.clone().addScaledVector(u, 12).toArray(), 3.9, 3.4), tube(b.clone().addScaledVector(u, -12).toArray(), b.toArray(), 3.4, 3.9)); }
+    add(T, M.carbon); add(J, M.shell); } else {
   part('struts', 'Inlet struts, 4', {group: 'tail', size: '3 thick', src: 'thickness assumed, shape drawn', text: 'Swept back from the body to the duct lip, as in the photos. This leaves the fan mouth open. They start at station 802 instead of the planned 875, so their drag and strength still need checking.'}, [-95, 0, 0]);
-  add(FIN_ANGLES.map(a => spin(loft([[30, 802, 40], [36, 813, 34], [50, 842, 28], [64.5, 868, 21]].map(([r, s, c]) => symSec(r, -s, c, 3))), a)), M.shell);
+  add(FIN_ANGLES.map(a => spin(loft([[30, 802, 40], [36, 813, 34], [50, 842, 28], [64.5, 868, 21]].map(([r, s, c]) => symSec(r, -s, c, 3))), a)), M.shell); }
 
   part('fan', 'Fan rotor, 11 blades', {group: 'motor', size: '118 dia, hub 55', src: 'diameter seller, shape drawn', text: 'Turns in the duct with 1 gap all round. Blade count and shape need the real part.'}, [-135, 0, 0]);
-  const hub = lathe([[890, 20], [890, 26.8], [891, 27.5], [941.4, 27.5], [941.4, 20], [890, 20]]); add(hub, M.fan); add([lathe([[889.9, 0], [889.9, 20]])], M.steel);
+  const hub = lathe([[890, 20], [890, 26.8], [891, 27.5], [941.4, 27.5], [941.4, 20], [890, 20]]); add(hub, M.fan); add(G.open ? lathe([[861, 0], [862, 5], [868, 12.5], [874, 18], [881, 24], [889.9, 27.2]]) : lathe([[889.9, 0], [889.9, 20]]), G.open ? M.fan : M.steel);
   const bl = loft([[26, 47, 22], [38, 38, 21], [49, 31, 19.5], [59, 26, 17]].map(([r, tw, c]) => { const q = (90 - tw) * D2R; return symSec(r, .4 * c, c, 2.2 - .02 * r, 8).map(([x, y, z]) => [x * Math.cos(q) - z * Math.sin(q) - 930, y, x * Math.sin(q) + z * Math.cos(q)]).map(([x, y, z]) => [x, Math.sqrt(y * y - z * z), z]); }));   // bent round the duct, so the tip gap is even
   add([...Array(11)].map((_, i) => spin(bl, i * 2 * Math.PI / 11)), M.fan);
   const disc = add(lathe([[930, 28], [930, 59]]), new THREE.MeshBasicMaterial({color: '#3a4046', transparent: true, opacity: .28, side: THREE.DoubleSide, depthWrite: false})); disc.castShadow = false; disc.visible = false; disc.userData.skip = true;
@@ -132,7 +139,7 @@ export function buildModel() {
   const cone = s => s < 955 ? 27.5 - 15.5 * (1 - Math.cos(Math.PI * (s - 943) / 12)) / 2 : 12; add(lathe([[942.4, 0], [942.4, 27.4], ...span(943, 955, 10).map(s => [s, cone(s)]), [986, 12], [992, 9.5], [995, 5], [996, 0]]), M.shell);
   add(FIN_ANGLES.map(a => spin(loft([symSec(14, -943, 11, 3), symSec(60.6, -943, 11, 3)]), a)), M.shell);
 
-  part('duct', 'Duct', {mass: 264, st: 940, group: 'tail', size: '120 inside, 136 outside, 130 long', src: 'inside seller, outside assumed', text: 'Rounded lip at the mouth and a thin edge at the exit. The mass covers the duct, struts, vanes, fins and legs.'}, [-245, 0, 0], true);
+  part('duct', 'Duct', {mass: G.tail, st: 940, group: 'tail', size: '120 inside, 136 outside, 130 long', src: 'inside seller, outside assumed', text: 'Rounded lip at the mouth and a thin edge at the exit. The mass covers the duct, struts, vanes, fins and legs.'}, [-245, 0, 0], true);
   const S1 = span(870, 1000, 60); add([lathe(S1.map(s => [s, ductOut(s)]), 0, 2 * Math.PI, 180), lathe([...S1].reverse().map(s => [s, ductIn(s)]), 0, 2 * Math.PI, 180), lathe([[1000, 62], [1000, 60]])], M.shell);
 
   part('vanes', 'Steering vanes, 8', {group: 'tail', size: 'chord 15 to 36, radius 13 to 58', src: 'design', text: 'Turn up to 25 deg each way in the fan jet to steer the aircraft in hover. The narrow roots stop neighbours from touching.'}, [-470, 0, 0]);

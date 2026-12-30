@@ -1,4 +1,5 @@
-"""Collects C3 flights and design numbers for the 3D page: data.json. Needs numpy, numba, scipy.
+"""Collects the flights and design numbers of 1 design for its 3D page: data.json for C3, data_C4.json for C4. Usage: python make_data.py [C4]
+ Needs numpy, numba, scipy.
 Still air: the stored JSBSim log. Wind cases: rerun from their seeds, and compared with the stored trial table before use.
 Also flies C3 with the extra drag and mass of the reference-photo features (what_if), to show what each would cost."""
 import base64, csv, json, math, sys
@@ -6,7 +7,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; FS = HERE.parent / "flight_sim"; sys.path.insert(0, str(FS))
 import trials as TR
-K = "C3"; g = np.array(json.load(open(FS / f"gains/{K}.json"))["gains"])
+K = sys.argv[1] if len(sys.argv) > 1 else "C3"; g = np.array(json.load(open(FS / f"gains/{K}.json"))["gains"])
 COLS = "t n e d qw qx qy qz airspeed thrust uy uz ur phase leg pitch watts wh amps volts".split()
 
 def pack(L, dt=0.1):
@@ -18,7 +19,8 @@ def pack(L, dt=0.1):
     return dict(n=len(X), b64=base64.b64encode(X.astype("<f4").tobytes()).decode())
 
 T = list(csv.DictReader(open(FS / f"results/{K}_trials.csv"))); runs = []
-runs.append(dict(name="Still air", wind=[0, 0], note="JSBSim run at 0.0005 s. Lands on the pad with 31% of usable energy left.", **pack(np.load(FS / f"logs/{K}_calm_jsbsim.npz")["log"])))
+still = 100 * json.load(open(FS / f"results/{K}_gates.json"))["mission_half_step"]["reserve"]
+runs.append(dict(name="Still air", wind=[0, 0], note=f"JSBSim run at 0.0005 s. Lands on the pad with {still:.0f}% of usable energy left.", **pack(np.load(FS / f"logs/{K}_calm_jsbsim.npz")["log"])))
 full = [t for t in T if t["full"] == "True"]; lost = [t for t in T if t["completed"] != "True"]
 def rerun(row):
     s = int(float(row["seed"])); m, L = TR.random_trial(K, s, g, log=True); _, ws, wd, *_ = TR.sample(s)
@@ -40,6 +42,6 @@ detail_cda = 8 * .016 * .024 * .15 + 4 * .003 * .060 * .1 + 2 * 1.1 * .002 * .13
 def fly(dc, dm):
     m = TR.calm(K, g, over=dict(cda=1 + dc / p.cda, m=1 + dm / p.m))[0]
     return dict(cda_added_m2=round(dc, 5), mass_added_g=round(1000 * dm), completed=m["completed"], full=m["full"], energy_Wh=round(m["energy_Wh"], 1), reserve_pct=round(100 * m["reserve"], 1), min_tw=round(m["min_thrust_ratio"], 3))
-what = dict(baseline=fly(0, 0), photo_legs=fly(leg_cda, leg_m), chosen_details=fly(detail_cda, .030))
-json.dump(dict(cols=COLS, runs=runs, xcg=1000 * p.xcg, mass=p.m, cda_body=p.cda, cda_wing=p.cd0w * p.S, what_if=what, counts=dict(all=len(T), landed=len(T) - len(lost), full=len(full))), open(HERE / "data.json", "w"))
+what = dict(baseline=fly(0, 0)) if K != "C3" else dict(baseline=fly(0, 0), photo_legs=fly(leg_cda, leg_m), chosen_details=fly(detail_cda, .030))
+json.dump(dict(cols=COLS, runs=runs, xcg=1000 * p.xcg, mass=p.m, cda_body=p.cda, cda_wing=p.cd0w * p.S, what_if=what, counts=dict(all=len(T), landed=len(T) - len(lost), full=len(full))), open(HERE / ("data.json" if K == "C3" else f"data_{K}.json"), "w"))
 print(json.dumps(what, indent=1), "body+wing CdA", p.cda + p.cd0w * p.S, [r["name"] for r in runs], [r["n"] for r in runs])

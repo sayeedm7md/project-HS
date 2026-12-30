@@ -1,0 +1,19 @@
+{
+ "tubes_g": 19.14909,
+ "sockets_g": 22.4,
+ "ring_g": 7.96205,
+ "tray_g": 6.0,
+ "new_g": 55.51114,
+ "shell_removed_g": 52.36708,
+ "struts_removed_g": 24.66,
+ "net_change_g": 3.14406,
+ "net_change_if_struts_counted_g": -21.51594,
+ "tube_length_mm": 119.04969,
+ "landing_force_N": 326.25,
+ "worst_tube_N": 970.61668,
+ "stress_MPa": 77.23922,
+ "buckling_N": 1673.61099,
+ "socket_bond_MPa": 5.14928,
+ "cda_added_m2": 0.00166,
+ "wires_free_opening_cm2": 342.4336
+}

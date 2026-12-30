@@ -51,37 +51,51 @@ EXTRA = [dict(entry("C2", "Light build with vanes that fit", "Claude", companion
     # tapered: 15 mm chord at 13 mm radius, 36 mm from 22 mm radius to the tip at 58.1 mm. Same area and arm as the contest vane within 2%
     dict(entry("C3", "Light build with tapered vanes", "Claude", companion=0.0, scale=0.88, note="C with vanes that taper toward the root; controller of C, not tuned again"), vane=dict(avane=0.001529, rv=0.0367))]
 
+def planform(e):
+    """Wing sizes of an entry: root chord, taper, area, aspect ratio, mean chord, lift slope. Entries without their own wing use the shared one."""
+    w = e.get("wing", {}); cr, tp = w.get("cr", CR), w.get("taper", TAPER)
+    if (cr, tp) == (CR, TAPER): return CR, TAPER, S, AR, MAC, CLA
+    s = SPAN * cr * (1 + tp) / 2; ar = SPAN ** 2 / s
+    return cr, tp, s, ar, 2 / 3 * cr * (1 + tp + tp ** 2) / (1 + tp), 2 * math.pi * ar / (2 + math.sqrt(ar ** 2 + 4))
+
 def items(e):
     f, b, k, n = FAN[e["fan"]], BATT[e["batt"]], e["scale"], e["n"]
-    lf = 1.0 - f["L"] - 0.05
+    lf = 1.0 - f["L"] - 0.05; tail = e.get("open_tail"); w = e.get("wing", {})
+    if tail: lf = tail["end"]                     # the shell stops here and tubes carry the duct
     shell = 2.2 * math.pi * BODY * lf
-    return {  # name: kg, station m, own length m, radius m
+    out = {  # name: kg, station m, own length m, radius m
         "fan and motor": (n * f["mass"], f["xfan"], f["L"], f["D"] / 2 * 0.5),
         "duct, vanes, legs": ((n if n > 1 else 1) * f["duct"] * k * (0.9 if n > 1 else 1), 0.94, 0.13, f["OD"] / 2),
         "vane servos": (0.120, 0.92, 0.03, 0.05),
         "speed controller": (n * f["esc"], f.get("xesc", 0.80), 0.08, 0.02),
         "aileron servos and linkages": (0.040, 0.63 + e["wshift"], 0.02, 0.45),
         "wiring": (0.120, 0.60, 0.50, 0.02),
-        "wing": (0.365 * k, 0.60 + e["wshift"], 0.15, 0.0),
-        "body shell": (shell * k, 0.43, lf, BODY / 2),
+        "wing": (w.get("mass", 0.365 * k), 0.60 + e["wshift"], 0.15, 0.0),
+        "body shell": (shell * k, lf / 2 if tail else 0.43, lf, BODY / 2),
         "flight controller, GNSS, radio": (0.150, 0.08, 0.06, 0.02),
         "companion computer": (e["companion"], 0.12, 0.05, 0.02),
         "relay payload": (e["payload"], e["xpay"], 0.08, 0.02),
         "battery": (b["m"], None, b["L"], 0.02),
     }
+    if tail:
+        d = out["duct, vanes, legs"]; out["duct, vanes, legs"] = (d[0] - tail["old_struts"], *d[1:])
+        out["tail truss"] = (tail["mass"], tail["station"], 0.11, 0.05)
+    return out
 
 def build(e, **over):
     """Return (P, info). over: multipliers or shifts used by the stress tests."""
     f, b, n = dict(FAN[e["fan"]], **e.get("vane", {})), BATT[e["batt"]], e["n"]
-    it = items(e)
+    it = items(e); CR, TAPER, S, AR, MAC, CLA = planform(e); w_, tail = e.get("wing", {}), e.get("open_tail")
     ae = n * math.pi / 4 * (f["D"] ** 2 - f["hub"] ** 2)
     # tail lift: ring part scaled with annular-wing theory from the project's VLM value (0.108 for one 120 mm duct), fins 0.099
     def ring(D, c): a = D / c; return 2 * 2 * math.pi * a / (2 + math.sqrt(a * a + 4)) * D * c
     c = f["L"] + 0.05
     clr = 0.108 * n * ring(f["OD"], c) / ring(0.136, 0.13); clf = 0.099
-    clat = clr + clf; xt = 0.848
-    munk = CLA * MUNK * S
-    xnp = ((0.5565 + e["wshift"]) * CLA + clat * xt) / (CLA + clat) - MUNK * CLA / (CLA + clat)
+    # tail and body coefficients are written per wing area, but the tail and body do not change with the wing: rs keeps their real forces the same
+    S0, CLA0 = globals()["S"], globals()["CLA"]; rs = S0 / S
+    clat = (clr + clf) * rs; xt = 0.848
+    munk = CLA0 * MUNK * S0
+    xnp = ((0.5565 + e["wshift"]) * CLA + clat * xt) / (CLA + clat) - MUNK * CLA0 * rs / (CLA + clat)
     xcg_t = xnp - 0.08 * MAC
     m = sum(v[0] for v in it.values()); mom = sum(v[0] * v[1] for v in it.values() if v[1] is not None)
     xb = (xcg_t * m - mom) / b["m"]
@@ -99,7 +113,7 @@ def build(e, **over):
     D = SZ.Design("x", "EDF120", 1.0, BODY, SPAN, CR, TAPER, 0.1, 1.7)
     keep = SZ.FANS["EDF120"]
     SZ.FANS["EDF120"] = dict(keep, OD=f["OD"] * n, L=f["L"], D=f["D"])
-    cda = SZ.drag_area_parasite(D, 20.0, RHO) * 1.15; SZ.FANS["EDF120"] = keep
+    cda = SZ.drag_area_parasite(D, 20.0, RHO) * 1.15 + (tail["cda"] if tail else 0.0); SZ.FANS["EDF120"] = keep
     T0r = f["t0"]; ae1 = ae / n
     eta_s = 0.5 * T0r * math.sqrt(T0r / (1.225 * ae1)) / f["pw"]
     if e["fan"] == "PROP16": eta_s = 0.5 * 43.22 * math.sqrt(43.22 / (1.225 * ae1)) / 865.5   # 80% row, near hover thrust
@@ -107,8 +121,8 @@ def build(e, **over):
     ph = 0.5 * m * G / n * math.sqrt(m * G / n / (RHO * ae1)) / 0.8
     single = 1.0 if n == 1 else 0.0                          # twin fans counter-rotate
     v = dict(m=m, ixx=ixx, iyy=iyy, izz=iyy + iw, xcg=xcg, S=S, AR=AR, mac=MAC, cr=CR, taper=TAPER, span=SPAN, xwac=0.5565 + e["wshift"],
-             iw=math.radians(4), clmax=1.05, cd0w=0.012, dfus=BODY, lfus=0.87, xfus=0.43, munk=munk, cda=cda, clat=clat, xtail=xt,
-             cyt=0.36 * (1 + (clr / 0.108 - 1) * 0.52), xct=0.848, ae=ae, nfan=float(n), xin=f["xin"], ductproj=n * f["OD"] * c,
+             iw=math.radians(4), clmax=w_.get("clmax", 1.05), cd0w=w_.get("cd0", 0.012), dfus=BODY, lfus=tail["lside"] if tail else 0.87, xfus=tail["lside"] / 2 if tail else 0.43, munk=munk, cda=cda, clat=clat, xtail=xt,
+             cyt=0.36 * (1 + (clr / 0.108 - 1) * 0.52) * rs, xct=0.848, ae=ae, nfan=float(n), xin=f["xin"], ductproj=n * f["OD"] * c,
              xvane=0.965, avane=n * f["avane"], clv=0.85, rvane=f["rv"], t0=f["t0"], v0=f["v0"], i0=f["i0"], vexp=f["vexp"],
              vzero=f["vzero"], inst=0.90, eta_s=eta_s, eta_c=0.52, tau_fan=f["tau"], tau_vane=0.08, rate_vane=20.0,
              hgyro=single * f["J"] * w, qres=single * f["qres_frac"] * ph / w, cap=b["ah"], r=b["r"], ncell=12.0, aux=20.0, ail=0.45)
