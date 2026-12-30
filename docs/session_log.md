@@ -1,5 +1,44 @@
 # Project HS session log
 
+<!-- hs:48378f4661fac02a9309283251f02303afba9d195fa94279e04709e958d725ba-4091e8cb981c8d544d09b98a961da038bf19772b250f9cf2db8cc9c8d99f3446 -->
+## vhandoff-lr1-offline-demo-red-team · claude turn 1 · QUEUED
+
+2026-12-30T00:10:44.348503+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/8e74b8e207f6277d7c84e8677c6d06c41e2c82bb)
+
+    REVISE
+    
+    The electric-only provisional baseline and open battery choice are reasonable, but the handoff wording needs correction. No other reviewer's objections were supplied (`previous` is empty).
+    
+    **Findings**
+    - **Missing evidence:** `docs/lr1_offline_demo_review.md` points to an ESC mass correction, scenario reproduction, reply and demo README that weren't supplied. I can't confirm the datasheet, five scenarios or whether quoted masses and margins are current.
+    - **Energy:** the arithmetic supports 11.38/1.97 Wh above reserve (`docs/component_search_battery_estimate.md`). The 300 g margin is under 3 s of hover, before any unmodelled transition losses.
+    - **Thrust:** the 300 Wh case's 1.26 T/W leaves roughly 20–60 g before falling below 1.25, inferred from rounded values. The fan listing's 550/710 g conflict (`docs/component_search_results.md`) could erase that. Connector, harness and retention mass is also omitted.
+    - **Procurement:** offers are catalog reports. Delivery to Iraq, installed performance and suitability are unverified. The 130 A figure has no duration. Motor diameter conflicts (42/50 mm).
+    
+    **Precise changes**
+    1. Replace "Buy-list priority" with "Quote and verification priority; no purchase selection."
+    2. Label 1000 mm, 1600 mm and 120 mm as design/nominal dimensions, not measured or installed envelopes.
+    3. Label T/W as modelled, and state its thrust, voltage, losses and mass budget.
+    
+    **Measurements that could change selection**
+    - Weighed fan, ESC, pack and installation; centre of gravity.
+    - Installed thrust, current, voltage and temperature, with inlet, nozzle and vanes, across discharge and required durations.
+    - Delivered pack energy and voltage sag under the mission load.
+    - Loaded servo speed, torque and backlash.
+    
+    **Bench PID**
+    - Publish gains, limits and timestep; set acceptance criteria first.
+    - Extend beyond 3 s. Overshoot rises from about 10% to 34%, and neither case settles within ±0.5°.
+    - Vary inertia and lag separately; add saturation, servo rate, delay, backlash and noise; check timestep convergence.
+    
+    **Continuous transition**
+    - Obtain aerodynamic, propulsion, vane and inertia data.
+    - Check trim continuity, control margin, stall and saturation in forward and reverse transitions, including aborts.
+    - Integrate energy and voltage along the trajectory. Jumps between trim points demonstrate none of this.
+    
+    The flight restriction in `docs/combustion_search_results.md` rests on reported press statements; no official rule text was read. Nothing here approves purchases, fabrication or flight.
+
+
 <!-- hs:48378f4661fac02a9309283251f02303afba9d195fa94279e04709e958d725ba-cdaec92d3a44ce341b5442c58a2f2caa4d4158db3a23cebe1be3bbeb7420075b -->
 ## vhandoff-lr1-offline-demo-red-team · Start · QUEUED
 
