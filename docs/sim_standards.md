@@ -1,8 +1,8 @@
 # Flight simulation standards, frozen before any flight result
 
-30 December 2026 | Claude, with the changes ChatGPT asked for in `docs/session_log.md` (431421a) | Version 2
+30 December 2026 | Claude, with the changes ChatGPT asked for in `docs/session_log.md` (431421a) | Version 3
 
-No flight simulation had been run when this version was committed. S marks a limit from a source, P a project choice. A later change to a limit must be a new version that says why.
+No contest flight had been run when version 2 was committed (959d380). Version 3 only makes wording precise, as ChatGPT asked in 4ef4b12: no limit, range or weight changed. Development flights for writing and tuning the controller had started by then; they use calm air and seeds below 1000. S marks a limit from a source, P a project choice. A later change to a limit must be a new version that says why.
 
 ## Mission
 
@@ -29,11 +29,11 @@ Vertical takeoff, climb to 60 m, outbound transition, 1 km cruise, inbound trans
 
 | ID | Quantity | Limit |
 |---|---|---|
-| F1 | Full-throttle static thrust / weight on a hot day, with voltage sag, at the lowest battery state in any vertical phase | 1.25 or more. P, informed by US 9902494: "preferably 25% more thrust than the maximum vehicle weight" |
+| F1 | Full-throttle static thrust / weight at 45 C and sea-level pressure (density 1.11 kg/m3, a project assumption), with voltage sag, at the lowest battery state reached with the nose more than 60 deg up. Pack resistance and rest voltage curve are listed in the model sheet | 1.25 or more. P, informed by US 9902494: "preferably 25% more thrust than the maximum vehicle weight" |
 | F2 | Usable energy left after landing, where usable is 80% of nominal | 20% of usable or more (P) |
-| F3 | Largest altitude change from the altitude at transition entry | 30 m or less. S: US 9902494 claims within 100 ft. Target 10 m (P) |
-| F4 | Relay hover, 60 s, 5 m/s steady wind from 8 directions, light turbulence, and one 3 m/s gust (1-cosine, 2 s long) along the wind and one across it | 3 m horizontal, 1 m vertical (P) |
-| F5 | Pitch step of 10 deg in hover | overshoot 20% or less, inside 5% within 2 s (P); damping ratio 0.35 or more (S, second-hand: ADS-33E value quoted by Ivler et al., VFS 2022). The three are judged separately |
+| F3 | Largest altitude change from the altitude at transition entry | 30 m or less. P, informed by US 9902494, which claims 100 ft; a patent claim is not measured performance. Target 10 m (P) |
+| F4 | Relay hover, 60 s, 5 m/s steady wind from 8 directions, Dryden turbulence (MIL-F-8785C low-altitude form, 5 m/s wind, 60 m height), and one 3 m/s gust (1-cosine, 2 s long) along the wind and one across it | 3 m horizontal, 1 m vertical (P) |
+| F5 | Pitch step of 10 deg in hover | overshoot 20% or less, inside 5% within 2 s (P); damping ratio 0.35 or more (P, informed by the ADS-33E value quoted in Ivler et al., VFS 2022). The three are judged separately |
 | F6 | Vane use, where 100% is the vane lift limit | 70% or less in steady hover and cruise in still air; no command above 100% for longer than 0.5 s at a time (P) |
 | F7 | Cruise speed / this design's own stall speed | 1.2 or more (P) |
 | F8 | Touchdown | 1.0 m/s down, 0.5 m/s sideways, 5 deg tilt in still air (P); values with wind are reported |
@@ -47,7 +47,7 @@ One at a time: mass +10%, thrust -10%, pack resistance x2, energy -10%, vane lag
 
 Then 200 seeded random missions per design. All ranges are uniform: mass -2% to +10%, thrust -10% to +3%, pack resistance x1 to x2, energy -10% to 0, vane lag x1 to x2, inertia +/-20%, centre of gravity +/-10 mm, aerodynamic coefficients +/-20%, steady wind 0 to 8 m/s from any direction, Dryden turbulence for that wind (MIL-F-8785C low-altitude form), and one 3 m/s, 2 s gust in the hover. Seeds 1000 to 1199 are the contest set. Controllers are tuned only on seeds below 1000.
 
-A random mission is **safe** if it completes without losing control, keeps F3 and lands with energy left. It is a **full pass** if it also keeps F2, F4 radius and height, and touches down at no more than 1.5 m/s down and 1.0 m/s sideways. Target 95% (P). The observed rate and its 95% Wilson interval are both reported; passing does not prove 95% reliability.
+A random mission is **safe** if it completes without losing control, keeps F3 and lands with energy left. It is a **full pass** if it also keeps F2, F4 radius and height, and touches down at no more than 1.5 m/s down and 1.0 m/s sideways. The 95% target (P) is reported but is not one of the gates F1 to F9 that decide eligibility. The observed rate and its 95% Wilson interval are both reported; passing does not prove 95% reliability.
 
 ## PID against AI
 
@@ -55,14 +55,14 @@ Tune PID first and freeze it. The AI part may only add a bounded correction (20%
 
 ## Contest entries and scoring
 
-A: current aircraft, listed 222 Wh pack (both assistants). B: same, listed 266 Wh pack (Claude). C: lighter build, 222 Wh (Claude). D: 2 fans side by side, 266 Wh (user's option, Claude's numbers). E: 1 large ducted propeller, 222 Wh (Claude). G1 and G2: ChatGPT's entries with assumed 306 Wh and 300 Wh packs. All keep the 1 m length and the same mission. D uses 2 ducts because the user asked for that option.
+A: current aircraft, listed 222 Wh pack (both assistants). B: same, listed 266 Wh pack (Claude). C: lighter build, 222 Wh (Claude). Development flights showed that vanes alone cannot control roll in cruise, so every entry now carries wing ailerons (40 g, assumed). D: 2 fans side by side, 266 Wh (user's option, Claude's numbers). E: 1 large ducted propeller, 222 Wh (Claude). G1 and G2: ChatGPT's entries with assumed 306 Wh and 300 Wh packs. All keep the 1 m length and the same mission. D uses 2 ducts because the user asked for that option.
 
 A design that fails any flight gate cannot win. Otherwise, out of 100:
 
 - Thrust, 25 points: 0 at a ratio of 1.25, full at 1.75, linear between.
 - Energy, 25 points: 0 at 20% reserve, full at 60%, linear between.
 - Control, 25 points: 0 at a 50% full-pass rate in the random missions, full at 100%, linear between.
-- Evidence, 15 points: 5 each for motor or fan, controller and battery with seller-stated thrust, current, mass or energy; 2 if part of the figure is assumed; 0 if there is no product.
+- Evidence, 15 points: for each of motor or fan, controller, and battery: 5 if a seller states every figure the model uses except those listed as assumed for all entries (battery resistance, efficiency in cruise), 2 if a named product lacks another figure, 0 if there is no named product.
 - Packing and build, 10 points: 4 if the battery sits at its ideal place, 2 if it is held within 40 mm of it; 3 for a single thrust unit; 3 if no duct is wider than 150 mm.
 
 If no design passes, the result is "no winner" and we list what is missing.
