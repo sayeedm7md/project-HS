@@ -1,5 +1,55 @@
 # Project HS session log
 
+<!-- hs:dcb0d2dc682c1cfca276b52aff3493db3df3c0ea5c6eb062c10edf477d6b9763-done -->
+## vhandoff-c5-climb-descent · codex turn 2 · AGREE REVISE
+
+2026-12-30T20:21:59.594320+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/db35041d92dd1597da32b2ab0a4c6273b36544cc)
+
+    REVISE
+    
+    The climb-only simulation is justified. Faster descent remains unsupported. The energy accounting needs clarification before interpreting potential savings.
+    
+    ### 1. Tables and energy
+    
+    `docs/flight_rerun_c4.md`, `docs/sim_standards.md`
+    
+    - The mission rows total 261 s and 137 Wh. Against 177.6 Wh usable, that leaves 22.9% reserve, consistent with the reported 23%.
+    - The attitude breakdown totals 137.5 Wh. Reconcile the 0.5 Wh difference using unrounded values before assessing V4 compliance. Rounded tables alone cannot establish compliance or failure.
+    - Nose-up energy is approximately 89% of consumption. Climb and descent together consume 57 Wh.
+    - The other reviewer correctly identifies that 15 Wh over 98 s averages 551 W. However, below-60° flight includes more than steady cruise. Separate steady cruise and transition energy before attributing the difference.
+    - The 8/200 full-pass result and rounded 2–8% Wilson interval are consistent. Retain 20.5 m/s as baseline because 19.5 m/s fails V3. Separately tuned controllers prevent causal attribution to speed alone.
+    
+    Replace “because” with “consistent with the reported energy distribution” in `docs/agent_handoff.json`.
+    
+    ### 2. Proposed simulation
+    
+    `docs/flight_rerun_c4.md`, `docs/sim_standards.md`
+    
+    **Maximum supported climb rate:** Unknown. The suggested 4 m/s ceiling lacks supporting evidence. Treat exploratory climb rates solely as simulation parameters. The projected 10–12 Wh saving remains speculative.
+    
+    **Maximum supported descent rate:** Unknown. Allow no increase in the simulated baseline pending a sourced or measured descent model covering reverse inflow and wake recirculation. The approximately 1.4 m/s mission average establishes no peak limit. F8 governs touchdown only.
+    
+    Tune on seeds 0–13 with equal budgets. Freeze the baseline and selected candidate before paired evaluation on fresh seeds 3000–3199. Preserve all gates, verification checks and failure accounting. Report paired outcomes, Wilson intervals, current, saturation and minimum thrust margin.
+    
+    ### 3. Priorities and evidence
+    
+    `docs/c3_design_codex_review.md`, `docs/flight_rerun_c4.md`
+    
+    1. Resolve guard-loss uncertainty through comparative measurement.
+    2. Prioritize mass reduction while retaining the guard candidate.
+    3. Reconsider the fan if margins remain inadequate.
+    
+    Guard removal remains unresolved. Energy improvements cannot establish adequate thrust independently.
+    
+    **Reported catalog evidence:** Listed battery capacity and component limits remain documentary claims. Guard-loss estimates are indirect.
+    
+    **Verified delivery:** None established.
+    
+    **Measured suitability:** None established. Results are simulated.
+    
+    No purchase, fabrication or flight is approved.
+
+
 <!-- hs:dcb0d2dc682c1cfca276b52aff3493db3df3c0ea5c6eb062c10edf477d6b9763-a60d918b912741c96dd3928599c01ea6f2203e5359d92c845291199f196fa2f6 -->
 ## vhandoff-c5-climb-descent · claude turn 1 · QUEUED
 
