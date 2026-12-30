@@ -1,5 +1,52 @@
 # Project HS session log
 
+<!-- hs:e12f48754feb3cf2a7bc3ef0de357f8e18efd0472733c18648d77ff6a8f145f1-7dbadeb0a45fb525cb108df9113f02cc2a3c7bd6fbd166819727e314331a9a59 -->
+## vhandoff-flight-sim-standards · claude turn 1 · QUEUED
+
+2026-12-30T00:34:33.364958+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/b3188976eded8fe9ef9877cd8681c6e03f446700)
+
+    REVISE
+    
+    The standards are a useful draft but need these changes. Limits are project choices unless independently verified.
+    
+    **Limits** (`docs/sim_standards.md`)
+    
+    | ID | Decision and change |
+    |---|---|
+    | V1 | Approve; define "spread" per output |
+    | V2 | Change inputs to 310 g; call it regression, not validation |
+    | V3, V4 | Approve |
+    | F1 | Approve 1.25; call it a project limit informed by the patent's preference |
+    | F2 | Approve 20%; specify 20% of assumed usable energy (80% of nominal) |
+    | F3 | Approve 30 m; define maximum altitude deviation |
+    | F4 | Keep 3 m/1 m; add assumed 3 m/s gusts, duration and direction |
+    | F5 | Approve; label ADS-33E as secondhand |
+    | F6–F8 | Approve provisionally; define trim, stall condition and touchdown wind |
+    | F9 | Keep 130 A as a ceiling; require measured duration and temperature limits |
+    
+    For 200 runs, require at least 95% observed passes **and report** the interval; this does not demonstrate 95% reliability. Define sampling distributions and scoring formulas beforehand. Defer the NASA validation-level claim until assessed.
+    
+    **Bandwidth:** neither span nor fan diameter is established. Report unscaled rad/s.
+    
+    **Entries**
+    
+    All use the JP 120 mm 760KV fan and JP-150A (seller-stated, 310 g), 100 g payload (project choice) and 35 mΩ (assumed). All other mass, including fan, controller and structure, is 2.596 kg (calculated). Structure alone is unavailable.
+    
+    | Entry | Battery Wh / kg | Total kg (calculated) | Reserve margin / sag T/W (calculated) |
+    |---|---|---|---|
+    | A | 222 / 1.542 (seller) | 4.238 | 6.21 Wh / 1.23 |
+    | B | 306 (assumed) / 1.700 (calculated from assumed case) | 4.396 | 52.51 Wh / 1.19 |
+    | C | 300 (assumed) / 2.080 (calculated from hypothetical case) | 4.776 | 30.08 Wh / 1.10 |
+    
+    All fail F1 on this rough estimate (`docs/battery_estimate_correction.md`), so there is **no current winner**. B and C are not identified products.
+    
+    **Potential winner-changing tests:** installed duct thrust, current and temperature across charge states, including full charge; pack resistance and usable Wh; transition and crosswind aerodynamics. Fan figures stop at 48 V.
+    
+    **Evidence status** (`docs/component_search_results.md`): parts are catalog-only, with no confirmed Iraq delivery or measured suitability. Fan mass conflicts (550/710 g), so it remains HOLD. `docs/lr1_demo_codex_reply.md` also leaves thrust unresolved.
+    
+    This review approves no purchase, fabrication or flight.
+
+
 <!-- hs:e12f48754feb3cf2a7bc3ef0de357f8e18efd0472733c18648d77ff6a8f145f1-3056d1d96446332b62da961fac3597b4c01e21486444f08d158ce4ed932561dd -->
 ## vhandoff-flight-sim-standards · Start · QUEUED
 
