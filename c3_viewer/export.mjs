@@ -1,0 +1,60 @@
+// Checks HS-C3.html in a real browser, then writes checks.json, HS-C3.glb, pictures and the flight video.
+// Usage: node export.mjs FOLDER_WITH_NODE_MODULES CHROME_EXE [check|files|video ...]   (needs puppeteer-core; ffmpeg for the video)
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {mkdirSync, writeFileSync} from 'node:fs';
+import {join, dirname, resolve} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url)), [lib, chrome, ...todo] = process.argv.slice(2), want = k => !todo.length || todo.includes(k);
+const puppeteer = createRequire(join(resolve(lib), 'x.js'))('puppeteer-core'), wait = ms => new Promise(r => setTimeout(r, ms));
+const b = await puppeteer.launch({executablePath: chrome, headless: true, protocolTimeout: 600000, args: ['--ignore-gpu-blocklist', '--enable-gpu']}), p = await b.newPage(); let errors = 0;
+p.on('pageerror', e => { errors++; console.log('PAGE ERROR', e.message); }); await p.setViewport({width: 1500, height: 950});
+const open = async h => { await p.goto('about:blank'); await p.goto(pathToFileURL(join(here, 'HS-C3.html')).href + h); await wait(900); };
+
+if (want('check')) { await open('#view=parts'); const R = await p.evaluate(() => {
+  const {A, THREE, V} = __c3, low = a => a.reduce((m, v) => Math.min(m, v), Infinity), high = a => a.reduce((m, v) => Math.max(m, v), -Infinity), LIM = 25 * Math.PI / 180, out = {}; A.explode(0); A.setControls(0, 0, 0);
+  const inv = () => { A.root.updateWorldMatrix(true, true); return A.root.matrixWorld.clone().invert(); };
+  // points on every triangle of an object, in aircraft mm (x = -station, y right, z belly)
+  const pts = (o, n = 6) => { const M = inv(), P = []; o.traverse(m => { if (!m.isMesh || m.userData.skip) return; const T = M.clone().multiply(m.matrixWorld), a = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry).attributes.position; for (let i = 0; i < a.count; i += 3) { const q = [0, 1, 2].map(k => V(0, 0, 0).fromBufferAttribute(a, i + k).applyMatrix4(T)); for (let u = 0; u <= n; u++) for (let v = 0; v <= n - u; v++) P.push(q[0].clone().multiplyScalar(1 - (u + v) / n).addScaledVector(q[1], u / n).addScaledVector(q[2], v / n)); } }); return P; };
+  const rad = q => Math.hypot(q.y, q.z), bodyR = s => s < 120 ? 41 * Math.sqrt(Math.max(1 - (1 - s / 120) ** 2, 0)) : s <= 760 ? 41 : s < 870 ? 41 - 13.5 * (1 - Math.cos(Math.PI * (s - 760) / 110)) / 2 : 27.5;
+  const box = new THREE.Box3().setFromPoints(pts(A.root, 1)); out.length_nose_to_feet = box.max.x - box.min.x; out.span = box.max.y - box.min.y;
+  out.duct_exit_station = -low(pts(A.parts.duct, 1).map(q => q.x));
+  out.gap_to_shell = {}; for (const k of ['fc', 'batt', 'rails', 'relay', 'esc', 'wires']) out.gap_to_shell[k] = low(pts(A.parts[k], 4).filter(q => -q.x < 889).map(q => bodyR(-q.x) - 2 - rad(q)));
+  const near = (P, Q) => { let m = 1e9; for (const a of P) for (const c of Q) { const d = a.distanceToSquared(c); if (d < m) m = d; } return Math.sqrt(m); };
+  out.relay_to_spar = near(pts(A.parts.relay, 5), pts(A.parts.spar, 5)); out.wires_to_relay = near(pts(A.parts.wires, 1), pts(A.parts.relay, 6)); out.fan_tip_gap = 60 - high(pts(A.parts.fan, 3).map(rad));
+  out.wires_to_spar = near(pts(A.parts.wires, 1), pts(A.parts.spar, 8)); out.motor_to_hub_bore = 20 - high(pts(A.parts.motor, 3).map(rad));
+  out.battery_slide_gap = Math.min(pts(A.parts.batt, 6).reduce((m, q) => Math.min(m, bodyR(-q.x - 3) - 2 - rad(q), bodyR(-q.x + 20) - 2 - rad(q)), 1e9), low(pts(A.parts.rails.children[0], 2).map(q => q.z)) - 23.5);
+  // control directions: air leaves along the trailing edge, so the push on the aircraft is opposite to the trailing edge movement
+  const vane = A.parts.vanes.children, te = h => { const M = inv(), t = h.children[0]; t.updateWorldMatrix(true, false); return V(-27, 40, 0).applyMatrix4(M.multiply(t.matrixWorld)); }, base = vane.map(te);
+  const push = (y, z, r) => { A.setControls(y, z, r); let F = V(0, 0, 0), roll = 0; vane.forEach((h, i) => { const f = base[i].clone().sub(te(h)); F.add(f); roll += base[i].y * f.z - base[i].z * f.y; }); A.setControls(0, 0, 0); return {right: F.y, belly: F.z, rollRight: roll}; };
+  out.direction = {yaw_command: push(1, 0, 0), pitch_command: push(0, 1, 0), roll_command: push(0, 0, 1)};
+  const ail = k => { const o = A.parts[k].children.find(c => c.type == 'Group'), P = pts(o, 1); let m = P[0]; for (const q of P) if (q.x < m.x) m = q; return m.z; }, r0 = ail('wingR'), l0 = ail('wingL'); A.setControls(0, 0, 1); out.direction.roll_command.rightAileronMovesToBelly = ail('wingR') - r0; out.direction.roll_command.leftAileronMovesToBelly = ail('wingL') - l0; A.setControls(0, 0, 0);
+  // one vane over its whole range against the duct wall and tail cone
+  const turn = (i, a) => { vane[i].children[0].rotation.y = a; return pts(vane[i].children[0].children[0], 6).concat(pts(vane[i].children[0].children[1], 6)); }; let wall = 1e9, cone = 1e9; const steps = [-LIM, -LIM / 2, 0, LIM / 2, LIM], U = steps.map(a => turn(0, a)); for (const P of U) { for (const q of P) { wall = Math.min(wall, 60 - rad(q)); cone = Math.min(cone, rad(q) - (-q.x < 955 ? 27.5 : 12)); } } A.setControls(0, 0, 0);
+  out.vane_to_duct = wall; out.vane_to_cone = cone; out.parts = Object.keys(A.parts).length; let tri = 0; A.root.traverse(o => { if (o.isMesh) tri += (o.geometry.index ?? o.geometry.attributes.position).count / 3; }); out.triangles = tri; return out; });
+  // neighbouring vanes, from the design numbers and not the drawn mesh: each vane as points 1.5 mm apart, 3 thick
+  const low = a => a.reduce((m, v) => Math.min(m, v), Infinity), high = a => a.reduce((m, v) => Math.max(m, v), -Infinity), LIM = 25 * Math.PI / 180, chord = q => q < 22 ? 15 + 21 * (q - 13) / 9 : 36, half = f => 7.5 * 2 * (.2969 * Math.sqrt(f) - .126 * f - .3516 * f * f + .2843 * f ** 3 - .1036 * f ** 4);
+  const vanePts = (th, side) => { const P = []; for (let q = 13; q <= 58; q += 1.5) for (let k = 0; k <= 24; k++) { const f = k / 24, x = (.25 - f) * chord(q), z = side * Math.max(half(f), .15), c = Math.cos(th), n = Math.sin(th); P.push([x * c + z * n, q, -x * n + z * c]); } return P; };
+  const c45 = Math.SQRT1_2, memo = {}, gap = (i, j) => memo[i + '/' + j] ??= (() => { const P = vanePts(i * Math.PI / 180, 1), Q = vanePts(j * Math.PI / 180, -1).map(([x, y, z]) => [x, c45 * y - c45 * z, c45 * y + c45 * z]); let m = 1e9; for (const a of P) for (const q of Q) { if (Math.abs(a[1] - q[1]) > 20) continue; const d = (a[0] - q[0]) ** 2 + (a[1] - q[1]) ** 2 + (a[2] - q[2]) ** 2; if (d < m) m = d; } return Math.sqrt(m); })();
+  let worst = [1e9]; const cmd = (a, y, z, r) => -25 * Math.max(-1, Math.min(1, z * Math.cos(a) - y * Math.sin(a) + .6 * r)); for (let y = -1; y <= 1.01; y += .25) for (let z = -1; z <= 1.01; z += .25) for (let r = -1; r <= 1.01; r += .25) for (let v = 0; v < 8; v++) { const a = (22.5 + 45 * v) * Math.PI / 180, i = Math.round(cmd(a, y, z, r)), j = Math.round(cmd(a + Math.PI / 4, y, z, r)), d = gap(i, j); if (d < worst[0]) worst = [d, i, j, {uy: y, uz: z, ur: r}]; }
+  const toward = [gap(25, -25), gap(-25, 25)], stuck = {}; for (const s of [25, -25]) for (let k = 0; k <= 25; k++) { const g = gap(s, s > 0 ? -k : k); if (g > 2.3) stuck[s] = k; }
+  R.vane_to_vane = {smallest_gap_at_any_steering_command: worst[0], angles_deg: [worst[1], worst[2]], command: worst[3], gap_if_2_neighbours_go_full_opposite_ways: low(toward), if_1_sticks_at_full_the_next_can_turn_the_other_way_deg: low(Object.values(stuck))};
+  const D = R.direction, ok = {length: Math.abs(R.length_nose_to_feet - 1060) < 1, span: Math.abs(R.span - 1600) < 5, duct_exit: Math.abs(R.duct_exit_station - 1000) < .5, all_inside_shell: Object.values(R.gap_to_shell).every(v => v > 0), relay_clears_spar: R.relay_to_spar > 5, motor_clears_hub: R.motor_to_hub_bore > 1, battery_slides: R.battery_slide_gap > .9, wires_clear_spar: R.wires_to_spar > .5, fan_gap: Math.abs(R.fan_tip_gap - 1) < .3, vanes_never_touch: worst[0] > 2 && R.vane_to_duct > .5 && R.vane_to_cone > 0,
+    yaw_pushes_tail_right: D.yaw_command.right > 10 && Math.abs(D.yaw_command.belly) < 1e-3, pitch_pushes_tail_to_belly: D.pitch_command.belly > 10 && Math.abs(D.pitch_command.right) < 1e-3, roll_right: D.roll_command.rollRight > 0 && D.roll_command.rightAileronMovesToBelly < 0 && D.roll_command.leftAileronMovesToBelly > 0, no_page_errors: errors == 0};
+  writeFileSync(join(here, 'checks.json'), JSON.stringify({units: 'mm', pass: ok, measured: R}, null, 1)); console.log(JSON.stringify({ok, R}, null, 1)); if (Object.values(ok).includes(false)) process.exitCode = 1; }
+
+if (want('files')) { const dir = join(here, 'pictures'); mkdirSync(dir, {recursive: true}); await open('#view=parts');
+  writeFileSync(join(here, 'HS-C3.glb'), Buffer.from(await p.evaluate(async () => { const u = new Uint8Array(await __c3.glb()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); }), 'base64'));
+  await p.addStyleTag({content: '#work{grid-template-columns:1fr!important}aside{display:none!important}#stage{width:1500px;height:950px!important;max-height:none!important}header{display:none!important}'}); await wait(400);
+  const snap = async n => { await wait(200); await (await p.$('#stage')).screenshot({path: join(dir, n + '.png')}); }, front = () => p.evaluate(() => document.getElementById('front').click());
+  await front(); await snap('0-whole'); await p.evaluate(() => { document.getElementById('nm').click(); document.getElementById('dm').click(); }); await front(); await snap('0-sizes');
+  await p.evaluate(() => { document.getElementById('nm').click(); document.getElementById('dm').click(); const e = document.getElementById('cut'); e.click(); }); await front(); await p.evaluate(() => { document.getElementById('cut').click(); document.getElementById('cut').click(); }); await snap('0-cut'); await p.evaluate(() => document.getElementById('cut').click());
+  await p.evaluate(() => { const e = document.getElementById('boom'); e.value = 100; e.dispatchEvent(new Event('input')); e.dispatchEvent(new Event('change')); }); await wait(2500); await front(); await snap('0-apart'); await p.evaluate(() => { const e = document.getElementById('boom'); e.value = 0; e.dispatchEvent(new Event('input')); e.dispatchEvent(new Event('change')); document.getElementById('solo').click(); }); await wait(2500);
+  for (const id of await p.evaluate(() => Object.keys(__c3.A.parts))) { await p.evaluate(i => { __c3.pick(i, false); __c3.fitTo(__c3.A.parts[i], 1.15, __c3.V(.7, .45, 1)); __c3.draw(); }, id); await snap(id); } }
+
+if (want('video')) { await p.setViewport({width: 1280, height: 720}); await open('#run=0&t=0&cam=follow'); await p.addStyleTag({content: 'header,aside,.bar{display:none!important}#work{grid-template-columns:1fr!important}#stage{width:1280px;height:720px!important;min-height:0!important}body{overflow:hidden}'}); await wait(500);
+  const end = await p.evaluate(() => +document.getElementById('time').max), cut = [[0, 'follow'], [62, 'side'], [75, 'follow'], [103, 'tail'], [118, 'relay'], [142, 'follow'], [170, 'route'], [185, 'follow']], fps = 30, speed = 5, N = Math.ceil(end / speed * fps);
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', fps, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(here, 'HS-C3-flight.mp4')], {stdio: ['pipe', 'inherit', 'inherit']}); let now = 'follow';
+  for (let i = 0; i <= N; i++) { const t = Math.min(i / fps * speed, end), c = cut.filter(q => q[0] <= t).pop()[1]; await p.evaluate((t, i, c) => { __c3.seek(t, i * 1.23); if (c) { __c3.aim(c); __c3.draw(); } }, t, i, c != now ? c : null); now = c; const f = await p.screenshot({type: 'jpeg', quality: 92}); if (!ff.stdin.write(f)) await once(ff.stdin, 'drain'); } ff.stdin.end(); await once(ff, 'close'); console.log('video', N, 'frames'); }
+await b.close();

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HS relay aircraft C3: flight and parts</title>
+<meta name="description" content="Watch the simulated relay mission in 3D and take the aircraft apart.">
+<style>
+:root{--ink:#1b2733;--soft:#46535e;--line:#cdd4d7;--bg:#f3f4f2;--act:#1c5fa8;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;padding:14px 24px}
+h1{font-size:23px;line-height:1.25;margin:0;font-weight:650}h2{font-size:22px;margin:0 0 8px;font-weight:650}h3{font-size:18px;margin:0 0 4px;font-weight:650}
+header p{margin:2px 0 0;color:var(--soft);font-size:15px}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #98a5ad;border-radius:4px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{background:#e9eef1}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #e2902a;outline-offset:2px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px;font-weight:600}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}
+#work{display:grid;grid-template-columns:minmax(0,1fr) 330px}
+#stage{position:relative;height:min(74svh,800px);min-height:420px;overflow:hidden;background:#b9c3c8}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#say{position:absolute;left:16px;top:12px;max-width:calc(100% - 32px);background:rgba(255,255,255,.9);padding:6px 12px;border-radius:3px;pointer-events:none}
+#say b{display:block;font-size:18px;font-weight:650}#say span{font-size:14px;color:var(--soft)}
+#names,#lines{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#lines line{stroke:#5b6972;stroke-width:1}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;min-height:0;padding:2px 8px;font-size:14px;border-color:transparent;background:rgba(255,255,255,.88);white-space:nowrap}
+.dim{position:absolute;left:0;top:0;background:#fff;color:#164b86;font-size:14px;font-weight:600;padding:1px 6px;white-space:nowrap}
+aside{padding:16px 20px;background:#fff;height:min(74svh,800px);min-height:420px;overflow:auto}
+aside p{margin:0 0 12px;color:var(--soft);font-size:15px}
+#vals{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0 0 16px}#vals dt{font-size:14px;color:var(--soft)}#vals dd{margin:0;font-size:22px;font-weight:600;line-height:1.2}#vals dd span{font-size:15px;font-weight:400;margin-left:4px}
+label{font-size:15px}.ck{display:flex;gap:10px;align-items:center;min-height:36px}.ck input{width:18px;height:18px;accent-color:var(--act)}
+.sl{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;min-height:36px}input[type=range]{width:100%;accent-color:var(--act);min-width:0}
+#info{margin:4px 0 12px}#info dl{display:grid;grid-template-columns:64px 1fr;gap:2px 10px;font-size:15px;margin:0}#info dt{color:var(--soft)}#info dd{margin:0}
+#list{max-height:236px;overflow:auto;border-bottom:1px solid #e4e8ea}#list button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid #e4e8ea;padding:7px 8px;min-height:38px}
+.bar{padding:12px 24px 0}.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+#play{background:var(--act);border-color:var(--act);color:#fff;font-weight:600;min-width:88px}#play:hover{background:#174f8d}#time{flex:1 1 280px;height:44px}
+#phases{display:flex;gap:2px;margin:4px 0 14px}#phases button{border:0;border-radius:0;background:#dbe2e6;padding:4px 8px;min-width:0;min-height:36px;overflow:hidden;white-space:nowrap;text-align:left;font-size:14px}#phases button:hover{background:#c7d2d8}
+#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}figure{margin:0}figcaption{font-size:15px;font-weight:600}svg{display:block;width:100%;height:auto}svg text{font-size:13px;fill:#46535e}
+section{padding:40px 24px 0;max-width:1120px}section p{max-width:72ch;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{font-size:14px;color:var(--soft)}.scroll{overflow-x:auto}.scroll table{min-width:640px}
+footer{padding:32px 24px 40px;color:var(--soft);font-size:15px;max-width:1120px}
+body[data-view=fly] .p,body[data-view=parts] .f{display:none!important}
+@media(max-width:900px){#work{grid-template-columns:1fr}aside{height:auto;min-height:0}#stage{height:58svh;min-height:340px}#charts{grid-template-columns:1fr}header,.bar,section,footer{padding-left:16px;padding-right:16px}#list{max-height:320px;overflow:auto}#phases button{font-size:13px;padding:4px}}
+</style>
+</head>
+<body data-view="fly">
+<header><div><h1>HS relay aircraft, design C3</h1><p>1 m long, 4.1 kg, 1 ducted fan. Nothing has been built or flown: all flights here are simulations.</p></div>
+<div class="seg" role="group" aria-label="View"><button type="button" data-view="fly">Fly the mission</button><button type="button" data-view="parts">Look inside</button></div></header>
+<div id="work">
+<div id="stage"><div id="say" class="f"><b id="doing"></b><span>Replay of a simulation</span></div><svg id="lines" class="p" aria-hidden="true"></svg><div id="names" class="p"></div></div>
+<aside>
+<div class="f">
+<dl id="vals"><div><dt>Height</dt><dd><b id="vH"></b><span>m</span></dd></div><div><dt>Airspeed</dt><dd><b id="vV"></b><span>m/s</span></dd></div><div><dt>Nose above horizon</dt><dd><b id="vP"></b><span>deg</span></dd></div><div><dt>Fan thrust</dt><dd><b id="vT"></b><span>N</span></dd></div><div><dt>Power</dt><dd><b id="vW"></b><span>W</span></dd></div><div><dt>Current</dt><dd><b id="vA"></b><span>A</span></dd></div><div><dt>Energy used</dt><dd><b id="vE"></b><span>Wh</span></dd></div><div><dt>From the pad</dt><dd><b id="vD"></b><span>m</span></dd></div></dl>
+<label for="run">Mission</label> <select id="run" style="width:100%;margin:4px 0 8px"></select><p id="note"></p>
+<label>Camera</label><div class="row" role="group" aria-label="Camera" style="gap:6px;margin:4px 0 12px"><button type="button" data-cam="follow">Follow</button><button type="button" data-cam="side">Side</button><button type="button" data-cam="tail">Vanes close up</button><button type="button" data-cam="relay">Relay point</button><button type="button" data-cam="route">Whole route</button></div>
+<p>Drag to turn, scroll or pinch to zoom.</p>
+</div>
+<div class="p">
+<div class="sl"><label for="boom">Take apart</label><input id="boom" type="range" min="0" max="100" value="0"></div>
+<label class="ck"><input id="cut" type="checkbox"> Cut the shell in half</label>
+<label class="ck"><input id="nm" type="checkbox" checked> Name the parts when open or cut</label>
+<label class="ck"><input id="dm" type="checkbox"> Show sizes, mm</label>
+<label class="ck"><input id="solo" type="checkbox"> Hide the other parts when 1 is chosen</label>
+<div class="row" style="gap:6px;margin:6px 0"><button type="button" id="front">Whole view</button><button type="button" id="vaneview">Vanes</button><button type="button" id="glb">Save 3D file</button></div>
+<h3 style="margin-top:14px">Parts</h3><div id="info"></div><div id="list"></div>
+<h3 style="margin-top:18px">Move the controls</h3>
+<div class="sl"><label for="uz">Pitch</label><input id="uz" type="range" min="-100" max="100" value="0"></div><div class="sl"><label for="uy">Yaw</label><input id="uy" type="range" min="-100" max="100" value="0"></div><div class="sl"><label for="ur">Roll</label><input id="ur" type="range" min="-100" max="100" value="0"></div>
+<button type="button" id="centre" style="margin:6px 0 16px">Centre them</button>
+</div>
+</aside></div>
+<div class="bar f"><div class="row"><button id="play" type="button">Play</button><input id="time" type="range" min="0" value="0" step="0.05" aria-label="Mission time"><span id="clock"></span><label for="speed">Speed</label><select id="speed"><option value="1">1x</option><option value="2">2x</option><option value="5" selected>5x</option><option value="10">10x</option></select></div>
+<div id="phases" role="group" aria-label="Jump to a part of the mission"></div><div id="charts"></div></div>
+
+<section><h2>What the reference photos changed</h2>
+<p>We studied 64 pictures of 3 larger aircraft that also land on their tails. We kept C3's own size and layout, and took only details that help it. The energy figures come from flying each change in our simulator, in still air. The limit is 20% left.</p>
+<div class="scroll"><table><thead><tr><th>Seen in the photos</th><th>In C3</th><th>Why</th></tr></thead><tbody>
+<tr><th scope="row">Struts swept from the body to the duct lip</th><td>Added, 4</td><td>Leaves the fan mouth open and gives the duct a clear load path to the body.</td></tr>
+<tr><th scope="row">Thick rounded duct lip</th><td>Added, at our 136 mm outside size</td><td>Helps air turn into the fan while hovering. The gain is not in our numbers.</td></tr>
+<tr><th scope="row">8 vanes with their inner corners cut away</th><td>Already in C3</td><td>Neighbours stay at least 4 mm apart at every steering command. If 1 sticks at full angle, the next must not turn more than about 11 deg the other way to keep a 2 mm gap, so the flight software needs that limit.</td></tr>
+<tr><th scope="row">Rod antenna parallel to the body</th><td>Added, 2</td><td>It stands upright in the hover, which is when the relay works. In cruise it points into the wind, so drag is small.</td></tr>
+<tr><th scope="row">Screwed panels and joint rings</th><td>Added</td><td>The nose, battery, relay and wings can each be reached or removed alone.</td></tr>
+<tr><th scope="row">Cooling grilles in the body side</th><td>Added, 4</td><td>Air passes over the speed controller. Cooling has not been calculated.</td></tr>
+<tr><th scope="row">Small covers over servos and pushrods</th><td>Added</td><td>Protects them and smooths the air. With the struts and antennas, energy left goes from /*BASE*/% to /*DET*/%.</td></tr>
+<tr><th scope="row">Wide braced landing legs</th><td>Rejected</td><td>Steadier on the ground, but the extra drag and /*LEGM*/ g cut energy left from /*BASE*/% to /*LEGS*/%, below the limit.</td></tr>
+<tr><th scope="row">Large duct, about 31% of the length</th><td>Rejected</td><td>Our earlier large-duct design did not complete the mission.</td></tr>
+<tr><th scope="row">Upturned wing tips, moving flaps behind fixed fins</th><td>Not added</td><td>Both change how it flies, so each needs its own simulation first.</td></tr>
+<tr><th scope="row">Camera, radar panel, engine, exhausts, markings</th><td>Left out</td><td>C3 is an unarmed electric radio relay. It has no use for them.</td></tr>
+</tbody></table></div></section>
+
+<section><h2>How much to trust this</h2>
+<p>In 200 simulated missions with random wind and imperfect hardware, C3 came down on its 3 m pad in /*PAD*/. Another 3 reached the ground outside it, the worst /*WORST*/ m away, and 16 never got down. It met every limit in only /*FULL*/. That last number is still low, and raising it is the next job.</p>
+<p>The flights use the C3 numbers from before these details were added. Drag from the details is a hand estimate. The planned MH 45 wing section was not available, so the wing is drawn with a similar section 9.85% thick. Peak current also changes by about 13% with the simulation time step, so do not size the battery or speed controller from it yet.</p>
+<p>Part sizes marked "assumed" or "drawn" need checking against real parts, starting with the motor, battery and speed controller.</p></section>
+<footer>Drawn with three.js 0.170 (MIT licence). Flight data: flight_sim logs in the project repository.</footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script type="module">/*BUNDLE*/</script>
+</body></html>

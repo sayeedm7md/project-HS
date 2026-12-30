@@ -1,0 +1,75 @@
+{
+ "units": "mm",
+ "pass": {
+  "length": true,
+  "span": true,
+  "duct_exit": true,
+  "all_inside_shell": true,
+  "relay_clears_spar": true,
+  "motor_clears_hub": true,
+  "battery_slides": true,
+  "wires_clear_spar": true,
+  "fan_gap": true,
+  "vanes_never_touch": true,
+  "yaw_pushes_tail_right": true,
+  "pitch_pushes_tail_to_belly": true,
+  "roll_right": true,
+  "no_page_errors": true
+ },
+ "measured": {
+  "length_nose_to_feet": 1059.7999999970198,
+  "span": 1600.0000000000002,
+  "duct_exit_station": 1000.0000000000001,
+  "gap_to_shell": {
+   "fc": 12.044998643154333,
+   "batt": 5.8906849170932105,
+   "rails": 1.756523121493153,
+   "relay": 13.696838142240011,
+   "esc": 4.885702057358486,
+   "wires": 0.1101193121184636
+  },
+  "relay_to_spar": 9.588533301518575,
+  "wires_to_relay": 7.837271780993246,
+  "fan_tip_gap": 0.9999965345866642,
+  "wires_to_spar": 0.8261182720691829,
+  "motor_to_hub_bore": 2.171932625046022,
+  "battery_slide_gap": 1.399999618530277,
+  "direction": {
+   "yaw_command": {
+    "right": 46.01128645587782,
+    "belly": 1.7763568394002505e-15,
+    "rollRight": -3.694822225952521e-13
+   },
+   "pitch_command": {
+    "right": 1.2434497875801753e-14,
+    "belly": 46.01128645587782,
+    "rollRight": 3.410605131648481e-13
+   },
+   "roll_command": {
+    "right": 1.7763568394002505e-15,
+    "belly": 5.329070518200751e-15,
+    "rollRight": 2236.1965496857792,
+    "rightAileronMovesToBelly": -19.78593507084955,
+    "leftAileronMovesToBelly": 19.410463611901257
+   }
+  },
+  "vane_to_duct": 0.8618154002910927,
+  "vane_to_cone": 1.0000000000000018,
+  "parts": 28,
+  "triangles": 136688,
+  "vane_to_vane": {
+   "smallest_gap_at_any_steering_command": 4.499778973680351,
+   "angles_deg": [
+    14,
+    -14
+   ],
+   "command": {
+    "uy": -1,
+    "uz": -1,
+    "ur": 0
+   },
+   "gap_if_2_neighbours_go_full_opposite_ways": 0.011681726273467877,
+   "if_1_sticks_at_full_the_next_can_turn_the_other_way_deg": 11
+  }
+ }
+}
