@@ -49,12 +49,15 @@ def make(key, w, o):
 def dump(o, f): json.dump(o, open(HERE / f"results/{f}.json", "w"), indent=1, default=lambda x: x.item())
 import trials as TR                                                                                # after D, shares its entries
 VAR = {f"w{k}{'o' if o else ''}": make(f"w{k}{'o' if o else ''}", w, o) for k, w in WINGS.items() for o in (0, 1)}
+VAR["C4"] = next(x for x in D.EXTRA if x["key"] == "C4")                                              # the saved design; its sizes are rounded, and that alone flips 2 of 400 missions
+VAR["w150s"] = make("w150s", WINGS["150"], 0)                                                       # closed tail flown with C4's controller, to separate the truss from the tuning
 TR.BY.update(VAR)
 
 def hover_force(p, ws):
     """Side force from a steady wind on the belly and on the wing tip side, standing still in hover."""
     T_ = p.m * M.G; a = M.aero(p, np.array([0.0, 0.0, -ws]), np.zeros(3), T_)[0]; b = M.aero(p, np.array([0.0, -ws, 0.0]), np.zeros(3), T_)[0]; return abs(a[2]), abs(b[1])
 def gains(k):
+    if k == "w150s": k = "C4"
     f = HERE / f"gains/{k}.json"; return np.array(json.load(open(f if f.exists() else HERE / "gains/C3.json"))["gains"])
 def facts(k):
     p, i, _, vc, vs = TR.nominal(k); fb, fs = hover_force(p, 5.0); f8, _ = hover_force(p, 8.0)
@@ -76,7 +79,7 @@ if __name__ == "__main__":
     if what == "study":
         out = {}
         with ProcessPoolExecutor(15) as ex:
-            js = {k: run(k, range(3000, 3100), gains("C3"), ex) for k in VAR}
+            js = {k: run(k, range(3000, 3100), gains("C3"), ex) for k in VAR if k not in ("C4", "w150s")}
             for k, f in js.items(): out[k] = dict(facts(k), **gather(f)[0]); print(k, out[k], flush=True)
         dump(out, "C4_study")
     if what == "tune":                        # same start (C3's gains), budget and development missions (seeds 0 to 23) for every variant

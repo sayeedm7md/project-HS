@@ -77,21 +77,25 @@ body[data-view=fly] .p,body[data-view=parts] .f{display:none!important}
 <tr><th scope="row">Wing width at the body and at the tip</th><td>230 and 126.5 mm</td><td>150 and 72 mm</td></tr>
 <tr><th scope="row">Push from a 5 m/s wind on the belly while hovering</th><td>9.0 N</td><td>7.2 N</td></tr>
 <tr><th scope="row">Farthest drift in the relay hover, middle result of 200 missions</th><td>1.0 m</td><td>0.6 m</td></tr>
-<tr><th scope="row">Missions that got down, of 400</th><td>382</td><td>392</td></tr>
-<tr><th scope="row">Missions that met every limit, of 400</th><td>168</td><td>195</td></tr>
+<tr><th scope="row">Missions that got down, of 400</th><td>382</td><td>390</td></tr>
+<tr><th scope="row">Missions that passed all the random-mission checks, of 400</th><td>168</td><td>195</td></tr>
 <tr><th scope="row">Energy left after a mission in still air</th><td>32%</td><td>32%</td></tr>
 <tr><th scope="row">Slowest speed on the wing</th><td>15.6 m/s</td><td>20.0 m/s</td></tr>
 <tr><th scope="row">Cruise speed</th><td>20.5 m/s</td><td>25.0 m/s</td></tr>
 <tr><th scope="row">Total mass</th><td>4111 g</td><td>4023 g</td></tr>
 </tbody></table></div>
-<p style="margin-top:14px">Both columns had their controllers tuned with the same effort, then flew the same 400 random missions. None of those missions was used for tuning or for choosing the wing. C3 on its own page still has its older controller.</p></section>
+<p style="margin-top:14px">Both columns had their controllers tuned with the same effort, then flew the same 400 random missions. None of those missions was used for tuning or for choosing the wing. C3 on its own page still has its older controller.</p>
+<p>The checks are: down safely, at least 20% energy left, no more than 3 m drift and 1 m height change in the hover, no more than 30 m height change while speeding up, and a soft touchdown. They leave out 3 stricter limits used for the still-air flight: spare thrust, time with the vanes at their stop, and tilt at touchdown. With those included, only a few percent of missions pass for either design.</p>
+<p>ChatGPT checked this comparison separately. The gain in passed checks is unlikely to be chance. The gain in missions that got down is too small to be sure of. Each design was tuned only once, so part of the gain may come from the tuning.</p></section>
 
 <section><h2>The open tail</h2>
 <p>The tubes do not make the aircraft lighter. They remove 52 g of shell and add 56 g of tubes, sockets, ring and tray. The 88 g saved comes from the smaller wing.</p>
+<p>They do not make missions more successful either. The same narrow wing with a closed tail and C4's controller got down in 386 of 400 missions and passed all the checks in 193, against 390 and 195 for C4. The reasons to choose the tubes are cooling and easy access.</p>
 <p>The speed controller now sits in open air just ahead of the fan. That should cool it better, but cooling has not been calculated. It also needs protection from rain and dust. By hand calculation the most loaded tube carries about 970 N in a hard landing and would buckle at about 1670 N. The glued joints need a pull test.</p></section>
 
 <section><h2>How much to trust this</h2>
-<p>On C3's original set of 200 random missions, C4 came down on its 3 m pad in 197 and 3 never got down. It met every limit in 94. Most of the others ended with less than 20% energy left, so energy is the next thing to improve.</p>
+<p>On C3's original set of 200 random missions, C4 came down on its 3 m pad in 197 and 3 never got down. It passed all the random-mission checks in 94. Most of the others ended with less than 20% energy left.</p>
+<p>Weight is the best lever on energy. The random missions let the real aircraft come out up to 10% heavier than planned. In ChatGPT's test on 400 missions, holding that to 2%, about 4.1 kg in total, raised the missions that passed from 195 to 304. The failures that remain are mostly loss of control or too little thrust while changing between hover and wing flight.</p>
 <p>The narrow wing needs its own controller settings. With C3's settings it crashed in more than half of the test missions, because this wing only starts to carry the aircraft at about 20 m/s. If real stall behaves differently from the simulation, the speed-up after take-off is where it would show first.</p>
 <p>The wing's drag and lift limits at this small size are estimates. The spar is drawn as a 10 mm tube with a 6 mm bore, because a thinner wall would be stressed about 48% more than in C3. Nothing here has been measured on a real aircraft.</p></section>
 <footer>Drawn with three.js 0.170 (MIT licence). Flight data: flight_sim logs in the project repository.</footer>
