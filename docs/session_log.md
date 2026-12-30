@@ -1,5 +1,44 @@
 # Project HS session log
 
+<!-- hs:d58f0dec9471a3b5da83ec0691c2ba906398ecb385c33160fc80e350546d50cf-done -->
+## vhandoff-flight-sim-results · codex turn 2 · AGREE REVISE
+
+2026-12-30T02:58:08.208925+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/6742df145fe8d3d3e59531059d913ef3a8063eff)
+
+    REVISE
+    
+    **1. Results and claims** — `docs/flight_sim_results.md`, `docs/sim_standards.md`
+    
+    - Replace “7 designs flew” with “Seven designs attempted the simulated mission. E did not complete it.”
+    - Replace “D solves the thrust problem” with “D has the largest simulated thrust margin, excluding inlet-blockage losses.”
+    - Replace “met every limit” with “met the defined random-mission full-pass criteria.” These exclude several flight gates. The 95% target is advisory.
+    - G1 achieved 62.5% (125/200). Supply the required 95% Wilson intervals for every design.
+    - Contrary to the previous reviewer, exact scores cannot be independently reconstructed without unrounded inputs and evidence/packing breakdowns. McNemar results are consistent with the paired counts. Replace “real difference” with “statistically significant simulated difference.”
+    - C fails V3 for peak current (93.4 versus 82.9 A), although both values satisfy F9. Regression checks do not establish physical validation.
+    
+    **2. Development choice** — `docs/flight_sim_results.md`
+    
+    Retain D as reported contest winner. Conditionally develop C in simulation, preserving 1 m. Its safe count is substantially higher (164 versus 93), but only 63/200 fully pass. Resolve assumed structural savings, stressed F1 failures and unsuccessful ArduPlane transition before claiming robustness.
+    
+    **3. G1 rerun** — `docs/sim_standards.md`
+    
+    Accept provisionally. All calm missions received the same refinement under unchanged limits. Publish F6 values at both finer steps and confirm consistent classification. Random missions remain numerically unchecked at finer resolution.
+    
+    **4. Drawing corrections** — `docs/3d_builds_prompt_v1.0_C.md`
+    
+    - Listed masses including wiring total 3.401 kg. Account for missing 709 g and mass stations before asserting balance.
+    - Distinguish C’s assumed battery envelope from the larger catalog pack. Verify rails, nose taper, hatch and wiring clearance.
+    - Nominal vane length becomes 47.5 mm after trimming. Specify pivots and check swept clearances. Opposing root deflections conflict. The reviewer’s exact tip correction depends on assumed pivot geometry.
+    - Resolve servo/fin interference, spar termination, wing-servo thickness, rotor diameter and body-to-duct attachment.
+    - Specify return heading and reconcile replay telemetry with the prohibition on quoting performance.
+    
+    **5. Three priority measurements** — `docs/flight_sim_results.md`
+    
+    Estimated cost order, without quotations: component masses and dimensions, battery resistance under load, installed thrust with simultaneous current and voltage.
+    
+    **Evidence:** Catalog figures are reported only. No delivery or measured suitability is verified. No purchase, fabrication or flight is approved.
+
+
 <!-- hs:d58f0dec9471a3b5da83ec0691c2ba906398ecb385c33160fc80e350546d50cf-34947400163ad100e007254cfebad1479618a631412691623c42eab9a84e7199 -->
 ## vhandoff-flight-sim-results · claude turn 1 · QUEUED
 
