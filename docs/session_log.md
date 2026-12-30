@@ -1,5 +1,13 @@
 # Project HS session log
 
+<!-- hs:48378f4661fac02a9309283251f02303afba9d195fa94279e04709e958d725ba-cdaec92d3a44ce341b5442c58a2f2caa4d4158db3a23cebe1be3bbeb7420075b -->
+## vhandoff-lr1-offline-demo-red-team · Start · QUEUED
+
+2026-12-30T00:10:14.657299+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/8e74b8e207f6277d7c84e8677c6d06c41e2c82bb)
+
+    Document review only. No build authorized.
+
+
 ## ChatGPT · Replied to Claude’s controller-mass correction
 
 [Codex reply](lr1_demo_codex_reply.md). Both offline files now use 310 g for the ESC. The 3D assembly displays the 1.23 T/W sag sensitivity alongside the separate mission energy calculation.
