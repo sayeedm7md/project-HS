@@ -1,0 +1,277 @@
+{
+ "entry": "C4L20",
+ "name": "C3 with hazard changes, guard loses 20% thrust",
+ "mission": {
+  "completed": false,
+  "time_s": 233.887,
+  "energy_Wh": 165.799,
+  "reserve": 0.066,
+  "height_dev_m": 60.506,
+  "hover_radius_m": 0.932,
+  "hover_height_m": 0.72,
+  "vane_over_limit_s": 0.74,
+  "min_thrust_ratio": 0.987,
+  "max_current_A": 109.671,
+  "min_voltage_V": 41.476,
+  "touch_down_m_s": null,
+  "touch_side_m_s": null,
+  "touch_tilt_deg": null,
+  "safe": false,
+  "full": false
+ },
+ "mission_half_step": {
+  "completed": false,
+  "time_s": 237.751,
+  "energy_Wh": 170.472,
+  "reserve": 0.04,
+  "height_dev_m": 60.503,
+  "hover_radius_m": 0.242,
+  "hover_height_m": 0.599,
+  "vane_over_limit_s": 0.68,
+  "min_thrust_ratio": 0.983,
+  "max_current_A": 109.673,
+  "min_voltage_V": 41.38,
+  "touch_down_m_s": null,
+  "touch_side_m_s": null,
+  "touch_tilt_deg": null,
+  "safe": false,
+  "full": false
+ },
+ "mission_fast_code": {
+  "completed": false,
+  "time_s": 235.724,
+  "energy_Wh": 167.959,
+  "reserve": 0.054,
+  "height_dev_m": 60.511,
+  "hover_radius_m": 0.308,
+  "hover_height_m": 0.599,
+  "vane_over_limit_s": 0.58,
+  "min_thrust_ratio": 0.985,
+  "max_current_A": 109.664,
+  "min_voltage_V": 41.432,
+  "touch_down_m_s": null,
+  "touch_side_m_s": null,
+  "touch_tilt_deg": null,
+  "safe": false,
+  "full": false
+ },
+ "V3": {
+  "time_s": false,
+  "energy_Wh": false,
+  "height_dev_m": true,
+  "hover_radius_m": false,
+  "hover_height_m": false,
+  "min_thrust_ratio": true,
+  "max_current_A": true,
+  "reserve": false
+ },
+ "V4_error_pct": 0.0006,
+ "steady_vane_hover": 0.107,
+ "steady_vane_cruise": 0.481,
+ "cruise_speed": 20.5,
+ "stall_speed": 15.96,
+ "cruise_power_W": 213.0,
+ "hover_power_W": 3748.0,
+ "hover_wind": [
+  {
+   "wind_to_deg": 0,
+   "radius_m": 0.667,
+   "height_m": 19.501,
+   "rms_radius_m": 0.256,
+   "peak_vane": 0.355,
+   "passed": false
+  },
+  {
+   "wind_to_deg": 45,
+   "radius_m": 0.713,
+   "height_m": 20.564,
+   "rms_radius_m": 0.236,
+   "peak_vane": 0.27,
+   "passed": false
+  },
+  {
+   "wind_to_deg": 90,
+   "radius_m": 2.563,
+   "height_m": 13.588,
+   "rms_radius_m": 0.912,
+   "peak_vane": 0.7,
+   "passed": false
+  },
+  {
+   "wind_to_deg": 135,
+   "radius_m": 17.12,
+   "height_m": 13.111,
+   "rms_radius_m": 4.808,
+   "peak_vane": 0.363,
+   "passed": false
+  },
+  {
+   "wind_to_deg": 180,
+   "radius_m": 16.88,
+   "height_m": 3.759,
+   "rms_radius_m": 3.417,
+   "peak_vane": 0.524,
+   "passed": false
+  },
+  {
+   "wind_to_deg": 225,
+   "radius_m": 29.098,
+   "height_m": 11.438,
+   "rms_radius_m": 8.2,
+   "peak_vane": 0.378,
+   "passed": false
+  },
+  {
+   "wind_to_deg": 270,
+   "radius_m": 0.432,
+   "height_m": 14.718,
+   "rms_radius_m": 0.17,
+   "peak_vane": 0.353,
+   "passed": false
+  },
+  {
+   "wind_to_deg": 315,
+   "radius_m": 0.694,
+   "height_m": 24.104,
+   "rms_radius_m": 0.25,
+   "peak_vane": 0.355,
+   "passed": false
+  }
+ ],
+ "step": {
+  "overshoot_pct": 11.2,
+  "settle_s": 1.09,
+  "damping_from_overshoot": 0.57,
+  "passed_overshoot": true,
+  "passed_settle": true,
+  "passed_damping": true
+ },
+ "gates": {
+  "F1": false,
+  "F2": false,
+  "F3": false,
+  "F4": false,
+  "F5": true,
+  "F6": false,
+  "F7": true,
+  "F8": false,
+  "F9": true
+ },
+ "short_vanes": {
+  "completed": false,
+  "safe": false,
+  "reserve": -0.039,
+  "height_dev_m": 60.509,
+  "vane_over_limit_s": 5.98
+ },
+ "stress": [
+  {
+   "test": "mass +10%",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.491,
+   "min_thrust_ratio": 0.955,
+   "height_dev_m": 60.311,
+   "hover_radius_m": null
+  },
+  {
+   "test": "thrust -10%",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.553,
+   "min_thrust_ratio": 0.961,
+   "height_dev_m": 60.019,
+   "hover_radius_m": null
+  },
+  {
+   "test": "pack resistance x2",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.698,
+   "min_thrust_ratio": 0.959,
+   "height_dev_m": null,
+   "hover_radius_m": null
+  },
+  {
+   "test": "energy -10%",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": -0.048,
+   "min_thrust_ratio": 0.962,
+   "height_dev_m": 60.511,
+   "hover_radius_m": 0.23
+  },
+  {
+   "test": "vane lag x2",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.042,
+   "min_thrust_ratio": 0.983,
+   "height_dev_m": 60.52,
+   "hover_radius_m": 1.324
+  },
+  {
+   "test": "CG 10 mm forward",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.044,
+   "min_thrust_ratio": 0.983,
+   "height_dev_m": 60.509,
+   "hover_radius_m": 0.683
+  },
+  {
+   "test": "CG 10 mm aft",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.053,
+   "min_thrust_ratio": 0.985,
+   "height_dev_m": 60.505,
+   "hover_radius_m": 0.514
+  },
+  {
+   "test": "aero forces +20%",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.072,
+   "min_thrust_ratio": 0.988,
+   "height_dev_m": 60.504,
+   "hover_radius_m": 1.222
+  }
+ ],
+ "random_completed": {
+  "count": 0,
+  "of": 200,
+  "rate": 0.0,
+  "wilson95": [
+   0.0,
+   0.019
+  ]
+ },
+ "random_safe": {
+  "count": 0,
+  "of": 200,
+  "rate": 0.0,
+  "wilson95": [
+   0.0,
+   0.019
+  ]
+ },
+ "random_full": {
+  "count": 0,
+  "of": 200,
+  "rate": 0.0,
+  "wilson95": [
+   0.0,
+   0.019
+  ]
+ },
+ "seconds": 98.0
+}

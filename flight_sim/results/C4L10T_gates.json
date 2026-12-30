@@ -1,0 +1,317 @@
+{
+ "entry": "C4L10T",
+ "name": "C3 with hazard changes, guard loses 10% thrust, tuned again",
+ "mission": {
+  "completed": true,
+  "time_s": 258.736,
+  "energy_Wh": 159.292,
+  "reserve": 0.103,
+  "height_dev_m": 1.219,
+  "hover_radius_m": 1.006,
+  "hover_height_m": 0.03,
+  "vane_over_limit_s": 0.4,
+  "min_thrust_ratio": 1.118,
+  "max_current_A": 105.241,
+  "min_voltage_V": 41.862,
+  "touch_down_m_s": 0.503,
+  "touch_side_m_s": 0.0,
+  "touch_tilt_deg": 0.005,
+  "safe": true,
+  "full": false
+ },
+ "mission_half_step": {
+  "completed": true,
+  "time_s": 258.696,
+  "energy_Wh": 159.246,
+  "reserve": 0.103,
+  "height_dev_m": 1.221,
+  "hover_radius_m": 1.01,
+  "hover_height_m": 0.03,
+  "vane_over_limit_s": 0.4,
+  "min_thrust_ratio": 1.118,
+  "max_current_A": 105.24,
+  "min_voltage_V": 41.863,
+  "touch_down_m_s": 0.503,
+  "touch_side_m_s": 0.0,
+  "touch_tilt_deg": 0.005,
+  "safe": true,
+  "full": false
+ },
+ "mission_fast_code": {
+  "completed": true,
+  "time_s": 258.704,
+  "energy_Wh": 159.504,
+  "reserve": 0.102,
+  "height_dev_m": 1.189,
+  "hover_radius_m": 1.008,
+  "hover_height_m": 0.03,
+  "vane_over_limit_s": 0.4,
+  "min_thrust_ratio": 1.118,
+  "max_current_A": 105.19,
+  "min_voltage_V": 41.859,
+  "touch_down_m_s": 0.503,
+  "touch_side_m_s": 0.0,
+  "touch_tilt_deg": 0.005,
+  "safe": true,
+  "full": false
+ },
+ "V3": {
+  "time_s": true,
+  "energy_Wh": true,
+  "height_dev_m": true,
+  "hover_radius_m": true,
+  "hover_height_m": true,
+  "min_thrust_ratio": true,
+  "max_current_A": true,
+  "reserve": true
+ },
+ "V4_error_pct": 0.0003,
+ "steady_vane_hover": 0.107,
+ "steady_vane_cruise": 0.479,
+ "cruise_speed": 20.5,
+ "stall_speed": 15.96,
+ "cruise_power_W": 191.0,
+ "hover_power_W": 3145.0,
+ "hover_wind": [
+  {
+   "wind_to_deg": 0,
+   "radius_m": 0.505,
+   "height_m": 0.07,
+   "rms_radius_m": 0.195,
+   "peak_vane": 0.35,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 45,
+   "radius_m": 0.444,
+   "height_m": 0.041,
+   "rms_radius_m": 0.191,
+   "peak_vane": 0.246,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 90,
+   "radius_m": 0.351,
+   "height_m": 0.032,
+   "rms_radius_m": 0.104,
+   "peak_vane": 0.556,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 135,
+   "radius_m": 0.587,
+   "height_m": 0.098,
+   "rms_radius_m": 0.177,
+   "peak_vane": 0.289,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 180,
+   "radius_m": 1.231,
+   "height_m": 0.217,
+   "rms_radius_m": 0.428,
+   "peak_vane": 0.513,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 225,
+   "radius_m": 0.474,
+   "height_m": 0.084,
+   "rms_radius_m": 0.216,
+   "peak_vane": 0.315,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 270,
+   "radius_m": 0.253,
+   "height_m": 0.046,
+   "rms_radius_m": 0.119,
+   "peak_vane": 0.354,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 315,
+   "radius_m": 0.514,
+   "height_m": 0.055,
+   "rms_radius_m": 0.203,
+   "peak_vane": 0.294,
+   "passed": true
+  }
+ ],
+ "step": {
+  "overshoot_pct": 3.5,
+  "settle_s": 0.39,
+  "damping_from_overshoot": 0.73,
+  "passed_overshoot": true,
+  "passed_settle": true,
+  "passed_damping": true
+ },
+ "gates": {
+  "F1": false,
+  "F2": false,
+  "F3": true,
+  "F4": true,
+  "F5": true,
+  "F6": true,
+  "F7": true,
+  "F8": true,
+  "F9": true
+ },
+ "short_vanes": {
+  "completed": true,
+  "safe": false,
+  "reserve": -0.031,
+  "height_dev_m": 49.95,
+  "vane_over_limit_s": 4.86
+ },
+ "stress": [
+  {
+   "test": "mass +10%",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": -0.147,
+   "min_thrust_ratio": 0.904,
+   "height_dev_m": 60.528,
+   "hover_radius_m": 1.097
+  },
+  {
+   "test": "thrust -10%",
+   "completed": true,
+   "safe": true,
+   "full": false,
+   "reserve": 0.092,
+   "min_thrust_ratio": 1.005,
+   "height_dev_m": 6.512,
+   "hover_radius_m": 0.997
+  },
+  {
+   "test": "pack resistance x2",
+   "completed": false,
+   "safe": false,
+   "full": false,
+   "reserve": 0.204,
+   "min_thrust_ratio": 0.985,
+   "height_dev_m": 60.503,
+   "hover_radius_m": 0.966
+  },
+  {
+   "test": "energy -10%",
+   "completed": true,
+   "safe": true,
+   "full": false,
+   "reserve": 0.002,
+   "min_thrust_ratio": 1.101,
+   "height_dev_m": 1.186,
+   "hover_radius_m": 1.011
+  },
+  {
+   "test": "vane lag x2",
+   "completed": true,
+   "safe": true,
+   "full": false,
+   "reserve": 0.09,
+   "min_thrust_ratio": 1.116,
+   "height_dev_m": 1.494,
+   "hover_radius_m": 0.933
+  },
+  {
+   "test": "CG 10 mm forward",
+   "completed": true,
+   "safe": true,
+   "full": false,
+   "reserve": 0.082,
+   "min_thrust_ratio": 1.115,
+   "height_dev_m": 5.795,
+   "hover_radius_m": 0.954
+  },
+  {
+   "test": "CG 10 mm aft",
+   "completed": true,
+   "safe": true,
+   "full": false,
+   "reserve": 0.106,
+   "min_thrust_ratio": 1.119,
+   "height_dev_m": 1.341,
+   "hover_radius_m": 1.028
+  },
+  {
+   "test": "aero forces +20%",
+   "completed": true,
+   "safe": true,
+   "full": false,
+   "reserve": 0.095,
+   "min_thrust_ratio": 1.117,
+   "height_dev_m": 1.451,
+   "hover_radius_m": 0.967
+  }
+ ],
+ "random_completed": {
+  "count": 36,
+  "of": 200,
+  "rate": 0.18,
+  "wilson95": [
+   0.133,
+   0.239
+  ]
+ },
+ "random_safe": {
+  "count": 31,
+  "of": 200,
+  "rate": 0.155,
+  "wilson95": [
+   0.111,
+   0.212
+  ]
+ },
+ "random_full": {
+  "count": 0,
+  "of": 200,
+  "rate": 0.0,
+  "wilson95": [
+   0.0,
+   0.019
+  ]
+ },
+ "seconds": 178.0,
+ "mission_1ms": {
+  "completed": true,
+  "time_s": 258.824,
+  "energy_Wh": 159.389,
+  "reserve": 0.103,
+  "height_dev_m": 1.215,
+  "hover_radius_m": 1.0,
+  "hover_height_m": 0.029,
+  "vane_over_limit_s": 0.42,
+  "min_thrust_ratio": 1.118,
+  "max_current_A": 105.246,
+  "min_voltage_V": 41.86,
+  "touch_down_m_s": 0.503,
+  "touch_side_m_s": 0.0,
+  "touch_tilt_deg": 0.005,
+  "safe": true,
+  "full": false
+ },
+ "V3_at_1ms": {
+  "time_s": true,
+  "energy_Wh": true,
+  "height_dev_m": true,
+  "hover_radius_m": true,
+  "hover_height_m": true,
+  "min_thrust_ratio": true,
+  "max_current_A": true,
+  "reserve": true
+ },
+ "gates_at_1ms": {
+  "F1": false,
+  "F2": false,
+  "F3": true,
+  "F4": true,
+  "F5": true,
+  "F6": true,
+  "F7": true,
+  "F8": true,
+  "F9": true
+ },
+ "step_s": 0.0005
+}

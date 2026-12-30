@@ -51,6 +51,24 @@ EXTRA = [dict(entry("C2", "Light build with vanes that fit", "Claude", companion
     # tapered: 15 mm chord at 13 mm radius, 36 mm from 22 mm radius to the tip at 58.1 mm. Same area and arm as the contest vane within 2%
     dict(entry("C3", "Light build with tapered vanes", "Claude", companion=0.0, scale=0.88, note="C with vanes that taper toward the root; controller of C, not tuned again"), vane=dict(avane=0.001529, rv=0.0367))]
 
+# C3 after the 3D model's hazard changes. kg, station m, length m, radius m. Part masses come from the 3D model (computed, not weighed);
+# the arming cable is an estimate: 0.8 m of extra cable, 70 g, 3 milliohm. The pack can slide only 3 mm forward of station 284.
+HAZARD = {
+    "aluminium motor mount, extra": (0.0373, 0.949, 0.011, 0.03),
+    "inlet guard and screws": (0.0365, 0.858, 0.02, 0.045),
+    "fan adapter, lock nut, screw": (0.0220, 0.893, 0.02, 0.005),
+    "wire strut, cover, tube, liner": (0.0124, 0.890, 0.10, 0.06),
+    "battery rails, stops, second strap": (0.0176, 0.284, 0.33, 0.03),
+    "arming plug and socket": (0.0109, 0.097, 0.03, 0.04),
+    "arming cable": (0.0700, 0.300, 0.40, 0.02),
+}
+# The inlet guard's thrust loss is unknown until measured, so each loss (percent, at the same motor power) is its own entry
+GUARD_LOSS = (0, 3, 5, 10, 15, 20)
+EXTRA += [dict(entry(f"C4L{q:02d}", f"C3 with hazard changes, guard loses {q}% thrust", "Claude", companion=0.0, scale=0.88, note="controller of C, not tuned again"),
+               vane=dict(avane=0.001529, rv=0.0367), add=HAZARD, xb_min=0.281, mult=dict(inst=1 - q / 100, r=0.038 / 0.035)) for q in GUARD_LOSS]
+# the same aircraft with the controller tuned again for the new mass (tune.py, tune_hover.py, development seeds 0 to 13 only)
+EXTRA += [dict(e, key=e["key"] + "T", name=e["name"] + ", tuned again", note="controller tuned again from C's settings") for e in EXTRA if e["key"].startswith("C4L")]
+
 def items(e):
     f, b, k, n = FAN[e["fan"]], BATT[e["batt"]], e["scale"], e["n"]
     lf = 1.0 - f["L"] - 0.05
@@ -68,6 +86,7 @@ def items(e):
         "companion computer": (e["companion"], 0.12, 0.05, 0.02),
         "relay payload": (e["payload"], e["xpay"], 0.08, 0.02),
         "battery": (b["m"], None, b["L"], 0.02),
+        **e.get("add", {}),
     }
 
 def build(e, **over):
@@ -86,7 +105,7 @@ def build(e, **over):
     m = sum(v[0] for v in it.values()); mom = sum(v[0] * v[1] for v in it.values() if v[1] is not None)
     xb = (xcg_t * m - mom) / b["m"]
     end = 0.555 + e["wshift"] if e["wshift"] <= 0 else e["xpay"] - 0.055
-    lo, hi = 0.115 + b["L"] / 2, end - b["L"] / 2         # clear of avionics, spar and relay bay
+    lo, hi = max(0.115 + b["L"] / 2, e.get("xb_min", 0.0)), end - b["L"] / 2         # clear of avionics, spar and relay bay
     # the pack must also clear the spar: if the ideal place is not available, use the nearest one and report the balance
     xbu = min(max(xb, lo), hi)
     it["battery"] = (b["m"], xbu, b["L"], 0.02)
@@ -112,6 +131,7 @@ def build(e, **over):
              xvane=0.965, avane=n * f["avane"], clv=0.85, rvane=f["rv"], t0=f["t0"], v0=f["v0"], i0=f["i0"], vexp=f["vexp"],
              vzero=f["vzero"], inst=0.90, eta_s=eta_s, eta_c=0.52, tau_fan=f["tau"], tau_vane=0.08, rate_vane=20.0,
              hgyro=single * f["J"] * w, qres=single * f["qres_frac"] * ph / w, cap=b["ah"], r=b["r"], ncell=12.0, aux=20.0, ail=0.45)
+    for k, x in e.get("mult", {}).items(): v[k] *= x
     for k, x in over.items():
         if k == "dcg": v["xcg"] += x
         elif k == "aero":
