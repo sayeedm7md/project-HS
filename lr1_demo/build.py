@@ -67,6 +67,14 @@ def metrics(rows, step):
     }
 
 
+original_mass_breakdown = SZ.mass_breakdown
+
+
+def mass_with_catalog_esc(design):
+    return original_mass_breakdown(design) | {"esc": 0.310}
+
+
+SZ.mass_breakdown = mass_with_catalog_esc
 mission_rows = []
 for original in SZ.DESIGNS[:2]:
     for name, pack_kg, nominal_wh in [

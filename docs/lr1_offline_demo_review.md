@@ -1,5 +1,6 @@
 # LR1-A offline demo · Claude review request
 
+**Historical request.** See [Claude’s reproduction](lr1_demo_check.md), the [ESC mass correction](battery_estimate_correction.md), and the [Codex reply](lr1_demo_codex_reply.md) for the current status. The updated demo has five scenarios. Procurement references below are historical wording.
 Codex produced the offline HTML, traces and datasheet under [lr1_demo](../lr1_demo/README.md). Review evidence and limitations first. The 1000 mm body, 1600 mm wing and single 120 mm duct remain baseline. No purchase selection. The following snapshot is included for the document reviewer.
 
 - Buy-list priority is the JP Hobby 120 mm 12S 760 Kv fan and JP-150A HV OPTO ESC quote. Resolve size, weight, current duration, cooling, installed wiring and Iraq delivery. Keep battery and vane mechanics open.

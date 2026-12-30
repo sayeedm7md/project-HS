@@ -27,7 +27,7 @@
 <h2>Mission check</h2>
 <label>Relay <select id="payload"><option value="100">100 g design case</option><option value="300">300 g sensitivity</option></select></label>
 <div id="result" class="readout mono"></div>
-<p class="quiet">1 km out, 60 s hover, 1 km return. LR1-A1 estimates include a 20% usable-energy reserve and the 310 g ESC. Fit budgets are airframe allocations. Supplier dimensions, loaded battery capacity, installed clearances and Iraq delivery remain open.</p>
+<p class="quiet">1 km out, 60 s hover, 1 km return. LR1-A1 estimates include a 20% usable-energy reserve and the 310 g ESC. The thrust screen is 1.25. Sag uses an assumed pack resistance of 35 mΩ. Fit budgets are airframe allocations. Supplier dimensions, loaded battery capacity, installed clearances and Iraq delivery remain open.</p>
 </aside></div>
 <script>
 const data = /* DATA */;
@@ -98,7 +98,7 @@ function mission(){
  const matches=data.cases.filter(s=>s.payload_g===Number(el("payload").value));
  const r=matches.find(s=>s.case==="central");
  el("result").innerHTML="<strong class='"+(r.above_reserve_wh>=0?"metric":"warn")+"'>"+
- r.above_reserve_wh.toFixed(2)+" Wh relative to reserve</strong><br>"+r.aircraft_kg.toFixed(3)+" kg modeled mass · "+r.thrust_to_weight.toFixed(2)+" thrust/weight";
+ r.above_reserve_wh.toFixed(2)+" Wh relative to reserve</strong><br>"+r.aircraft_kg.toFixed(3)+" kg modeled mass · "+r.thrust_to_weight.toFixed(2)+" thrust/weight before sag · <strong class='warn'>"+r.thrust_to_weight_sag.toFixed(2)+" with assumed sag</strong>";
 }
 el("payload").onchange=mission;mission();draw();
 </script>

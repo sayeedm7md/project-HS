@@ -24,7 +24,7 @@
 <div><canvas id="chart" width="630" height="315" aria-label="Commanded and simulated pitch from zero through eight seconds"></canvas>
 <small>Mint · simulated pitch. Gold · command. Shaded · assumed gust moment from 5.00 to 5.35 s.</small>
 <p id="metrics"></p></div></div>
-<p class="muted">Pitch is measured from upright, positive clockwise in this view. A 10° command and a separate 8% thrust command run from 1 to 4 s. The pivot model holds translation fixed. Thrust is a separate lag response, and electrical load comes from an assumed thrust–power law and pack resistance. The demo contains no flight-controller firmware.</p>
+<p class="muted">The aircraft schematic uses illustrative proportions. Pitch is measured from upright, positive clockwise in this view. A 10° command and a separate 8% thrust command run from 1 to 4 s. The pivot model holds translation fixed. Thrust is a separate lag response, and electrical load comes from an assumed thrust–power law and pack resistance. The demo contains no flight-controller firmware.</p>
 </section>
 <section>
 <h2>Transition trim points</h2>
@@ -69,6 +69,6 @@ get("trim").onchange=trim;
 function energy(){const target=get("energy");target.replaceChildren();for(const r of data.mission.filter(r=>r.case===get("energy-case").value)){const tr=target.insertRow();for(const v of [r.pack,r.payload_g+" g",f(r.aircraft_kg,3)+" kg",r.hover_w+" W",f(r.cruise_w)+" W",f(r.thrust_to_weight,2),f(r.above_reserve_wh,2)+" Wh"])tr.insertCell().textContent=v;if(r.above_reserve_wh<0)tr.lastChild.className="neg";}}
 get("energy-case").onchange=energy;
 const mesh=data.stability.mesh.map(r=>r.x_np*1000), pack=data.packaging.payload_100g;
-get("layout").textContent="CG target "+f(data.packaging.cg_target_m*1000,0)+" mm. Battery span "+pack.battery_m.map(x=>f(x*1000)).join("–")+" mm. Mesh sweep neutral point "+f(Math.min(...mesh),2)+"–"+f(Math.max(...mesh),2)+" mm for the uncorrected ring-and-fin model.";
+get("layout").textContent="CG target "+f(data.packaging.cg_target_m*1000,0)+" mm. Battery span "+pack.battery_m.map(x=>f(x*1000)).join("–")+" mm. Mesh sweep neutral point "+f(Math.min(...mesh),2)+"–"+f(Math.max(...mesh),2)+" mm for the uncorrected ring-and-fin model. With the estimated body correction, the fan-off neutral point is 564.8 mm.";
 render();trim();energy();
 </script></body></html>

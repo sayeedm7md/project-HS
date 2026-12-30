@@ -19,6 +19,14 @@ def breakdown(design):
 SZ.mass_breakdown = breakdown
 CG.ITEMS["esc"] = (esc_kg, 0.800)
 CG.BATT_M = battery_kg
+# Claude's hypothetical full-throttle screen. I scales as V² and V = Voc - R I.
+reference_v = 44.4
+resistance_ohm = 0.035
+current_coefficient = 112 / reference_v**2
+terminal_v = 2 * reference_v / (
+    1 + (1 + 4 * resistance_ohm * current_coefficient * reference_v)**0.5
+)
+thrust_factor = (terminal_v / reference_v)**2
 results = []
 for design in SZ.DESIGNS[:2]:
     design.m_batt = battery_kg
@@ -31,6 +39,8 @@ for design in SZ.DESIGNS[:2]:
         results.append(dict(
             payload_g=round(design.m_payload * 1000), case=case,
             aircraft_kg=result["mass_kg"], thrust_to_weight=result["T_over_W"],
+            thrust_to_weight_sag=round(SZ.max_thrust_N(SZ.FANS[design.fan], SZ.RHO_HOT)
+                                       * thrust_factor / (result["mass_kg"] * SZ.G), 2),
             above_reserve_wh=round(remaining - transit_wh, 2),
             battery_centre_mm=round(centre * 1000, 1),
         ))

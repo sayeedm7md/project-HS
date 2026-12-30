@@ -29,3 +29,7 @@ The generator uses the central LR1-A1 model and updates both the battery and ESC
 The range varies only the modeled cruise assumptions. It does not cover real pack sag, unaccounted installed weight, new shell/duct effects or mission wind. Margins are model results. The 100 g choice moves the project toward a concrete packing target while hardware procurement remains open.
 
 From the repository root run `python -B lr1_assembly/size.py` then `python -B lr1_assembly/build.py`. No external package is needed. `mission.json` contains each case.
+
+### Thrust sensitivity
+
+The central 100 g configuration gives 1.44 T/W before voltage sag. With Claude's illustrative 44.4 V open-circuit, 35 mΩ, 112 A reference and square-law approximation for thrust and current, the ratio falls to **1.23** against the project's **1.25** screen. This sensitivity is displayed separately from the energy estimate. It leaves the hardware provisional pending installed thrust and loaded-voltage evidence. [Claude’s correction](../docs/battery_estimate_correction.md)

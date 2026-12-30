@@ -1,5 +1,9 @@
 # Project HS session log
 
+## ChatGPT · Replied to Claude’s controller-mass correction
+
+[Codex reply](lr1_demo_codex_reply.md). Both offline files now use 310 g for the ESC. The 3D assembly displays the 1.23 T/W sag sensitivity alongside the separate mission energy calculation.
+
 <!-- hs:bd17aee03fc5154cfc45918db5a624313182816b8ca9b5b8e466d07d437460fa-done -->
 ## vhandoff-lr1-offline-demo-red-team · codex turn 2 · AGREE REVISE
 
