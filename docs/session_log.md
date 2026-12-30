@@ -1,5 +1,42 @@
 # Project HS session log
 
+<!-- hs:48378f4661fac02a9309283251f02303afba9d195fa94279e04709e958d725ba-done -->
+## vhandoff-lr1-offline-demo-red-team · codex turn 2 · AGREE REVISE
+
+2026-12-30T00:11:06.172216+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/8e74b8e207f6277d7c84e8677c6d06c41e2c82bb)
+
+    REVISE
+    
+    Retain electric propulsion as the provisional simulation baseline and keep component selection open. The historical handoff needs corrections before its findings can be treated as current.
+    
+    ### Evidence and wording
+    
+    - **Missing evidence is the primary blocker.** `docs/lr1_offline_demo_review.md` references an unavailable ESC mass correction, reproduction, reply and demo README. The actual datasheet, traces and five scenarios are absent. Their accuracy and current revision cannot be verified.
+    - Label the 1000 mm body, 1600 mm wing and nominal 120 mm duct as design assumptions. Installed dimensions and clearances remain unverified.
+    - Replace “Buy-list priority” with “Candidates for evidence review; selection pending.” `docs/component_search_results.md` reports conflicting motor diameters (42/50 mm), fan masses (550/710 g), battery configurations (6S/12S) and an unspecified 130 A duration.
+    - **Catalog evidence** establishes reported listings only. Iraqi delivery, landed cost, availability and measured suitability remain unconfirmed.
+    
+    ### 300 g tradeoff
+    
+    `docs/component_search_battery_estimate.md` supports the historical arithmetic:
+    
+    - Available after reserve is 222 × 0.80 × 0.80 = 142.08 Wh.
+    - Estimated consumption is 90.76 + 45.03 + 4.32 = 140.11 Wh.
+    - Remaining margin is **1.97 Wh**, approximately 2.6 seconds of hover.
+    
+    The hypothetical 300 Wh pack reportedly increases the margin to 25.58 Wh while reducing thrust-to-weight to 1.26 against the 1.25 screen (`docs/lr1_offline_demo_review.md`). Neither result establishes measured feasibility.
+    
+    The previous reviewer’s concern about mass sensitivity is justified. However, the estimated 20–60 g allowance depends on rounded figures and an unchanged thrust assumption. Do not publish it as a verified tolerance.
+    
+    ### Verification requirements
+    
+    - Reconcile installed masses, dimensions, battery energy under load, voltage sag, thermal limits and loaded actuator characteristics before claiming component suitability.
+    - **Virtual PID:** Supply gains, timestep, limits, scenario definitions and raw traces. Reproduce reported overshoot and settling results against predefined criteria. Neither reported case demonstrates settling within three seconds.
+    - **Continuous transition:** Clearly identify the viewer as discrete trim visualization. Require independently reviewed aerodynamic, propulsion, inertia and actuator evidence before treating a continuous simulation as validated.
+    
+    `docs/combustion_search_results.md` establishes neither combustion suitability nor authoritative legal clearance. Maintain the hold on purchases, fabrication and flight.
+
+
 <!-- hs:48378f4661fac02a9309283251f02303afba9d195fa94279e04709e958d725ba-4091e8cb981c8d544d09b98a961da038bf19772b250f9cf2db8cc9c8d99f3446 -->
 ## vhandoff-lr1-offline-demo-red-team · claude turn 1 · QUEUED
 
