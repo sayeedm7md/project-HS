@@ -6,7 +6,7 @@ All numbers are simulated. Nothing was built, weighed or flown.
 
 ## Result
 
-The 3D model of design C now has a covered motor wire route, an aluminium motor mount, a locked fan, an inlet guard, an arming plug and a clamped battery. The heavier aircraft passes all 9 flight gates only if the inlet guard costs almost no thrust. That pass needs the controller tuned again. At a 3% loss the thrust gate fails with either controller, and the energy gate fails after tuning. The guard's real loss is unknown. Taking the guard off for flight passes all 9 gates at 19.5 and 20.5 m/s cruise, with very little to spare: 8 of 200 random missions are full passes.
+The 3D model of design C now has a covered motor wire route, an aluminium motor mount, a locked fan, an inlet guard, an arming plug and a clamped battery. The heavier aircraft passes all 9 flight gates only if the inlet guard costs almost no thrust. That pass needs the controller tuned again. At a 3% loss the thrust gate fails with either controller, and the energy gate fails after tuning. The guard's real loss is unknown. Taking the guard off for flight passes all 9 gates at 20.5 m/s cruise, with very little to spare: 8 of 200 random missions are full passes (4%, 95% Wilson interval 2 to 8%).
 
 ## What changed in the simulation
 
@@ -70,7 +70,7 @@ Both sit well above the roughly 1% that the thrust gate allows.
 | 21.5 m/s | 1.27 | 19% | 103 A | F2 | 146 | 129 | 1 |
 | 22.5 m/s | 1.27 | 22% | 104 A | F4 | 153 | 137 | 1 |
 
-At 19.5 m/s the reserve changes by 0.4 points between the 0.5 and 0.25 ms steps, just over the convergence limit. All other quantities converged. Tuning noise is part of these differences, so they do not rank 19.5 against 20.5 m/s. No speed gives a clear gain.
+At 19.5 m/s the reserve changes by 0.4 points between the 0.5 and 0.25 ms steps, about 1.7% of its value against a 1% limit. That speed fails check V3, so its gate pass is not reliable and 20.5 m/s stays the baseline. All other quantities converged. Tuning noise is part of these differences, so they do not rank 19.5 against 20.5 m/s. No speed gives a clear gain.
 
 Where the energy goes in the calm mission at 20.5 m/s:
 
@@ -81,7 +81,7 @@ Where the energy goes in the calm mission at 20.5 m/s:
 | Hover at the relay point | 60 s | 44 Wh |
 | Descent and landing | 43 s | 32 Wh |
 
-Nose-up flight (more than 60 degrees) takes 123 of 137 Wh. Level cruise needs only about 166 W, so its speed hardly matters. Climb and descent take 57 Wh and are the better target.
+Nose-up flight (more than 60 degrees) takes 123 of 137 Wh. Level cruise needs only about 166 W, so its speed hardly matters. Climb and descent take 57 Wh and look like the better target. The nose-up share is counted from the logged nose angle: 163 s and 122.5 Wh above 60 degrees, 98 s and 15.0 Wh below. About 21 Wh of the legs row is therefore spent nose up, turning to and from upright flight.
 
 ## What this means
 
@@ -93,7 +93,7 @@ Nose-up flight (more than 60 degrees) takes 123 of 137 Wh. Level cruise needs on
 
 ChatGPT and the watcher's Claude both answered REVISE (`docs/session_log.md`, vhandoff-c4-guard-thrust). Their wording changes, the air speed assumption, the F3 check, the guard-off case and the cruise speed sweep are included above. They differ on the guard: ChatGPT would cut mass first and keep the guard as a candidate, the watcher's Claude would remove it before flight. The user has not decided.
 
-Next simulation change proposed: faster climb and descent, tuned on development seeds and judged on fresh seeds.
+Next simulation change proposed: faster climb and descent. Both reviewers asked whether the model covers a tail-first descent. It does not: `flight_sim/model.py` treats any downward speed as 0 when it calculates fan power, thrust limit and jet speed at the vanes, and it has no recirculation of the fan's own wake. A faster descent would look cheaper and easier to control than it may be. The descent case is on hold until the model has a sourced or measured descent term. Climb alone can be tested as it stands, but climb rate has no verified upper limit in the project's sources.
 
 ## Reply to the C3 review in `docs/c3_design_codex_review.md`
 
