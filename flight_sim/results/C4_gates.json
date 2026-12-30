@@ -1,0 +1,277 @@
+{
+ "entry": "C4",
+ "name": "Narrow wing, open tube truss",
+ "mission": {
+  "completed": true,
+  "time_s": 236.456,
+  "energy_Wh": 121.007,
+  "reserve": 0.319,
+  "height_dev_m": 4.059,
+  "hover_radius_m": 0.652,
+  "hover_height_m": 0.126,
+  "vane_over_limit_s": 0.32,
+  "min_thrust_ratio": 1.389,
+  "max_current_A": 89.719,
+  "min_voltage_V": 43.567,
+  "touch_down_m_s": 0.504,
+  "touch_side_m_s": 0.0,
+  "touch_tilt_deg": 0.003,
+  "safe": true,
+  "full": true
+ },
+ "mission_half_step": {
+  "completed": true,
+  "time_s": 236.616,
+  "energy_Wh": 121.144,
+  "reserve": 0.318,
+  "height_dev_m": 3.832,
+  "hover_radius_m": 0.68,
+  "hover_height_m": 0.111,
+  "vane_over_limit_s": 0.32,
+  "min_thrust_ratio": 1.389,
+  "max_current_A": 89.649,
+  "min_voltage_V": 43.563,
+  "touch_down_m_s": 0.504,
+  "touch_side_m_s": 0.0,
+  "touch_tilt_deg": 0.003,
+  "safe": true,
+  "full": true
+ },
+ "mission_fast_code": {
+  "completed": true,
+  "time_s": 236.912,
+  "energy_Wh": 121.561,
+  "reserve": 0.316,
+  "height_dev_m": 3.47,
+  "hover_radius_m": 0.711,
+  "hover_height_m": 0.089,
+  "vane_over_limit_s": 0.22,
+  "min_thrust_ratio": 1.389,
+  "max_current_A": 89.461,
+  "min_voltage_V": 43.55,
+  "touch_down_m_s": 0.504,
+  "touch_side_m_s": 0.0,
+  "touch_tilt_deg": 0.003,
+  "safe": true,
+  "full": true
+ },
+ "V3": {
+  "time_s": true,
+  "energy_Wh": true,
+  "height_dev_m": false,
+  "hover_radius_m": true,
+  "hover_height_m": true,
+  "min_thrust_ratio": true,
+  "max_current_A": true,
+  "reserve": true
+ },
+ "V4_error_pct": 0.0007,
+ "steady_vane_hover": 0.104,
+ "steady_vane_cruise": 0.169,
+ "cruise_speed": 25.0,
+ "stall_speed": 20.0,
+ "cruise_power_W": 234.0,
+ "hover_power_W": 2420.0,
+ "hover_wind": [
+  {
+   "wind_to_deg": 0,
+   "radius_m": 0.36,
+   "height_m": 0.061,
+   "rms_radius_m": 0.09,
+   "peak_vane": 0.306,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 45,
+   "radius_m": 0.273,
+   "height_m": 0.042,
+   "rms_radius_m": 0.092,
+   "peak_vane": 0.22,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 90,
+   "radius_m": 0.233,
+   "height_m": 0.028,
+   "rms_radius_m": 0.056,
+   "peak_vane": 0.559,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 135,
+   "radius_m": 0.396,
+   "height_m": 0.092,
+   "rms_radius_m": 0.086,
+   "peak_vane": 0.279,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 180,
+   "radius_m": 0.523,
+   "height_m": 0.224,
+   "rms_radius_m": 0.184,
+   "peak_vane": 0.421,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 225,
+   "radius_m": 0.302,
+   "height_m": 0.076,
+   "rms_radius_m": 0.105,
+   "peak_vane": 0.317,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 270,
+   "radius_m": 0.204,
+   "height_m": 0.034,
+   "rms_radius_m": 0.065,
+   "peak_vane": 0.355,
+   "passed": true
+  },
+  {
+   "wind_to_deg": 315,
+   "radius_m": 0.353,
+   "height_m": 0.053,
+   "rms_radius_m": 0.093,
+   "peak_vane": 0.281,
+   "passed": true
+  }
+ ],
+ "step": {
+  "overshoot_pct": 5.0,
+  "settle_s": 0.65,
+  "damping_from_overshoot": 0.69,
+  "passed_overshoot": true,
+  "passed_settle": true,
+  "passed_damping": true
+ },
+ "gates": {
+  "F1": true,
+  "F2": true,
+  "F3": true,
+  "F4": true,
+  "F5": true,
+  "F6": true,
+  "F7": true,
+  "F8": true,
+  "F9": true
+ },
+ "short_vanes": {
+  "completed": true,
+  "safe": true,
+  "reserve": 0.287,
+  "height_dev_m": 9.088,
+  "vane_over_limit_s": 1.6
+ },
+ "stress": [
+  {
+   "test": "mass +10%",
+   "completed": true,
+   "safe": true,
+   "full": false,
+   "reserve": 0.175,
+   "min_thrust_ratio": 1.238,
+   "height_dev_m": 1.972,
+   "hover_radius_m": 0.467
+  },
+  {
+   "test": "thrust -10%",
+   "completed": true,
+   "safe": true,
+   "full": true,
+   "reserve": 0.315,
+   "min_thrust_ratio": 1.25,
+   "height_dev_m": 3.468,
+   "hover_radius_m": 0.711
+  },
+  {
+   "test": "pack resistance x2",
+   "completed": true,
+   "safe": true,
+   "full": true,
+   "reserve": 0.315,
+   "min_thrust_ratio": 1.22,
+   "height_dev_m": 3.468,
+   "hover_radius_m": 0.711
+  },
+  {
+   "test": "energy -10%",
+   "completed": true,
+   "safe": true,
+   "full": true,
+   "reserve": 0.239,
+   "min_thrust_ratio": 1.373,
+   "height_dev_m": 3.47,
+   "hover_radius_m": 0.711
+  },
+  {
+   "test": "vane lag x2",
+   "completed": true,
+   "safe": true,
+   "full": true,
+   "reserve": 0.311,
+   "min_thrust_ratio": 1.388,
+   "height_dev_m": 3.593,
+   "hover_radius_m": 0.705
+  },
+  {
+   "test": "CG 10 mm forward",
+   "completed": true,
+   "safe": true,
+   "full": true,
+   "reserve": 0.302,
+   "min_thrust_ratio": 1.386,
+   "height_dev_m": 3.698,
+   "hover_radius_m": 0.65
+  },
+  {
+   "test": "CG 10 mm aft",
+   "completed": true,
+   "safe": true,
+   "full": true,
+   "reserve": 0.32,
+   "min_thrust_ratio": 1.39,
+   "height_dev_m": 2.498,
+   "hover_radius_m": 0.448
+  },
+  {
+   "test": "aero forces +20%",
+   "completed": true,
+   "safe": true,
+   "full": true,
+   "reserve": 0.312,
+   "min_thrust_ratio": 1.388,
+   "height_dev_m": 3.703,
+   "hover_radius_m": 0.699
+  }
+ ],
+ "random_completed": {
+  "count": 197,
+  "of": 200,
+  "rate": 0.985,
+  "wilson95": [
+   0.957,
+   0.995
+  ]
+ },
+ "random_safe": {
+  "count": 195,
+  "of": 200,
+  "rate": 0.975,
+  "wilson95": [
+   0.943,
+   0.989
+  ]
+ },
+ "random_full": {
+  "count": 94,
+  "of": 200,
+  "rate": 0.47,
+  "wilson95": [
+   0.402,
+   0.539
+  ]
+ },
+ "seconds": 180.0
+}

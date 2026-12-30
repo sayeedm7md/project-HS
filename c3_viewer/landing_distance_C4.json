@@ -1,0 +1,11 @@
+{
+ "missions": 200,
+ "reached_ground": 197,
+ "results_that_differ_from_table": 0,
+ "median_m": 0.03,
+ "p95_m": 0.15,
+ "worst_m": 0.45,
+ "within_pad_1_5m": 197,
+ "missed_pad": [],
+ "still_air_m": 0.0
+}

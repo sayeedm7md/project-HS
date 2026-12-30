@@ -50,6 +50,9 @@ ENTRIES = [
 EXTRA = [dict(entry("C2", "Light build with vanes that fit", "Claude", companion=0.0, scale=0.88, note="C with 36 x 36 mm vanes from 22 to 58 mm; tuned again"), vane=dict(avane=0.036 * 0.0361, rv=0.04005)),
     # tapered: 15 mm chord at 13 mm radius, 36 mm from 22 mm radius to the tip at 58.1 mm. Same area and arm as the contest vane within 2%
     dict(entry("C3", "Light build with tapered vanes", "Claude", companion=0.0, scale=0.88, note="C with vanes that taper toward the root; controller of C, not tuned again"), vane=dict(avane=0.001529, rv=0.0367))]
+# C4: C3 with a 150 mm wing and the closed rear shell replaced by 8 carbon tubes. Chosen and sized in c4_study.py, which explains every number here
+EXTRA.append(dict(EXTRA[1], key="C4", name="Narrow wing, open tube truss", by="user's idea, sized by Claude, checked by ChatGPT", note="tuned in c4_study.py",
+    wing=dict(cr=0.15, taper=0.48, mass=0.2303, cd0=0.01282, clmax=1.0004), open_tail=dict(end=0.765, lside=0.8, mass=0.0555, station=0.82, old_struts=0.0, cda=0.00166)))
 
 def planform(e):
     """Wing sizes of an entry: root chord, taper, area, aspect ratio, mean chord, lift slope. Entries without their own wing use the shared one."""

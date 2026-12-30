@@ -81,8 +81,9 @@ if __name__ == "__main__":
         dump(out, "C4_study")
     if what == "tune":                        # same start (C3's gains), budget and development missions (seeds 0 to 23) for every variant
         import tune as U
-        k, n = sys.argv[2], int(sys.argv[3]); rng = np.random.default_rng(11); g = gains("C3"); seeds = range(24); best = first = U.total(k, g, seeds); sig = 0.2
-        for i in range(n):
+        k, n = sys.argv[2], int(sys.argv[3]); f = HERE / f"gains/{k}.json"; old = json.load(open(f)) if f.exists() else None; i0 = old["evaluations"] if old else 0      # a stopped run carries on from its saved settings
+        rng = np.random.default_rng(11 + i0); g = np.array(old["gains"]) if old else gains("C3"); seeds = range(24); best = U.total(k, g, seeds); first = old["start_cost"] if old else best; sig = 0.12 if old else 0.2
+        for i in range(i0, n):
             q = g * np.exp(sig * rng.standard_normal(len(g)) * (rng.random(len(g)) < 0.3)); q[12] = min(q[12], 2.0); q[19] = min(q[19], 2.0); c = U.total(k, q, seeds)
             if c < best: best, g = c, q; sig = min(sig * 1.25, 0.4)
             else: sig = max(sig * 0.985, 0.06)
@@ -91,7 +92,7 @@ if __name__ == "__main__":
     if what == "compare":                     # tuned gains, missions not used for tuning
         out = {}
         with ProcessPoolExecutor(15) as ex:
-            js = {k: run(k, range(3000, 3200), gains(k), ex) for k in sys.argv[2:]}
+            js = {k: run(k, range(int(sys.argv[-1]), int(sys.argv[-1]) + 200), gains(k), ex) for k in sys.argv[2:-1]}
             for k, f in js.items(): out[k] = dict(facts(k), **gather(f)[0]); print(k, {q: out[k][q] for q in ("reserve", "height_dev", "vane_over_s", "min_tw", "down", "full", "down_windy", "full_windy", "windy", "med_hover_radius", "med_reserve", "fails")}, flush=True)
-        dump(out, "C4_compare")
+        dump(out, "C4_compare" + ("" if sys.argv[-1] == "3000" else "_" + sys.argv[-1]))
     print(round(time.time() - t0), "s")
