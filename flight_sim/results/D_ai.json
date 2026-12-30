@@ -1,0 +1,108 @@
+{
+ "entry": "D",
+ "pid_validation_cost": 7.308653705046977,
+ "ai_validation_cost": 6.568738078790265,
+ "weights": 156,
+ "limit": "20% of vane travel",
+ "completed": {
+  "pid": 184,
+  "ai": 182,
+  "only_pid": 8,
+  "only_ai": 6,
+  "mcnemar_p": 0.7905
+ },
+ "safe": {
+  "pid": 93,
+  "ai": 119,
+  "only_pid": 7,
+  "only_ai": 33,
+  "mcnemar_p": 0.0
+ },
+ "full": {
+  "pid": 9,
+  "ai": 20,
+  "only_pid": 0,
+  "only_ai": 11,
+  "mcnemar_p": 0.001
+ },
+ "hover_radius_m": {
+  "pairs": 176,
+  "pid_median": 1.477,
+  "ai_median": 1.494,
+  "median_change": 0.0014,
+  "ci95": [
+   -0.0007,
+   0.0029
+  ]
+ },
+ "hover_height_m": {
+  "pairs": 176,
+  "pid_median": 0.576,
+  "ai_median": 0.21,
+  "median_change": -0.0043,
+  "ci95": [
+   -0.0076,
+   -0.0017
+  ]
+ },
+ "height_dev_m": {
+  "pairs": 176,
+  "pid_median": 29.828,
+  "ai_median": 22.491,
+  "median_change": -6.996,
+  "ci95": [
+   -7.4862,
+   -6.4051
+  ]
+ },
+ "energy_Wh": {
+  "pairs": 176,
+  "pid_median": 188.632,
+  "ai_median": 184.243,
+  "median_change": -2.8741,
+  "ci95": [
+   -4.0232,
+   -2.0945
+  ]
+ },
+ "touch_side_m_s": {
+  "pairs": 176,
+  "pid_median": 0.014,
+  "ai_median": 0.015,
+  "median_change": -0.0001,
+  "ci95": [
+   -0.0011,
+   0.0004
+  ]
+ },
+ "fixed_pid": {
+  "F4": true,
+  "worst_radius_m": 0.855,
+  "step": {
+   "overshoot_pct": 6.3,
+   "settle_s": 0.55,
+   "damping_from_overshoot": 0.66,
+   "passed_overshoot": true,
+   "passed_settle": true,
+   "passed_damping": true
+  },
+  "stress_not_safe": [
+   "CG 10 mm forward"
+  ]
+ },
+ "fixed_ai": {
+  "F4": true,
+  "worst_radius_m": 0.859,
+  "step": {
+   "overshoot_pct": 5.3,
+   "settle_s": 0.5,
+   "damping_from_overshoot": 0.68,
+   "passed_overshoot": true,
+   "passed_settle": true,
+   "passed_damping": true
+  },
+  "stress_not_safe": [
+   "CG 10 mm forward"
+  ]
+ }
+}

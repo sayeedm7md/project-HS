@@ -1,0 +1,8 @@
+entry,name,by,gates_passed,gates_failed,thrust,energy,control,evidence,packing,total,eligible,thrust_to_weight,reserve,completed_rate,safe_rate,full_rate
+D,"Twin fans side by side, 266 Wh pack",Claude,9,none,25,4.3,0,9,7,45.3,True,1.769,0.268,0.92,0.465,0.045
+C,"Light build, 222 Wh pack",Claude,9,none,5.4,7.1,0,9,10,31.5,True,1.358,0.313,0.885,0.82,0.315
+G1,"Baseline, assumed 306 Wh pack",ChatGPT,9,none,0.4,10.9,6.2,4,8,29.5,True,1.258,0.375,0.775,0.675,0.625
+B,"Baseline, 266 Wh pack",Claude,9,none,1.1,8.4,0,9,10,28.5,True,1.273,0.334,0.805,0.77,0.36
+A,"Baseline, 222 Wh pack",Claude and ChatGPT,9,none,1.4,2.5,0,9,10,22.9,True,1.279,0.24,0.81,0.725,0.08
+G2,"Baseline, assumed 300 Wh pack",ChatGPT,7,F1 F6,0,3.2,0,4,8,15.2,False,1.138,0.252,0.195,0.11,0.035
+E,"Large ducted propeller, 222 Wh pack",Claude,3,F1 F2 F3 F4 F6 F8,0.0,0.0,0,10,5,15.0,False,1.526,0.855,0.0,0.0,0.0
