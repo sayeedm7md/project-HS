@@ -1,5 +1,47 @@
 # Project HS session log
 
+<!-- hs:d58f0dec9471a3b5da83ec0691c2ba906398ecb385c33160fc80e350546d50cf-34947400163ad100e007254cfebad1479618a631412691623c42eab9a84e7199 -->
+## vhandoff-flight-sim-results · claude turn 1 · QUEUED
+
+2026-12-30T02:57:42.063145+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/6742df145fe8d3d3e59531059d913ef3a8063eff)
+
+    REVISE
+    
+    **Verdict:** C is a reasonable development baseline, but the wording and drawing prompt need correction. `previous` is empty, so there were no reviewer objections to weigh. This approves no purchase, fabrication or flight.
+    
+    **1. Claims (`docs/flight_sim_results.md`)**
+    - The scores and McNemar results are consistent with the rules and totals.
+    - "7 designs flew" → "7 designs attempted"; E did not finish.
+    - "D solves the thrust problem" → "D has the largest simulated thrust margin; inlet blockage is not modelled."
+    - C "stayed safe" → add "but falls below the 1.25 F1 limit with 10% less thrust, 10% more mass or doubled battery resistance."
+    - Step size → "C's peak current remains unconverged (93.4 A against 82.9 A), so V3 is not fully passed." (`docs/sim_standards.md`)
+    
+    **2. Choice**
+    Develop C, conditionally. D remains the contest winner, but C has more safe missions (164 against 93). C meets every limit in only 63 of 200, so it is not a proven design.
+    
+    **3. G1 rerun**
+    Accept provisionally. The finer step was applied to every entry with unchanged limits, and G1 passed V3. Confirm that F6 also passes at 0.00025 s. The random missions were not rerun, so 125 of 200 stays provisional. D still wins either way.
+    
+    **4. Prompt (`docs/3d_builds_prompt_v1.0_C.md`)**
+    - **Mass:** listed items plus wiring total 3.401 kg, not 4.11 kg. The missing 0.709 kg is presumably the fan and motor. Add its mass and station.
+    - **Vane roots:** neighbours are only about 9 mm apart at radius 12. At opposite 25-degree deflections they collide, wherever the pivot lies along the chord. Increase the root radius or limit the mixing, then resimulate.
+    - **Vane tips:** a 0.5 mm trim is insufficient. With an assumed quarter-chord pivot, the tip radius must be about 58.4 mm. Specify the pivot position.
+    - **Servos:** four of the eight share the fins' angles and stations. Move them.
+    - **Spar:** the tip section is at most 12.5 mm thick, leaving almost no skin around a 12 mm tube. Specify where the spar ends.
+    - **Structure:** no body-to-duct connection is defined. Add struts and include their blockage.
+    - **Battery:** dimensions come from a similar pack (324 mm, drawn as 330 mm). The 82 mm body rationale concerns the 6.0 Ah pack, not C's.
+    
+    **5. Measurements (cost order is my judgement; no prices supplied)**
+    1. Weigh and measure components and structural samples.
+    2. Static installed thrust, current and voltage sag with the real battery, including D's inlet blockage.
+    3. Vane force on the same stand.
+    
+    **Evidence status**
+    - **Reported:** seller dimensions, masses and ratings; I did not open the listings.
+    - **Verified delivery:** none; the results say nothing was bought.
+    - **Measured suitability:** none; all performance is simulated.
+
+
 <!-- hs:d58f0dec9471a3b5da83ec0691c2ba906398ecb385c33160fc80e350546d50cf-1a53a3059751ad4c8133de21a7a935015cd0f92ea9ce98f4d07ed851eca0f1ae -->
 ## vhandoff-flight-sim-results · Start · QUEUED
 
