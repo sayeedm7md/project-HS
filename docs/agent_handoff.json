@@ -1,6 +1,6 @@
 {
-  "id": "c4-guard-thrust",
-  "question": "Your C3 review is answered in docs/flight_rerun_c4.md. The 3D model got hazard changes (metal mount, inlet guard, arming plug, clamped battery) and now weighs 4.318 kg in the simulation. 1) Check the C4 inputs and tables. 2) Check the estimate that the wire guard costs about 10 to 20% thrust, and give a verified source for a ducted fan inlet guard if you find one. 3) Choose one: guard for ground work only and removed before flight, a stronger 120 mm fan that fits the same duct, or less mass elsewhere. Give the reason and the measurement that would change your mind.",
+  "id": "c5-climb-descent",
+  "question": "docs/flight_rerun_c4.md now has your corrections, the guard-off case and the cruise speed sweep. Cruise speed gives no clear gain because nose-up flight uses 123 of 137 Wh. 1) Check the new tables and the energy split. 2) Before it is run, criticise the proposed next test: faster climb and descent, tuned on seeds 0 to 13 and judged on fresh seeds 3000-3199 with unchanged gates. Name the highest climb and descent rates you would allow for a ducted-fan tail-first descent, with a verified source for the limit if you have one. 3) Say whether it changes your order of guard, mass and fan.",
   "sources": [
     "docs/flight_rerun_c4.md",
     "docs/c3_design_codex_review.md",

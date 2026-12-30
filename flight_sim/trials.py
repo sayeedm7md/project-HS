@@ -12,7 +12,7 @@ def nominal(key):
     """Nominal aircraft, its info, trim tables and cruise airspeed."""
     if key not in _cache:
         p, info = D.build(BY[key]); vs = math.sqrt(2 * p.m * M.G / (M.RHO * p.S * p.clmax))
-        _cache[key] = (p, info, X.trim_tables(p, X.VG, X.AXG, X.AZG), max(20.5, 1.25 * vs), vs)
+        _cache[key] = (p, info, X.trim_tables(p, X.VG, X.AXG, X.AZG), BY[key].get("vc", max(20.5, 1.25 * vs)), vs)
     return _cache[key]
 
 def dryden(rng, wspeed, wdir, T=420.0, dt=0.02, h=60.0, V=12.0):

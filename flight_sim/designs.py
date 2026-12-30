@@ -68,6 +68,9 @@ EXTRA += [dict(entry(f"C4L{q:02d}", f"C3 with hazard changes, guard loses {q}% t
                vane=dict(avane=0.001529, rv=0.0367), add=HAZARD, xb_min=0.281, mult=dict(inst=1 - q / 100, r=0.038 / 0.035)) for q in GUARD_LOSS]
 # the same aircraft with the controller tuned again for the new mass (tune.py, tune_hover.py, development seeds 0 to 13 only)
 EXTRA += [dict(e, key=e["key"] + "T", name=e["name"] + ", tuned again", note="controller tuned again from C's settings") for e in EXTRA if e["key"].startswith("C4L")]
+# guard taken off before flight, at 4 cruise speeds (m/s x 10 in the key), each tuned on its own with the same budget and development seeds
+EXTRA += [dict(entry(f"C5V{v}", f"C3 with hazard changes, no guard in flight, cruise {v / 10} m/s", "Claude", companion=0.0, scale=0.88, note="controller tuned from C's settings"),
+               vane=dict(avane=0.001529, rv=0.0367), add={k: x for k, x in HAZARD.items() if "guard" not in k}, xb_min=0.281, mult=dict(r=0.038 / 0.035), vc=v / 10) for v in (195, 205, 215, 225)]
 
 def items(e):
     f, b, k, n = FAN[e["fan"]], BATT[e["batt"]], e["scale"], e["n"]
