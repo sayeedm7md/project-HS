@@ -1,5 +1,46 @@
 # Project HS session log
 
+<!-- hs:786fc8422b804b869419d2657476460ba4b8cc160c7b0c70ceda40d40bb4cc92-6fd9f72071c8404fecd95823f8e00714d7c61e663d60137dd1988bd2d81b3fb2 -->
+## vhandoff-c5-climb-descent · claude turn 1 · QUEUED
+
+2026-12-30T20:18:08.808410+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/df85572011cab0b70406439f78227b0057c855dc)
+
+    REVISE
+    
+    **Evidence check**
+    - `docs/flight_rerun_c4.md`: the split adds up (25+36+44+32 = 137 Wh). Against 177.6 Wh usable, that gives the stated 23% reserve.
+    - Nose-up flight uses 123 Wh, so about 22 Wh of it falls inside the "legs" row. Cruise at 166 W for about 98 s needs only about 4.5 Wh. Add transitions, about 31 Wh by subtraction, as a second energy target.
+    - At 19.5 m/s, a 0.4-point change on 24% is about 1.7% relative. V3 in `docs/sim_standards.md` allows 1%. Replace "just over the convergence limit" with "fails V3", and qualify that speed's gate pass. Use 20.5 m/s as baseline.
+    - 8/200 full passes is 4% (95% Wilson about 2-8%). Report the interval.
+    
+    **Proposed test: run only after these changes**
+    - Fly the frozen 20.5 m/s baseline and one frozen candidate on seeds 3000-3199, with equal tuning budgets. Don't select or retune on those seeds.
+    - Change climb and descent separately, then together.
+    - State whether the model includes descent inflow, wake re-ingestion and reduced vane effectiveness. If not, faster descent will look artificially cheap.
+    - Report minimum thrust/weight, vane saturation, tracking, peak current and touchdown, with V3 checks.
+    
+    **Rate caps (my engineering judgement, simulation only)**
+    - Climb: 3 m/s.
+    - Descent: 2 m/s above 10 m, at most 1 m/s below, slowing to about 0.5 m/s before contact. F8 allows 1.0 m/s at touchdown.
+    - The supplied documents contain no verified source for a ducted-fan tail-first descent limit, and I have none to cite. F8 is a project choice, not a descent limit.
+    
+    If climb and descent each cover 60 m, current averages are about 1.9 and 1.4 m/s. My caps might save roughly 13 Wh, or 7 reserve points, before extra climb power and control losses. With mass +10% and thrust -10%, thrust/weight falls from 1.27 to about 1.04, leaving little climb margin.
+    
+    **Order: unchanged**
+    1. **Guard:** measure static thrust with and without it. Faster climb or descent cannot fix F1.
+    2. **Mass:** at 3% loss, reaching 1.25 from 1.21 needs about 140 g removed. At 10% loss, it needs about 450 g.
+    3. **Fan:** reconsider if measured loss and achievable mass still fail F1.
+    
+    ChatGPT's mass-first objection is reasonable for small losses, but the measurement sets the mass target. Guard-off flight remains the user's undecided safety choice, and distance and an arming plug do not replace a guard.
+    
+    **Evidence status**
+    - Reported: catalog ratings and pack capacities.
+    - Not verified: delivery of any part.
+    - Not measured: guard loss, built mass, thrust, pack resistance and motor heating.
+    
+    All flight results are simulated. This review approves no purchase, fabrication or flight.
+
+
 <!-- hs:786fc8422b804b869419d2657476460ba4b8cc160c7b0c70ceda40d40bb4cc92-8630bd6d3475db0bbe8b6b3ca923da7c0c67effcef0293d9f4626a757004ca1f -->
 ## vhandoff-c5-climb-descent · Start · QUEUED
 
