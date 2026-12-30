@@ -1,0 +1,28 @@
+case,title,variable,nasa_sims,nasa_spread,jsbsim_difference,floor,passed
+1,"Dropped sphere, no drag",altitudeMsl_ft,6,0.00162,2.373e-06,1.0,True
+1,"Dropped sphere, no drag",longitude_deg,6,7.477e-08,2.852e-12,1e-07,True
+1,"Dropped sphere, no drag",trueAirspeed_nmi_h,4,0.006862,5.138e-05,0.05,True
+2,"Tumbling brick, no damping",altitudeMsl_ft,5,0.001621,2.995e-06,1.0,True
+2,"Tumbling brick, no damping",longitude_deg,5,7.477e-08,1.855e-12,1e-07,True
+2,"Tumbling brick, no damping",bodyAngularRateWrtEi_deg_s_Roll,5,0.003014,3.151e-05,0.01,True
+2,"Tumbling brick, no damping",bodyAngularRateWrtEi_deg_s_Pitch,5,0.004731,4.393e-05,0.01,True
+2,"Tumbling brick, no damping",bodyAngularRateWrtEi_deg_s_Yaw,5,0.001151,1.175e-05,0.01,True
+2,"Tumbling brick, no damping",eulerAngle_deg_Yaw,5,1.31,0.002205,0.1,True
+2,"Tumbling brick, no damping",eulerAngle_deg_Pitch,5,3.414,0.005009,0.1,True
+2,"Tumbling brick, no damping",eulerAngle_deg_Roll,5,3.719,0.01048,0.1,True
+2,"Tumbling brick, no damping",trueAirspeed_nmi_h,4,0.006909,2.548e-05,0.05,True
+3,"Tumbling brick, damped",altitudeMsl_ft,5,0.0007276,2.995e-06,1.0,True
+3,"Tumbling brick, damped",longitude_deg,5,7.477e-08,1.891e-12,1e-07,True
+3,"Tumbling brick, damped",bodyAngularRateWrtEi_deg_s_Roll,5,0.03074,0.003305,0.01,True
+3,"Tumbling brick, damped",bodyAngularRateWrtEi_deg_s_Pitch,5,0.07251,0.00379,0.01,True
+3,"Tumbling brick, damped",bodyAngularRateWrtEi_deg_s_Yaw,5,0.01605,0.001326,0.01,True
+3,"Tumbling brick, damped",eulerAngle_deg_Yaw,5,0.3402,0.05188,0.1,True
+3,"Tumbling brick, damped",eulerAngle_deg_Pitch,5,0.5705,0.08068,0.1,True
+3,"Tumbling brick, damped",eulerAngle_deg_Roll,5,0.4929,0.04763,0.1,True
+3,"Tumbling brick, damped",trueAirspeed_nmi_h,4,0.0069,1.522e-05,0.05,True
+6,"Dropped sphere, drag",altitudeMsl_ft,6,0.6227,0.002633,1.0,True
+6,"Dropped sphere, drag",longitude_deg,6,7.353e-08,7.478e-10,1e-07,True
+6,"Dropped sphere, drag",trueAirspeed_nmi_h,4,0.01656,0.008226,0.05,True
+7,"Dropped sphere, drag, steady wind",altitudeMsl_ft,6,0.623,0.002636,1.0,True
+7,"Dropped sphere, drag, steady wind",longitude_deg,6,6.73e-08,3.047e-10,1e-07,True
+7,"Dropped sphere, drag, steady wind",trueAirspeed_nmi_h,4,0.01658,0.008228,0.05,True
