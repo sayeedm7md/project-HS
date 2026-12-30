@@ -9,7 +9,7 @@ import designs as D, model as M
 ROOT = HERE.parents[1]; sys.path.insert(0, str(ROOT / "lr1")); import lr1_transition as TR
 
 p, _ = D.build(D.ENTRIES[0])
-p = p._replace(m=TR.M, xcg=TR.X_CG, xwac=TR.X_WING_AC, S=TR.S, mac=TR.MAC, clat=0.0, cyt=0.0, munk=0.0, cda=0.0, hgyro=0.0, qres=0.0,
+p = p._replace(dfus=0.075, m=TR.M, xcg=TR.X_CG, xwac=TR.X_WING_AC, S=TR.S, mac=TR.MAC, clat=0.0, cyt=0.0, munk=0.0, cda=0.0, hgyro=0.0, qres=0.0,
                cr=TR.S / 1.6, taper=1.0, ductproj=TR.DUCT_PROJ, ae=TR.AE)
 rows = []
 for r in json.load(open(ROOT / "lr1a1/out/trim_points.json")):

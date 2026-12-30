@@ -18,7 +18,7 @@ FIELDS = ("m ixx iyy izz xcg S AR mac cr taper span xwac iw clmax cd0w "
           "dfus lfus xfus munk cda clat xtail cyt xct "
           "ae nfan xin ductproj xvane avane clv rvane "
           "t0 v0 i0 vexp vzero inst eta_s eta_c tau_fan tau_vane rate_vane hgyro qres "
-          "cap r ncell aux").split()
+          "cap r ncell aux ail").split()
 P = namedtuple("P", FIELDS)
 # state vector: 0-2 NED position, 3-6 quaternion body->world (w,x,y,z), 7-9 body velocity, 10-12 body rates,
 #               13 thrust N, 14-16 vane use y,z,roll (-1..1), 17 Ah drawn, 18 Wh delivered, 19 Wh lost in pack resistance
@@ -47,8 +47,9 @@ def jet_speed(p, T, u):
     return 0.5 * (ua + math.sqrt(ua * ua + 4 * max(T, 0.0) / (RHO * p.ae)))
 
 @njit(cache=True)
-def aero(p, va, om, T):
-    """Force and moment about the CG from the air, without vanes and without thrust itself. va = air-relative body velocity."""
+def aero(p, va, om, T, da=0.0):
+    """Force and moment about the CG from the air, without vanes and without thrust itself.
+    va = air-relative body velocity, da = aileron use -1..1 (positive rolls right)."""
     F = np.zeros(3); M = np.zeros(3)
     dy = p.span / NSTRIP
     for i in range(NSTRIP):
@@ -59,6 +60,8 @@ def aero(p, va, om, T):
         if V2 < 1e-9: continue
         V = math.sqrt(V2)
         cl, cd, sh = wing_coeff(math.atan2(w, u) + p.iw, p.AR, p.clmax, p.cd0w, p.mac)
+        if abs(y) > 0.4 * p.span / 2 and u > 0:        # outboard ailerons; mostly lost once the wing stalls
+            dcl = -p.ail * da * (1.0 if y > 0 else -1.0) * (1 - 0.8 * sh / (0.20 * p.mac)); cl += dcl; cd += abs(dcl) * 0.05
         q = 0.5 * RHO * V2 * c * dy
         fx = q * (cl * w - cd * u) / V; fz = q * (-cl * u - cd * w) / V
         F[0] += fx; F[2] += fz
@@ -96,7 +99,7 @@ def vane_cap(p, T, u):
 
 @njit(cache=True)
 def total(p, va, om, T, uy, uz, ur):
-    F, M = aero(p, va, om, T)
+    F, M = aero(p, va, om, T, ur)
     cap = vane_cap(p, T, va[0]); L = p.xvane - p.xcg
     F[0] += T
     F[1] += cap * uy; F[2] += cap * uz
@@ -106,6 +109,15 @@ def total(p, va, om, T, uy, uz, ur):
     H = p.hgyro * fr                      # rotor angular momentum along +x, scales with rotor speed
     M[1] -= om[2] * H; M[2] += om[1] * H  # -(omega x H)
     return F, M
+
+@njit(cache=True)
+def roll_cap(p, T, va):
+    """Rolling moment at full roll command: vanes in the jet plus ailerons on the unstalled wing, N m."""
+    q = 0.5 * RHO * max(va[0], 0.0) ** 2
+    a = abs(math.atan2(va[2], max(va[0], 0.1)) + p.iw); k = min(max((a - 0.2) / 0.17, 0.0), 1.0)
+    # integral of chord x arm over both ailerons (40% to 100% of the half span)
+    h = p.span / 2; A = 2 * p.cr * h * h * ((1 - 0.16) / 2 - (1 - p.taper) * (1 - 0.064) / 3)
+    return 2 * vane_cap(p, T, va[0]) * p.rvane + q * p.ail * A * (1 - 0.8 * k)
 
 @njit(cache=True)
 def voc(p, ah):
