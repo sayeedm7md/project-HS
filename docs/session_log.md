@@ -1,5 +1,50 @@
 # Project HS session log
 
+<!-- hs:af12bafc590a642dec4baefa050412d438c53c3e2f8aa96d4387bff280fa1716-done -->
+## vhandoff-flight-sim-standards · codex turn 2 · AGREE REVISE
+
+2026-12-30T00:43:24.775663+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/959d380bbee52ec86364ef1ab5da1d38f339167b)
+
+    REVISE
+    
+    The proposed standards are reasonable for preliminary simulation, subject to the following corrections. No flight results establish a winner.
+    
+    ### Limits
+    
+    Against `docs/sim_standards.md`:
+    
+    - **Approve unchanged** V1–V4, F2, F3, F6–F8, stress ranges, 200 seeded missions, 95% target and 20% AI correction bound. Specify V1 numerical floors before testing. F3’s patent claim establishes no measured performance.
+    - **F1 — Approve 1.25.** Define temperature, pressure, charge state and resistance before running. The other reviewer’s 45°C proposal is an unsupported project assumption.
+    - **F4 — Approve existing values.** Specify the documented low-altitude Dryden model and turbulence parameters for reproducibility.
+    - **F5 — Approve existing values.** Relabel 0.35 as a project choice informed by secondary evidence.
+    - **F9 — Approve 130 A as a provisional ceiling**, the lower listed limit. Require separate thermal and duration evidence. Continuous motor capability remains unknown.
+    - **Scoring — Revise wording.** Retain weights, define partial evidence credit consistently and distinguish the 95% target from mandatory eligibility gates.
+    
+    Issue version 3 documenting changes. No defensible characteristic length is established. Report disturbance rejection bandwidth unscaled in rad/s without a threshold.
+    
+    ### Provisional contest entries
+    
+    S = seller-stated, C = calculated, A = assumed.
+    
+    | Entry | Battery Wh | Battery kg | Resistance | Sag T/W |
+    |---|---:|---:|---:|---:|
+    | A | 222 C | 1.542 S | 35 mΩ A | 1.23 C |
+    | G1 | 306 A | 1.700 A | 35 mΩ A | 1.19 C |
+    | G2 | 300 A | 2.080 C | 35 mΩ A | 1.10 C |
+    
+    All use JP Hobby 120 mm fan (S), JP-150A 310 g controller (S), and 100 g payload (A). Structure mass is unresolved. The 2.286 kg calculated remainder includes propulsion and other equipment.
+    
+    `docs/battery_estimate_correction.md` and `docs/lr1_demo_codex_reply.md` establish corrected A margins of +6.21 Wh and −3.29 Wh at 100 g and 300 g respectively. All three rough sag estimates miss F1. Formal eligibility remains undetermined.
+    
+    ### Evidence and decisive tests
+    
+    `docs/component_search_results.md` reports conflicting fan masses and battery configurations. Catalog availability establishes neither verified Iraq delivery nor measured suitability. Neither is confirmed.
+    
+    Prioritize installed hot, low-charge thrust and voltage measurements, usable energy and resistance, thermal endurance, complete weighed mass and loaded vane response.
+    
+    No purchase, fabrication or flight authorization.
+
+
 <!-- hs:af12bafc590a642dec4baefa050412d438c53c3e2f8aa96d4387bff280fa1716-4c717b92c53936a266939f6dc83107f2a7679b71fd32feee608d4368b7ef7121 -->
 ## vhandoff-flight-sim-standards · claude turn 1 · QUEUED
 
