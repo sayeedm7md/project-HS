@@ -54,3 +54,17 @@ Pages opened again by Claude unless marked. All state "in stock"; quantities are
 Servo mass: IT Center gives about 13.4 g for the MG90S, Ardunic 9 g (DeepSeek). The model assumes 15 g for each vane servo, so weigh one.
 
 No in-stock ArduPilot or PX4 board, RC transmitter with receiver, or SiK telemetry radio was found.
+
+## Structure materials, 30 December 2026
+
+Found by MiMo or Claude; pages opened by Claude unless marked.
+
+| Item | Price | Source |
+|---|---|---|
+| 3D printing service, quote on WhatsApp, delivers across Iraq, largest part size not stated | quote | [Filament.IQ](https://filamentiq.co/ar/3d-printing-service) |
+| ASA-CF filament | 35,000 | [Best3DShop](https://best3dshop.com/category?category_id=16) |
+| ASA filament | 32,000 | [Filament.IQ](https://filamentiq.co/filament); 22,000 at Best3DShop but marked sold out |
+| Scale, 3 kg by 0.1 g | 8,750, in stock | [UrukTech](https://www.uruktech.com/product/3kg-digital/) |
+| Glass-epoxy sheet (3240), 1 mm, 30 x 20 cm | 5,000 | [SinaaStore search](https://sinaastore.com/en/search?q=epoxy); stock not checked |
+
+Not found online: carbon tubes or rods, carbon or glass cloth, laminating epoxy, model foam, LW-PLA, brass inserts, M2-M4 screw sets. Laser cutting shops in Baghdad appear only as unopened social media pages (MiMo).
