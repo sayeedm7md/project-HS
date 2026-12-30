@@ -1,5 +1,46 @@
 # Project HS session log
 
+<!-- hs:db76e2962c8839de0ff87cc2881dbef408d2a5b58ab3465ed9ee04b9124df4c6-done -->
+## vhandoff-c4-guard-thrust · codex turn 2 · AGREE REVISE
+
+2026-12-30T19:52:28.896437+00:00 · [Source snapshot](https://github.com/sayeedm7md/project-HS/tree/82fc79b58d65dbd12e22b6bd74549e18c795a069)
+
+    REVISE
+    
+    **Recommendation:** Prioritize reducing mass elsewhere while retaining the inlet guard as a simulation candidate. Removing the guard sacrifices protection without establishing mission reliability. No stronger, compatible 120 mm fan is substantiated by the supplied evidence.
+    
+    ### C4 inputs and results
+    
+    `docs/flight_rerun_c4.md` reports a 207 g mass increase, a 1.4 mm aft balance shift, a static-margin reduction from 8.0% to 7.2%, and assumed resistance increasing from 35 to 38 mΩ. The underlying calculations and simulation outputs are unavailable for independent verification.
+    
+    - Only retuned C4 at zero modeled loss passes all nine gates. Its 1.26 thrust ratio implies approximately 0.8% nominal headroom at unchanged operating conditions.
+    - At 3% loss, F1 fails with both controllers. F2 fails only after retuning. Correct the summary accordingly.
+    - The retuned zero-loss random full-pass rate is 6/200, or 3% (95% Wilson interval approximately 1.4–6.4%). Random criteria differ from the nine gates, as `docs/sim_standards.md` specifies.
+    - Recheck the unexplained F3 result at 15% loss. Report numerical convergence differences for retuned cases.
+    
+    ### Guard-loss evidence
+    
+    The quoted formula yields K≈0.323–0.388. Assuming constant air power and equal guard-face and exit velocities, the simplified loss expression \(1-(1+K)^{-2/3}\) gives approximately 17–20%.
+    
+    The other reviewer correctly identifies the missing velocity assumption. However, neither that calculation nor the turbine anecdote establishes actual installed thrust loss. Retain 10–20% as an illustrative sensitivity range only. No verified ducted-fan inlet-guard source is supplied.
+    
+    ### Precise changes and decision criterion
+    
+    Replace “cannot fly this mission” with “fails the simulated project gates at tested losses of 3% or greater.”
+    
+    Keep guard removal provisional. Its 36 g saving has no complete reported mission assessment. Preserve the cruise-speed sweep and autopilot cross-check requested in `docs/c3_design_codex_review.md`.
+    
+    Reconsider mass reduction if paired measurements establish guarded thrust of at least 52.94 N at 4.318 kg under F1 conditions, with independently demonstrated F2 compliance and satisfactory repeatability.
+    
+    ### Evidence status
+    
+    - **Reported catalog evidence:** Listed battery energy and electrical limits in `docs/sim_standards.md`.
+    - **Verified delivery:** None documented.
+    - **Measured suitability:** None established. C4 remains simulated.
+    
+    No purchase, fabrication, or flight is approved.
+
+
 <!-- hs:db76e2962c8839de0ff87cc2881dbef408d2a5b58ab3465ed9ee04b9124df4c6-2b768dfdc1428b4ae71610c70d98b172de6c838c6216d080031c48452d28afdb -->
 ## vhandoff-c4-guard-thrust · claude turn 1 · QUEUED
 
