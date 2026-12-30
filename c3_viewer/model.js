@@ -71,8 +71,8 @@ export function buildModel() {
   part('nose', 'Nose cap', {group: 'shell', size: '82 dia x 120', src: 'design', text: 'Pulls off for the flight electronics. Smooth and closed: this aircraft carries no camera.'}, [230, 0, 0], true);
   add(shell(.2, 119.7, bodyR, 2, 0, 2 * Math.PI, 48), M.shell); add([0, 1, 2, 3, 4, 5].map(k => screw(114, k * Math.PI / 3 + .5, bodyR(114))), M.steel);
 
-  part('fc', 'Flight controller, GNSS and radio', {mass: 150, st: 80, size: '65 x 32 x 22', src: 'assumed', text: 'Sits in the nose, far from the motor wires, with a clear view of the sky in hover.'}, [95, 0, 0]);
-  add([box(80, 0, 9.4, 65, 32, 3)], M.carbon); add(box(84, 0, 1, 46, 30, 13), M.green); add(tube([-62, 0, -5], [-62, 0, -11], 9, 9, 32), M.shell); add([-8, 0, 8].map(y => box(107, y, 2, 8, 6, 5, .6)), M.dark); add([box(92, 0, -7, 22, 20, 4, .8)], M.steel);
+  part('fc', 'Flight controller, GNSS and radio', {mass: 150, st: 80 - (G.fwd ?? 0), size: '65 x 32 x 22', src: 'assumed', text: 'Sits in the nose, far from the motor wires, with a clear view of the sky in hover.'}, [95, 0, 0]);
+  add([box(80, 0, 9.4, 65, 32, 3)], M.carbon); add(box(84, 0, 1, 46, 30, 13), M.green); add(tube([-62, 0, -5], [-62, 0, -11], 9, 9, 32), M.shell); add([-8, 0, 8].map(y => box(107, y, 2, 8, 6, 5, .6)), M.dark); add([box(92, 0, -7, 22, 20, 4, .8)], M.steel); if (G.fwd) for (const o of cur.children) o.position.x = G.fwd;
 
   part('front', 'Front shell', {group: 'shell', size: '82 dia, station 120 to 500', src: 'design', text: 'Round tube around the battery. The opening in the back is long enough to lift the pack out.'}, [0, 0, 0], true);
   const hh = 48 * D2R; add([shell(120, 126, bodyR, 2, 0, 2 * Math.PI, 2), shell(126, 478, bodyR, 2, Math.PI + hh, 2 * Math.PI - 2 * hh, 6), shell(478, 499.7, bodyR, 2, 0, 2 * Math.PI, 2)], M.shell); add([band(120, 41), band(499.8, 41)], M.line);
@@ -81,7 +81,7 @@ export function buildModel() {
   part('hatch', 'Battery hatch', {group: 'shell', size: '351 long, 96 deg wide', src: 'drawn', text: 'Flush cover with 8 screws, like the access panels in the photos.'}, [0, 0, -215], true);
   add(shell(126.6, 477.4, bodyR, 2, Math.PI - hh + .012, 2 * hh - .024, 6), M.shell); add([133, 245, 358, 471].flatMap(s => [-1, 1].map(k => screw(s, Math.PI + k * (hh - .12), 41))), M.steel);
 
-  part('batt', 'Battery, 12 cells', {mass: 1542, st: G.batt, size: '330 x 52 x 47', src: 'seller', text: `The heaviest part. It slides 3 forward or 20 back to set the balance. ${G.open ? 'It lifts straight out through the hatch.' : 'To take it out, slide it 20 back and lift it through the hatch.'} Size is from a similar listed pack.`}, [0, 0, -125]);
+  part('batt', 'Battery, 12 cells', {mass: 1542, st: G.batt, size: '330 x 52 x 47', src: 'seller', text: `The heaviest part. ${G.fwd ? 'It sits as far forward as it can, to balance the aircraft without tail fins. Slide it 22 back to lift it through the hatch.' : 'It slides 3 forward or 20 back to set the balance.'} ${G.fwd ? '' : G.open ? 'It lifts straight out through the hatch.' : 'To take it out, slide it 20 back and lift it through the hatch.'} Size is from a similar listed pack.`}, [0, 0, -125]);
   add(box(G.batt, 0, 0, 326, 51.6, 46.6, 4), M.blue); add([box(121.5 + dB, 0, 0, 5, 48, 43, 1.5), box(446.5 + dB, 0, 0, 5, 48, 43, 1.5)], M.dark); add(box(300 + dB, 0, -23.2, 130, 34, .6, 0), M.shell);
 
   part('rails', 'Battery rails and strap', {size: '2 rails, 363 long', src: 'drawn', text: 'The pack slides on these and the strap holds it.'}, [0, 0, -48]);
@@ -116,7 +116,7 @@ export function buildModel() {
   add(box(800, 0, 3, 73, 41, 21, 2), M.orange); add([...Array(11)].map((_, i) => box(800, -18.5 + 3.7 * i, -11, 66, 1.3, 7, 0)), M.steel); if (G.open) add([box(803, 0, 14.6, 78, 36, 1.6, .4), box(767, 0, 14.6, 9, 66, 1.6, .4)], M.carbon);
 
   part('wires', 'Power wires', {size: '5 dia pair', src: 'drawn', text: `Run from the battery past the spar and relay to the speed controller, ${G.open ? (G.arms ? 'then beside an arm, ' : 'then ') + 'over the duct lip to a stator and the motor' : 'then to the motor'}. Drawn for the pack in its middle position: the first 40 must be flexible, with spare length for the slide. The mass table counts 120 g for all wiring.`}, [-20, 45, 0]);
-  for (const [z, m] of [[12.5, M.wire], [-14.6, M.wireB]]) add(wire([[-449 - dB, 12, z * .5], [-471 - dB, 13, z * .5], [-492 - dB, 25, z], [-520 - dB, 32, z], [-640, 32, z], [-722, 31, z], [-750, 20, z * .6], [-764, 12, z * .5]], 2.4), m);
+  const wy = G.fwd ? 31.6 : 32; for (const [z, m] of [[12.5, M.wire], [-14.6, M.wireB]]) add(wire([[-449 - dB, 12, z * .5], [-471 - dB, 13, z * .5], [-492 - dB, 25, z], [-520 - dB, wy, z], [-640, wy, z], [-722, 31, z], [-750, 20, z * .6], [-764, 12, z * .5]], 2.4), m);
   for (const k of [-1, 0, 1]) { const q = (52 + 3.1 * k) * D2R, P = (s, r) => [-s, r * Math.cos(q), r * Math.sin(q)];      // C4: along the truss, over the duct lip and in beside a stator, because the front of the hub turns
     add(wire(G.open ? [[-836, k * 9, 3], [-846, 14 + k * 5, 12], P(860, 52), P(868, 67), P(878, 71), P(900, 70.2), P(938, 68.4), P(947, 66), P(949, 60.8)] : [[-836, k * 9, 3], [-858, k * 8, 2], [-888, k * 7, 0]], 1.7), [M.wire, M.wireB, M.blue][k + 1]); }
 
@@ -143,7 +143,7 @@ export function buildModel() {
   const cone = s => s < 955 ? 27.5 - 15.5 * (1 - Math.cos(Math.PI * (s - 943) / 12)) / 2 : 12; add(lathe([[942.4, 0], [942.4, 27.4], ...span(943, 955, 10).map(s => [s, cone(s)]), [986, 12], [992, 9.5], [995, 5], [996, 0]]), M.shell);
   add(FIN_ANGLES.map(a => spin(loft([symSec(14, -943, 11, 3), symSec(60.6, -943, 11, 3)]), a)), M.shell);
 
-  part('duct', 'Duct', {mass: G.tail, st: 940, group: 'tail', size: '120 inside, 136 outside, 130 long', src: 'inside seller, outside assumed', text: 'Rounded lip at the mouth and a thin edge at the exit. The mass covers the duct, ' + (G.foot ? 'stators, vanes and fins.' : 'struts, vanes, fins and legs.')}, [-245, 0, 0], true);
+  part('duct', 'Duct', {mass: G.tail, st: 940, group: 'tail', size: '120 inside, 136 outside, 130 long', src: 'inside seller, outside assumed', text: 'Rounded lip at the mouth and a thin edge at the exit. The mass covers the duct, ' + (G.foot ? 'stators and vanes.' : 'struts, vanes, fins and legs.')}, [-245, 0, 0], true);
   const S1 = span(870, 1000, 60); add([lathe(S1.map(s => [s, ductOut(s)]), 0, 2 * Math.PI, 180), lathe([...S1].reverse().map(s => [s, ductIn(s)]), 0, 2 * Math.PI, 180), lathe([[1000, 62], [1000, 60]])], M.shell);
 
   part('vanes', 'Steering vanes, 8', {group: 'tail', size: 'chord 15 to 36, radius 13 to 58', src: 'design', text: 'Turn up to 25 deg each way in the fan jet to steer the aircraft in hover. The narrow roots stop neighbours from touching.'}, [-470, 0, 0]);
@@ -154,15 +154,17 @@ export function buildModel() {
   VANE_ANGLES.forEach(a => { const h = new THREE.Group(); h.rotation.x = a; vs.add(h); add([box(965, 80.5, 0, 23, 23, 12, 1), tube([-965, 66, 0], [-965, 70, 0], 3)], M.dark, h); movers.push({o: h, base: V3(0, 0, 0), ex: V3(0, 45 * Math.cos(a), 45 * Math.sin(a))});
     const k = new THREE.Group(); k.rotation.x = a; cv.add(k); add(loft([[62, 1], [84, .96], [92, .86], [95.5, .6], [96.5, .25]].map(([r, q]) => { const c = 66 * q; return symSec(r, -968 + .36 * c, c, 21 * q, 14); })), M.shell, k); movers.push({o: k, base: V3(0, 0, 0), ex: V3(0, 100 * Math.cos(a), 100 * Math.sin(a))}); });
 
-  const fi = part('fins', 'Tail fins, 4', {group: 'tail', size: 'reach 158 from the centre', src: 'assumed', text: 'Keep the nose straight in cruise and carry the legs.'}, [-245, 0, 0]);
+  const fi = G.foot ? null : part('fins', 'Tail fins, 4', {group: 'tail', size: 'reach 158 from the centre', src: 'assumed', text: 'Keep the nose straight in cruise and carry the legs.'}, [-245, 0, 0]);
   const lg = part('legs', 'Landing legs, 4', {group: 'tail', size: 'end 60 below the duct', src: 'assumed', text: 'Slim legs on the fin tips with rubber feet. The wide braced legs in the photos were rejected because they cost too much energy.'}, [-245, 0, 0]);
-  if (G.foot) Object.assign(lg.userData, {mass: G.legs, st: 1000, group: 'legs', size: `feet on a ${2 * G.foot} circle, 60 below the duct`, src: 'sized in c5_study.py', text: 'Glass fibre rods, 8 thick at the top and 5 at the foot, leaning out 38 deg. They bend about 27 in a hard landing on 1 leg. The wide stance makes the aircraft harder to tip over.'});
-  for (const a of FIN_ANGLES) { const h = new THREE.Group(), l = new THREE.Group(); h.rotation.x = l.rotation.x = a; fi.add(h); lg.add(l); add(loft([symSec(62.6, -895, 100, 5), symSec(154, -925, 70, 4), symSec(158, -927, 67, 2.6)]), M.shell, h);
-    if (G.foot) { const top = V3(-950, 156, 0), end = V3(-1056, G.foot, 0), u = end.clone().sub(top).normalize(); add(tube(top.toArray(), end.toArray(), 4, 2.5, 24), M.carbon, l);
-      const pod = new THREE.SphereGeometry(1, 32, 20); pod.scale(26, 6.5, 6); pod.translate(-944, 155, 0); add([clean(pod), tube(top.toArray(), top.clone().addScaledVector(u, 20).toArray(), 6, 4.9, 24)], M.shell, l);
+  if (G.foot) Object.assign(lg.userData, {mass: G.legs, st: 1000, group: 'legs', size: `feet on a ${2 * G.foot} circle, 60 below the duct`, src: 'sized in c5_study.py', text: 'Glass fibre rods in teardrop sleeves, 10 thick at the top and 5.5 at the foot, leaning out 50 deg. They are fixed to the duct where the arms end. In a hard landing on 1 leg the foot rises about 50, which leaves about 6 under the duct.'});
+  for (const a of FIN_ANGLES) { const h = new THREE.Group(), l = new THREE.Group(); h.rotation.x = l.rotation.x = a; lg.add(l); if (fi) { fi.add(h); add(loft([symSec(62.6, -895, 100, 5), symSec(154, -925, 70, 4), symSec(158, -927, 67, 2.6)]), M.shell, h); }
+    if (G.foot) { const top = V3(-915, 72, 0), end = V3(-1056, G.foot, 0), u = end.clone().sub(top).normalize(), P = t => top.clone().addScaledVector(u, t), len = end.distanceTo(top);
+      // teardrop sleeve: long side along the flow, so each section is cut square to the aircraft axis
+      add(loft([0, .5, 1].map(q => { const p = P(4 + q * (len - 14)), d = 10 - 4.5 * q; return symSec(p.y, p.x + d * .9, d * (3 - q), d * 1.12, 14); })), M.carbon, l); add(tube(P(len - 16).toArray(), end.toArray(), 2.75), M.carbon, l);
+      add(loft([[64.5, 1], [69, .95], [74, .8], [80, .62], [86, .52]].map(([r, k]) => symSec(r, -915 - (r - 72) * .839 + 26 * k, 74 * k, 22 * k, 14))), M.shell, l);
       add([tube([-1050.5, G.foot - 1, 0], [-1055, G.foot, 0], 4, 10, 28), tube([-1055, G.foot, 0], [-1060, G.foot, 0], 11, 11, 28)], M.rubber, l); } else {
     add([tube([-932, 156, 0], [-1052, 156, 0], 2.5, 2.5, 20), tube([-925, 156, 0], [-932, 156, 0], .8, 2.5, 20)], M.carbon, l); const f = new THREE.SphereGeometry(1, 24, 16); f.scale(7, 8, 8); f.translate(-1053, 156, 0); add(clean(f), M.rubber, l); }
-    const y = Math.cos(a), z = Math.sin(a); movers.push({o: h, base: V3(0, 0, 0), ex: V3(0, 70 * y, 70 * z)}, {o: l, base: V3(0, 0, 0), ex: V3(-60, 105 * y, 105 * z)}); }
+    const y = Math.cos(a), z = Math.sin(a); if (fi) movers.push({o: h, base: V3(0, 0, 0), ex: V3(0, 70 * y, 70 * z)}); movers.push({o: l, base: V3(0, 0, 0), ex: V3(-60, 105 * y, 105 * z)}); }
 
   // parts that can be cut need their own materials, because the cutting plane belongs to a material
   for (const p of Object.values(parts)) if (p.userData.cut) p.traverse(o => { if (o.isMesh) o.material = o.material.clone(); });

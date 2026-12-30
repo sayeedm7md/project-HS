@@ -53,11 +53,11 @@ EXTRA = [dict(entry("C2", "Light build with vanes that fit", "Claude", companion
 # C4: C3 with a 150 mm wing and the closed rear shell replaced by 8 carbon tubes. Chosen and sized in c4_study.py, which explains every number here
 EXTRA.append(dict(EXTRA[1], key="C4", name="Narrow wing, open tube truss", by="user's idea, sized by Claude, checked by ChatGPT", note="tuned in c4_study.py",
     wing=dict(cr=0.15, taper=0.48, mass=0.2303, cd0=0.01282, clmax=1.0004), open_tail=dict(end=0.765, lside=0.8, mass=0.0555, station=0.82, old_struts=0.0, cda=0.00166)))
-# C5: C4 with 4 flat bent arms in place of the tubes and 4 legs that spread to a 480 mm circle. Sized and compared in c5_study.py
+# C5: C4 with 4 flat bent arms in place of the tubes, no tail fins, and 4 legs on the duct that spread to a 480 mm circle. Electronics and battery limit 15 mm further forward for balance. Sized and compared in c5_study.py
 C4_ = next(x for x in EXTRA if x["key"] == "C4")
-EXTRA.append(dict(C4_, key="C5", name="Bent arms, wide legs", by="user's idea from a reference photo, sized by Claude", note="flies with C4's controller settings",
+EXTRA.append(dict(C4_, key="C5", name="Bent arms, wide legs, no fins", by="user's idea from a reference photo, sized by Claude", note="tuned in c5_tune.py",
     open_tail={'end': 0.765, 'lside': 0.8, 'mass': 0.071375, 'station': 0.8, 'old_struts': 0.0, 'cda': 0.001556},
-    legs={'mass': 0.037892, 'station': 1.0, 'radius': 0.2, 'cda': 0.000927, 'foot': 0.24}))
+    legs={'mass': 0.093335, 'station': 0.99, 'radius': 0.15, 'cda': 0.000608, 'foot': 0.24}, no_fins=True, nose_fwd=0.015))
 
 def planform(e):
     """Wing sizes of an entry: root chord, taper, area, aspect ratio, mean chord, lift slope. Entries without their own wing use the shared one."""
@@ -80,7 +80,7 @@ def items(e):
         "wiring": (0.120, 0.60, 0.50, 0.02),
         "wing": (w.get("mass", 0.365 * k), 0.60 + e["wshift"], 0.15, 0.0),
         "body shell": (shell * k, lf / 2 if tail else 0.43, lf, BODY / 2),
-        "flight controller, GNSS, radio": (0.150, 0.08, 0.06, 0.02),
+        "flight controller, GNSS, radio": (0.150, 0.08 - e.get("nose_fwd", 0.0), 0.06, 0.02),
         "companion computer": (e["companion"], 0.12, 0.05, 0.02),
         "relay payload": (e["payload"], e["xpay"], 0.08, 0.02),
         "battery": (b["m"], None, b["L"], 0.02),
@@ -99,7 +99,7 @@ def build(e, **over):
     # tail lift: ring part scaled with annular-wing theory from the project's VLM value (0.108 for one 120 mm duct), fins 0.099
     def ring(D, c): a = D / c; return 2 * 2 * math.pi * a / (2 + math.sqrt(a * a + 4)) * D * c
     c = f["L"] + 0.05
-    clr = 0.108 * n * ring(f["OD"], c) / ring(0.136, 0.13); clf = 0.099
+    clr = 0.108 * n * ring(f["OD"], c) / ring(0.136, 0.13); clf = 0.0 if e.get("no_fins") else 0.099
     # tail and body coefficients are written per wing area, but the tail and body do not change with the wing: rs keeps their real forces the same
     S0, CLA0 = globals()["S"], globals()["CLA"]; rs = S0 / S
     clat = (clr + clf) * rs; xt = 0.848
@@ -109,7 +109,7 @@ def build(e, **over):
     m = sum(v[0] for v in it.values()); mom = sum(v[0] * v[1] for v in it.values() if v[1] is not None)
     xb = (xcg_t * m - mom) / b["m"]
     end = 0.555 + e["wshift"] if e["wshift"] <= 0 else e["xpay"] - 0.055
-    lo, hi = 0.115 + b["L"] / 2, end - b["L"] / 2         # clear of avionics, spar and relay bay
+    lo, hi = 0.115 - e.get("nose_fwd", 0.0) + b["L"] / 2, end - b["L"] / 2         # clear of avionics, spar and relay bay
     # the pack must also clear the spar: if the ideal place is not available, use the nearest one and report the balance
     xbu = min(max(xb, lo), hi)
     it["battery"] = (b["m"], xbu, b["L"], 0.02)
@@ -131,7 +131,7 @@ def build(e, **over):
     single = 1.0 if n == 1 else 0.0                          # twin fans counter-rotate
     v = dict(m=m, ixx=ixx, iyy=iyy, izz=iyy + iw, xcg=xcg, S=S, AR=AR, mac=MAC, cr=CR, taper=TAPER, span=SPAN, xwac=0.5565 + e["wshift"],
              iw=math.radians(4), clmax=w_.get("clmax", 1.05), cd0w=w_.get("cd0", 0.012), dfus=BODY, lfus=tail["lside"] if tail else 0.87, xfus=tail["lside"] / 2 if tail else 0.43, munk=munk, cda=cda, clat=clat, xtail=xt,
-             cyt=0.36 * (1 + (clr / 0.108 - 1) * 0.52) * rs, xct=0.848, ae=ae, nfan=float(n), xin=f["xin"], ductproj=n * f["OD"] * c,
+             cyt=0.36 * (1 + (clr / 0.108 - 1) * 0.52 - (0.48 if e.get("no_fins") else 0.0)) * rs, xct=0.848, ae=ae, nfan=float(n), xin=f["xin"], ductproj=n * f["OD"] * c,
              xvane=0.965, avane=n * f["avane"], clv=0.85, rvane=f["rv"], t0=f["t0"], v0=f["v0"], i0=f["i0"], vexp=f["vexp"],
              vzero=f["vzero"], inst=0.90, eta_s=eta_s, eta_c=0.52, tau_fan=f["tau"], tau_vane=0.08, rate_vane=20.0,
              hgyro=single * f["J"] * w, qres=single * f["qres_frac"] * ph / w, cap=b["ah"], r=b["r"], ncell=12.0, aux=20.0, ail=0.45)

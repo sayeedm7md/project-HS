@@ -112,6 +112,17 @@
    "tip_angle_deg": 21.66624,
    "wind_that_tips_it": 9.91428,
    "slide_that_tips_it": 1.07
+  },
+  "bare240": {
+   "mass_g": 4132.54176,
+   "balance": 0.06347,
+   "cda": 0.00596,
+   "tip_angle_deg": 18.59593,
+   "wind_that_tips_it": 9.16737,
+   "slide_that_tips_it": 0.91,
+   "battery_mm": 265.0,
+   "cg_mm": 551.6115,
+   "np_mm": 558.94659
   }
  }
 }

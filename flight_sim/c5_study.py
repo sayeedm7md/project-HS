@@ -51,7 +51,7 @@ def arms(F, foot_r, foot_s):
 
 # ---------------------------------------------------------------- legs: tapered glass rods from the fin tips
 TOP, ROD_E, ROD_RHO, ROD_OK = (950.0, 156.0), 40e9, 1950.0, 900e6        # start (station, radius) mm; glass rod stiffness, density, breaking stress [E]
-def leg(R, d0, d1, foot_s=1056.0, m=4.02, v=1.5):
+def leg(R, d0, d1, foot_s=1056.0, m=4.02, v=1.5, TOP=TOP):
     """1 leg takes the whole landing at v. Bending energy of the rod against energy of the fall."""
     dx, dr = (foot_s - TOP[0]) / 1e3, (R - TOP[1]) / 1e3; L = math.hypot(dx, dr); th = math.atan2(dr, dx); z = np.linspace(0, L, 201); z = (z[1:] + z[:-1]) / 2; d = d0 + (d1 - d0) * z / L; I = math.pi / 64 * d ** 4
     c = np.sum(((L - z) * math.sin(th)) ** 2 / (ROD_E * I)) * L / 200                      # vertical movement per newton of vertical force
@@ -83,7 +83,13 @@ def designs():
         l = leg(R, *ROD); dm = (4 * l["each_g"] - old) / 1e3
         for n, k in (("", 1.0), ("f", 0.3)):                                                              # f: a thin teardrop sleeve on the rod, 30% of the drag [E], 2 g each
             out[f"legs{R}{n}"] = dict(out["arms"], key=f"legs{R}{n}", legs=dict(mass=dm + (0.008 if n else 0), station=1.0, radius=0.2, cda=k * l["cda_round"], foot=R / 1e3))
+    # without fins: legs start at the end of the arms, on the outside of the duct. The ring keeps its share of the tail effect (0.108 of 0.207 lift, 52% sideways)
+    fin_m, fin_cda = 0.035, 0.0004                                                                          # 4 fins, mass and drag removed, both kept low on purpose [E]
+    for R in (200, 220, 240):
+        l = leg(R, *BARE_ROD, TOP=DUCT_TOP); dm = (4 * (l["each_g"] + 3.0 + 6.0) - old) / 1e3 - fin_m        # 3 g teardrop sleeve and 6 g fitting on the duct, each [E]
+        out[f"bare{R}"] = dict(out["arms"], key=f"bare{R}", no_fins=True, nose_fwd=0.015, legs=dict(mass=dm, station=0.99, radius=0.15, cda=0.3 * l["cda_round"] - fin_cda, foot=R / 1e3))
     return out, a
+DUCT_TOP = (915.0, 72.0); BARE_ROD = (0.010, 0.0055)
 VAR, ARMS = designs(); TR.BY.update(VAR)
 def stance(k): e = VAR[k]; return e["legs"]["foot"] * math.cos(math.pi / 4) if "legs" in e else 0.156 * math.cos(math.pi / 4)
 def height(p, k): return (1.056 if "legs" in VAR[k] else 1.060) - p.xcg
@@ -93,7 +99,7 @@ def facts(k):
     return dict(mass_g=1e3 * p.m, balance=i["margin"], cda=p.cda, tip_angle_deg=math.degrees(math.atan2(b, h)), wind_that_tips_it=wind_to_tip(p, b, h), slide_that_tips_it=t)
 GAINS = [float(x) for x in C.gains("C4")]
 def job(a):
-    k, s = a; g = np.array(GAINS)
+    k, s = a; k, own = (k[:-6], True) if k.endswith("-tuned") else (k, False); g = np.array(json.load(open(HERE / "gains/C5.json"))["gains"]) if own else np.array(GAINS)
     if s < 0: return TR.calm(k, g)[0]
     m = TR.random_trial(k, s, g); p = TR.nominal(k)[0]; m["fell"] = bool(m["completed"] and falls(p, stance(k), height(p, k), m["touch_side_m_s"], math.radians(m["touch_tilt_deg"]), 0.75 * m["wind_m_s"])); return m     # wind near the ground 75% of the 6 m value [E]
 
@@ -102,11 +108,18 @@ if __name__ == "__main__":
     if sys.argv[1] == "size":
         o = dict(arms=R3(ARMS), arm_mass_with_ring_g=round(1e3 * VAR["arms"]["open_tail"]["mass"], 1), arm_cda=VAR["arms"]["open_tail"]["cda"], c4_cda=C4["open_tail"]["cda"], legs={R: R3(leg(R, *ROD)) for R in (200, 240, 280)}, facts={k: R3(facts(k)) for k in VAR})
         json.dump(o, open(HERE / "results/C5_size.json", "w"), indent=1); print(json.dumps(o, indent=1))
+    if sys.argv[1] == "bare":
+        o = dict(legs={R: R3(leg(R, *BARE_ROD, TOP=DUCT_TOP)) for R in (200, 220, 240)}, facts={}, straight={})
+        for k in ("C4", "legs240", "bare200", "bare220", "bare240"):
+            p, i, _, vc, vs = TR.nominal(k); e = 1e-3; f = lambda b, a: M.aero(p, np.array([vc, b * vc, a * vc]), np.zeros(3), 15.0)[1]
+            o["facts"][k] = R3(dict(facts(k), battery_mm=1e3 * i["xb"], cg_mm=1e3 * i["xcg"], np_mm=1e3 * i["xnp"]))
+            o["straight"][k] = R3(dict(nose_left_right_Nm_per_deg=(f(e, 0)[2] - f(-e, 0)[2]) / 2 / math.degrees(e), nose_up_down_Nm_per_deg=(f(0, e)[1] - f(0, -e)[1]) / 2 / math.degrees(e), vanes_can_give_Nm=M.vane_cap(p, 15.0, vc) * (p.xvane - p.xcg)))
+        json.dump(o, open(HERE / "results/C5_bare.json", "w"), indent=1); print(json.dumps(o))
     if sys.argv[1] == "fly":
         a, n = int(sys.argv[2]), int(sys.argv[3]); out = {}
         with ProcessPoolExecutor(15) as ex:
             for k in (sys.argv[4:] or VAR):
                 r = list(ex.map(job, [(k, s) for s in [-1, *range(a, a + n)]], chunksize=4)); m, r = r[0], r[1:]; dn = [x for x in r if x["completed"]]
                 out[k] = dict(calm_full=m["full"], calm_reserve=round(100 * float(m["reserve"]), 1), calm_min_tw=round(m["min_thrust_ratio"], 3), of=n, down=len(dn), full=sum(x["full"] for x in r), fell_over=sum(x["fell"] for x in r), down_and_standing=sum(not x["fell"] for x in dn), full_and_standing=sum(x["full"] and not x["fell"] for x in r), median_reserve=round(100 * float(np.median([x["reserve"] for x in dn])), 1)); print(k, out[k], flush=True)
-        json.dump(out, open(HERE / f"results/C5_fly_{a}.json", "w"), indent=1)
+        json.dump(out, open(HERE / f"results/C5_fly_{a}{'_bare' if 'bare240-tuned' in out else ''}.json", "w"), indent=1)
     print(round(time.time() - t0), "s")

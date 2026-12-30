@@ -17,21 +17,21 @@
   "no_page_errors": true
  },
  "measured": {
-  "length_nose_to_feet": 1059.7999999970198,
+  "length_nose_to_feet": 1059.7999999970195,
   "span": 1600.0000000000002,
-  "duct_exit_station": 1000.0000000000001,
+  "duct_exit_station": 1000,
   "gap_to_shell": {
-   "fc": 12.044998643154333,
-   "batt": 5.8906849170932105,
+   "fc": 7.522695380280066,
+   "batt": 5.61070115262806,
    "rails": 1.756523121493153,
    "relay": 13.696838142240011,
    "esc": null,
-   "wires": 0.2232550514609244
+   "wires": 0.34886420159477183
   },
   "relay_to_spar": 9.588011830158386,
-  "wires_to_relay": 7.973815896521167,
+  "wires_to_relay": 7.595014001952669,
   "fan_tip_gap": 0.9999965345866642,
-  "wires_to_spar": 1.7638360038567429,
+  "wires_to_spar": 1.7131796864799131,
   "motor_to_hub_bore": 2.171932625046022,
   "battery_slide_gap": 1.399999618530277,
   "direction": {
@@ -55,8 +55,8 @@
   },
   "vane_to_duct": 0.8618154002910927,
   "vane_to_cone": 1.0000000000000018,
-  "parts": 28,
-  "triangles": 135384,
+  "parts": 27,
+  "triangles": 131208,
   "vane_to_vane": {
    "smallest_gap_at_any_steering_command": 4.499778973680351,
    "angles_deg": [

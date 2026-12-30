@@ -1,0 +1,124 @@
+{
+ "legs": {
+  "200": {
+   "foot_radius_mm": 200,
+   "angle_deg": 42.23321,
+   "length_mm": 190.43372,
+   "force_N": 348.41189,
+   "sink_mm": 33.55388,
+   "stress_MPa": 494.37971,
+   "breaks_at_MPa": 900.0,
+   "root_moment_Nm": 44.59672,
+   "each_g": 25.71108,
+   "cda_round": 0.00197
+  },
+  "220": {
+   "foot_radius_mm": 220,
+   "angle_deg": 46.38752,
+   "length_mm": 204.4138,
+   "force_N": 298.2683,
+   "sink_mm": 41.22178,
+   "stress_MPa": 489.35779,
+   "breaks_at_MPa": 900.0,
+   "root_moment_Nm": 44.14371,
+   "each_g": 27.23152,
+   "cda_round": 0.00265
+  },
+  "240": {
+   "foot_radius_mm": 240,
+   "angle_deg": 49.99374,
+   "length_mm": 219.32852,
+   "force_N": 260.53818,
+   "sink_mm": 49.78185,
+   "stress_MPa": 485.21961,
+   "breaks_at_MPa": 900.0,
+   "root_moment_Nm": 43.77041,
+   "each_g": 28.85361,
+   "cda_round": 0.00336
+  }
+ },
+ "facts": {
+  "C4": {
+   "mass_g": 4023.3316,
+   "balance": 0.08,
+   "cda": 0.00546,
+   "tip_angle_deg": 12.384,
+   "wind_that_tips_it": 7.30721,
+   "slide_that_tips_it": 0.58,
+   "battery_mm": 307.58715,
+   "cg_mm": 557.61877,
+   "np_mm": 566.86418
+  },
+  "legs240": {
+   "mass_g": 4077.09876,
+   "balance": 0.08,
+   "cda": 0.00628,
+   "tip_angle_deg": 18.80441,
+   "wind_that_tips_it": 9.16038,
+   "slide_that_tips_it": 0.91,
+   "battery_mm": 294.9409,
+   "cg_mm": 557.61877,
+   "np_mm": 566.86418
+  },
+  "bare200": {
+   "mass_g": 4119.97166,
+   "balance": 0.07504,
+   "cda": 0.00555,
+   "tip_angle_deg": 15.62313,
+   "wind_that_tips_it": 8.34483,
+   "slide_that_tips_it": 0.75,
+   "battery_mm": 265.0,
+   "cg_mm": 550.27397,
+   "np_mm": 558.94659
+  },
+  "bare220": {
+   "mass_g": 4126.05341,
+   "balance": 0.06944,
+   "cda": 0.00575,
+   "tip_angle_deg": 17.11878,
+   "wind_that_tips_it": 8.76421,
+   "slide_that_tips_it": 0.83,
+   "battery_mm": 265.0,
+   "cg_mm": 550.92212,
+   "np_mm": 558.94659
+  },
+  "bare240": {
+   "mass_g": 4132.54176,
+   "balance": 0.06347,
+   "cda": 0.00596,
+   "tip_angle_deg": 18.59593,
+   "wind_that_tips_it": 9.16737,
+   "slide_that_tips_it": 0.91,
+   "battery_mm": 265.0,
+   "cg_mm": 551.6115,
+   "np_mm": 558.94659
+  }
+ },
+ "straight": {
+  "C4": {
+   "nose_left_right_Nm_per_deg": 0.21314,
+   "nose_up_down_Nm_per_deg": -0.1298,
+   "vanes_can_give_Nm": 3.34594
+  },
+  "legs240": {
+   "nose_left_right_Nm_per_deg": 0.21565,
+   "nose_up_down_Nm_per_deg": -0.1312,
+   "vanes_can_give_Nm": 3.35961
+  },
+  "bare200": {
+   "nose_left_right_Nm_per_deg": 0.13306,
+   "nose_up_down_Nm_per_deg": -0.12899,
+   "vanes_can_give_Nm": 3.43124
+  },
+  "bare220": {
+   "nose_left_right_Nm_per_deg": 0.13286,
+   "nose_up_down_Nm_per_deg": -0.12495,
+   "vanes_can_give_Nm": 3.42744
+  },
+  "bare240": {
+   "nose_left_right_Nm_per_deg": 0.13263,
+   "nose_up_down_Nm_per_deg": -0.12063,
+   "vanes_can_give_Nm": 3.4234
+  }
+ }
+}
