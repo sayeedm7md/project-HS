@@ -18,8 +18,11 @@ FIELDS = ("m ixx iyy izz xcg S AR mac cr taper span xwac iw clmax cd0w "
           "dfus lfus xfus munk cda clat xtail cyt xct "
           "ae nfan xin ductproj xvane avane clv rvane "
           "t0 v0 i0 vexp vzero inst eta_s eta_c tau_fan tau_vane rate_vane hgyro qres "
-          "cap r ncell aux ail").split()
-P = namedtuple("P", FIELDS)
+          "cap r ncell aux ail kside kskew vloss travel").split()
+# kside: share of the momentum side force of the fan in side wind (1 = full, older model). kskew: how far side wind reaches the vanes
+# (0 = the duct straightens it). vloss: axial force lost by the vanes, per newton of full side force, grows with use squared.
+# travel: largest vane command in units of the 15 deg stall angle; above 1 only where side wind reaches the vanes and they must turn with it.
+P = namedtuple("P", FIELDS, defaults=(1.0, 0.0, 0.0, 1.0))
 # state vector: 0-2 NED position, 3-6 quaternion body->world (w,x,y,z), 7-9 body velocity, 10-12 body rates,
 #               13 thrust N, 14-16 vane use y,z,roll (-1..1), 17 Ah drawn, 18 Wh delivered, 19 Wh lost in pack resistance
 NS = 20
@@ -86,10 +89,19 @@ def aero(p, va, om, T, da=0.0):
     # duct: turning the incoming air (momentum drag) at the inlet, plus outside cross-flow
     x = p.xcg - p.xin
     v = va[1] + om[2] * x; w = va[2] - om[1] * x
-    k = RHO * p.ae * jet_speed(p, T, u) + 0.5 * RHO * math.sqrt(v * v + w * w) * p.ductproj * 1.2
+    k = p.kside * RHO * p.ae * jet_speed(p, T, u) + 0.5 * RHO * math.sqrt(v * v + w * w) * p.ductproj * 1.2
     F[1] -= k * v; F[2] -= k * w
     M[1] += x * k * w; M[2] -= x * k * v
+    if p.kskew > 0:                        # no duct: side wind bends the jet and pushes the vanes even at zero command
+        sy, sz = skew(p, va, om, T); cap = vane_cap(p, T, u); x = p.xcg - p.xvane
+        F[1] += cap * sy; F[2] += cap * sz; M[1] -= x * cap * sz; M[2] += x * cap * sy
     return F, M
+
+VMAX = math.radians(15)                    # vane angle at full command
+@njit(cache=True)
+def skew(p, va, om, T):
+    x = p.xcg - p.xvane; k = p.kskew / max(0.8 * jet_speed(p, T, va[0]), 2.0) / VMAX
+    return min(max(-k * (va[1] + om[2] * x), -1.0), 1.0), min(max(-k * (va[2] - om[1] * x), -1.0), 1.0)
 
 @njit(cache=True)
 def vane_cap(p, T, u):
@@ -102,6 +114,10 @@ def total(p, va, om, T, uy, uz, ur):
     F, M = aero(p, va, om, T, ur)
     cap = vane_cap(p, T, va[0]); L = p.xvane - p.xcg
     F[0] += T
+    if p.vloss > 0:
+        sy, sz = skew(p, va, om, T) if p.kskew > 0 else (0.0, 0.0)
+        ey = min(max(uy + sy, -1.0), 1.0); ez = min(max(uz + sz, -1.0), 1.0); uy = ey - sy; uz = ez - sz      # a vane stalls on its total angle
+        F[0] -= p.vloss * cap * (ey * ey + ez * ez + 0.5 * ur * ur)
     F[1] += cap * uy; F[2] += cap * uz
     M[1] += L * cap * uz; M[2] -= L * cap * uy
     fr = math.sqrt(max(T, 0.0) / (p.m * G))
@@ -149,7 +165,7 @@ def actuators(p, s, cmd, u, dt):
     s[13] += (min(max(cmd[0], 0.04 * p.m * G), tmax) - s[13]) * (1 - math.exp(-dt / p.tau_fan))
     s[13] = min(s[13], tmax)
     for i in range(3):
-        d = (min(max(cmd[1 + i], -1.0), 1.0) - s[14 + i]) * (1 - math.exp(-dt / p.tau_vane)); m = p.rate_vane * dt
+        lim = p.travel if i < 2 else 1.0; d = (min(max(cmd[1 + i], -lim), lim) - s[14 + i]) * (1 - math.exp(-dt / p.tau_vane)); m = p.rate_vane * dt
         s[14 + i] += min(max(d, -m), m)
     pw, I, V = elec(p, s[13], u, s[17])
     s[17] += I * dt / 3600; s[18] += pw * dt / 3600; s[19] += I * I * p.r * dt / 3600

@@ -93,6 +93,7 @@ def items(e):
 
 def build(e, **over):
     """Return (P, info). over: multipliers or shifts used by the stress tests."""
+    if "builder" in e: return e["builder"](e, **over)      # options_study.py brings its own
     f, b, n = dict(FAN[e["fan"]], **e.get("vane", {})), BATT[e["batt"]], e["n"]
     it = items(e); CR, TAPER, S, AR, MAC, CLA = planform(e); w_, tail = e.get("wing", {}), e.get("open_tail")
     ae = n * math.pi / 4 * (f["D"] ** 2 - f["hub"] ** 2)

@@ -11,7 +11,7 @@ Assumed sensing: ideal position, velocity and attitude at 125 Hz; along-track ai
 import math
 import numpy as np
 from numba import njit
-from model import (G, RHO, NS, aero, vane_cap, full_power, actuators, elec, rot, cross, rk4, roll_cap, jet_speed)
+from model import (G, RHO, NS, aero, vane_cap, full_power, actuators, elec, rot, cross, rk4, roll_cap, jet_speed, skew)
 
 DT = 0.004
 VG = np.linspace(0, 27, 28); AXG = np.linspace(-4, 4, 17); AZG = np.linspace(-3, 3, 7)
@@ -66,7 +66,7 @@ CLIMB, OUT, HOVER, DESC, DONE = 0, 1, 2, 3, 4
 @njit(cache=True)
 def lean_wind(p, a, Aw, T):
     """Air speed along one body axis that would need acceleration a to hold still in hover."""
-    k2 = 0.5 * RHO * (Aw + p.dfus * p.lfus + 1.2 * p.ductproj); k1 = RHO * p.ae * jet_speed(p, T, 0.0); F = p.m * abs(a)
+    k2 = 0.5 * RHO * (Aw + p.dfus * p.lfus + 1.2 * p.ductproj); k1 = p.kside * RHO * p.ae * jet_speed(p, T, 0.0); F = p.m * abs(a)
     return math.copysign((-k1 + math.sqrt(k1 * k1 + 4 * k2 * F)) / (2 * k2), a)
 
 @njit(cache=True)
@@ -192,8 +192,10 @@ def control(p, tab, g, s, c, va, t, dt, vc, tmaxnow, step_th, nn):
     # turn rate that goes with the bank angle, so yaw and pitch do not fight a turn
     pd = fw * G * math.tan(bank) / max(V, 8.0); wd = R.T @ np.array([0.0, 0.0, pd])
     al = np.array([g[14] * e[0] - g[15] * (om[0] - wd[0]) + c[5], g[6] * e[1] - g[7] * (om[1] - wd[1]) + c[6], g[6] * e[2] - g[7] * (om[2] - wd[2]) + c[7]])
+    sy = 0.0; sz = 0.0
     if hov:                                              # hover: cancel the air's moment expected from ground speed and the wind estimate
         ve = R.T @ (vel - np.array([c[21], c[22], 0.0])); Fa, Ma = aero(p, ve, np.zeros(3), s[13])
+        if p.kskew > 0: sy, sz = skew(p, ve, np.zeros(3), s[13])
         al[1] -= min(max(Ma[1] / p.iyy, -25.0), 25.0); al[2] -= min(max(Ma[2] / p.izz, -25.0), 25.0)
     if not hov and not flare:                            # the wing damps roll strongly in cruise: add the moment that holds the wanted roll rate
         lp = 0.5 * RHO * max(va[0], 0.0) * 5.0 * p.S * p.span ** 2 * 0.072 / p.ixx
@@ -201,8 +203,9 @@ def control(p, tab, g, s, c, va, t, dt, vc, tmaxnow, step_th, nn):
     uz = p.iyy * al[1] / (L * cap) + r[2]; uy = -p.izz * al[2] / (L * cap); ur = p.ixx * al[0] / roll_cap(p, s[13], va)
     c[20] = abs(uz)
     # keep integrators from winding up against the vane limit
-    if abs(uz) > 1: c[6] -= g[8] * e[1] * dt
-    if abs(uy) > 1: c[7] -= g[8] * e[2] * dt
+    ez = abs(uz + sz); ey = abs(uy + sy)                 # what stalls a vane is its angle to the flow, not its command
+    if ez > 1: c[6] -= g[8] * e[1] * dt
+    if ey > 1: c[7] -= g[8] * e[2] * dt
     if abs(ur) > 1: c[5] -= g[9] * e[0] * dt
     if nn.shape[0] > 1:                                  # optional learned correction, limited to 20% of vane travel
         o = np.array([e[1] * 5, e[2] * 5, om[1], om[2], c[6] * 0.3, c[7] * 0.3, (s[15] - uz), (s[14] - uy), va[2] * 0.1, va[1] * 0.1])
@@ -215,7 +218,7 @@ def control(p, tab, g, s, c, va, t, dt, vc, tmaxnow, step_th, nn):
         for i in range(nh): a += nn[132 + i] * h[i]; b += nn[144 + i] * h[i]
         uz += 0.2 * math.tanh(a); uy += 0.2 * math.tanh(b)
     # share the 4 vanes of each axis with roll, pitch and yaw first
-    rl = 1 - max(min(abs(uz), 1.0), min(abs(uy), 1.0)); rl = max(rl, 0.15); ur_c = min(max(ur, -rl), rl)
+    rl = 1 - max(min(ez, 1.0), min(ey, 1.0)); rl = max(rl, 0.15); ur_c = min(max(ur, -rl), rl)
     return T, uy, uz, ur_c, th, e, ur
 
 # 16-18: across-track gains in forward flight; 10: pull-up starts this many seconds before the point
@@ -264,4 +267,4 @@ def fly(p, pn, tab, g, vc, dt, tend, wmean, turb, dtw, gust, tg, dgust, start, p
 def fill(p, L, t, s, c, cmd, va, w, th, e, ur, tmax, I, Vb, pw, R):
     v = R @ s[7:10]; Vf, If, Tf = full_power(p, s[17])
     L[0] = t; L[1:4] = s[0:3]; L[4:8] = s[3:7]; L[8:11] = v; L[11] = s[13]; L[12:15] = s[14:17]; L[15] = math.hypot(math.hypot(va[0], va[1]), va[2])
-    L[16] = c[0]; L[17] = th; L[18] = I; L[19] = Vb; L[20] = s[18]; L[21] = max(abs(cmd[1]), abs(cmd[2])); L[22] = Tf / (p.m * G); L[23] = pw; L[24] = c[11]; L[25] = max(abs(cmd[3]), 0.0); L[26] = math.atan2(va[2], va[0])
+    L[16] = c[0]; L[17] = th; L[18] = I; L[19] = Vb; L[20] = s[18]; L[21] = max(abs(cmd[1]), abs(cmd[2])) / p.travel; L[22] = Tf / (p.m * G); L[23] = pw; L[24] = c[11]; L[25] = max(abs(cmd[3]), 0.0); L[26] = math.atan2(va[2], va[0])
