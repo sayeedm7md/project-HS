@@ -1,0 +1,2 @@
+completed,time_s,energy_Wh,reserve,height_dev_m,hover_radius_m,hover_height_m,vane_over_limit_s,min_thrust_ratio,max_current_A,min_voltage_V,touch_down_m_s,touch_side_m_s,touch_tilt_deg,safe,full,seed,wind_m_s,x_m,x_t0,x_r,x_cap,x_tau_vane,x_inertia,x_dcg,x_aero
+False,345.712,38.4351,0.1494,60.5114,0.8089,0.0884,5.16,0.9951,29.7111,19.6688,,,,False,False,0.0,4.349,1.0564,0.9351,1.041,0.9017,1.8133,1.2309,0.0011,1.0918

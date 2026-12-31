@@ -1,0 +1,64 @@
+{
+ "B1": {
+  "what": "tilt to 90% of vane movement, s",
+  "median": 0.085,
+  "worst_5pct": 0.102,
+  "limit": 0.3,
+  "pass_rate": 1.0,
+  "passed": true
+ },
+ "B2": {
+  "what": "vane error once still, deg",
+  "median": 0.487,
+  "worst_5pct": 1.445,
+  "limit": 2.0,
+  "pass_rate": 0.992,
+  "passed": true
+ },
+ "B3": {
+  "what": "vane shake, deg rms",
+  "median": 0.0,
+  "worst_5pct": 0.064,
+  "limit": 0.5,
+  "pass_rate": 1.0,
+  "passed": true
+ },
+ "B4": {
+  "what": "lowest battery voltage, all servos stalled, V",
+  "median": 9.483,
+  "worst_5pct": 9.269,
+  "limit": 9.0,
+  "pass_rate": 1.0,
+  "passed": true
+ },
+ "B5": {
+  "what": "battery current over 1 s, A",
+  "median": 0.952,
+  "worst_5pct": 0.958,
+  "limit": 3.0,
+  "pass_rate": 1.0,
+  "passed": true
+ },
+ "B6": {
+  "what": "run time, min",
+  "median": 113.354,
+  "worst_5pct": 88.609,
+  "limit": 45.0,
+  "pass_rate": 1.0,
+  "passed": true
+ },
+ "B7": {
+  "what": "push that tips the stand, N",
+  "median": 10.002,
+  "worst_5pct": 10.002,
+  "limit": 5.0,
+  "pass_rate": 1.0,
+  "passed": true
+ },
+ "link_to_flight_model": {
+  "stand_90pct_after_tilt_ends_s": 0.035,
+  "flight_model_90pct_s": 0.184
+ },
+ "stall_current_A": 3.3,
+ "base": "300 x 300 mm, 1.5 kg [E]"
+}
