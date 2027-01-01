@@ -23,6 +23,11 @@ Taken from the owner's own messages (date in brackets).
 | 12 | Automate the testing and its checks; do not hand the owner one manual test after another. [2027-01-01] |
 | 13 | State which academically accepted simulation tools are used and what each one checks. Keep to them. [2027-01-01] |
 | 14 | Put strict instructions in this repo and check them at the start of related tasks. [2027-01-01] |
+| 15 | Keep working unattended until B passes every gate that simulation can judge. [2027-01-01] |
+| 16 | Decisions are made by Claude Opus and GPT Astra. This is an instruction, not a suggestion. [2027-01-01] |
+| 17 | Give each subagent only what its task needs, with a model that fits it; do not waste credit. [2027-01-01] |
+| 18 | Install a missing simulation tool, or do its job in code on the PC. [2027-01-01] |
+| 19 | When Claude reaches its limit, GPT finishes the work. [2027-01-01] |
 
 ## Results the owner liked
 
