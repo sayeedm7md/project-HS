@@ -1,0 +1,35 @@
+{
+  "blocks": {
+    "screen": [
+      24,
+      87
+    ],
+    "tune": [
+      940,
+      963
+    ],
+    "confirm": [
+      41000,
+      41199
+    ],
+    "final_1": [
+      42000,
+      42199
+    ],
+    "final_143": [
+      42200,
+      42399
+    ]
+  },
+  "paired": [
+    "A",
+    "B"
+  ],
+  "loss": [
+    0,
+    0.03
+  ],
+  "audit": "8f2df82ac704ca206fac20687e3d42ce1dddf8b9560a40be18c88bb829b92c65",
+  "ordered_draws": "485a7b6192b12eac089f12edfe60ec1a9e756a10c681aca805ec4f5cd40a9033",
+  "status": "reserved only"
+}

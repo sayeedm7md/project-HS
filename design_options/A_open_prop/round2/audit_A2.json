@@ -1,0 +1,4258 @@
+{
+ "files": {
+  ".txt": 241,
+  ".md": 117,
+  ".json": 635,
+  ".py": 545,
+  ".html": 13,
+  ".log": 67,
+  ".csv": 78,
+  ".ps1": 3,
+  ".js": 5,
+  ".jsonl": 27,
+  "verified_rows": 11328,
+  ".lock": 8,
+  ".sh": 8,
+  ".npz": 63,
+  ".out": 44
+ },
+ "old_temp": {
+  "A_program\\tmp\\pip-build-tracker-ff2000sn": "UNRESOLVED 5",
+  "A_program\\tmp\\pip-build-tracker-kplfohue": "UNRESOLVED 5",
+  "A_program\\tmp\\pip-ephem-wheel-cache-jfyohavh": "UNRESOLVED 5",
+  "A_program\\tmp\\pip-ephem-wheel-cache-u6e6pnq2": "UNRESOLVED 5",
+  "A_program\\tmp\\pip-install-jkb9uamt": "UNRESOLVED 5",
+  "A_program\\tmp\\pip-install-rmin0wkd": "UNRESOLVED 5",
+  "A_program\\tmp\\pip-target-872as5lh": "UNRESOLVED 5",
+  "A_program\\tmp\\pip-target-nj4fozga": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\fix_run\\tmp\\tmp7f5v9zx4": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\fix_run\\tmp\\tmp7hxws89a": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\fix_run\\tmp\\tmpe68ais42": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\fix_run\\tmp\\tmpl9arzn0k": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\fix_run\\tmp\\tmpnbttn9aq": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\fix_run\\tmp\\tmpopanbghb": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\fix_run\\tmp\\tmpvf48jxtc": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\light_run\\confirm\\tmp\\tmp31si71k4": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\light_run\\confirm\\tmp\\tmp410g125k": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\light_run\\confirm\\tmp\\tmp55rixd03": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\light_run\\confirm\\tmp\\tmp5abx2l02": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\light_run\\confirm\\tmp\\tmpfmt8qx18": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\light_run\\confirm\\tmp\\tmpoihrbyip": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\light_run\\confirm\\tmp\\tmp_29zu8_m": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmp662pt5s4": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmp9fk0sjf6": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmph7y2f4v8": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmpkd0vk1_p": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmplkgf5rew": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmpoaz4loyd": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmpstsi37jd": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmpx410u78h": "UNRESOLVED 5",
+  "B_program\\search\\final_shape\\tmp\\tmpyerqtvqv": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmp2m31ridv": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmp2xhe2zzw": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmp70dvf2o1": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmp94irhrpc": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmp9mvc1m3d": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpa541zy6y": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpaaujw0h3": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpc859sgkn": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpcdwj2a13": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpitmyracq": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpjet8yzoe": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpkp1p32me": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpmvh9o0qc": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpo5vsoomc": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpqab8e5au": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmpqkv3rk7a": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmps3n__lo5": "UNRESOLVED 5",
+  "B_program\\search\\overnight\\tmp\\tmp_sgoh_of": "UNRESOLVED 5"
+ },
+ "other_errors": [],
+ "known": [
+  [
+   0,
+   23
+  ],
+  [
+   100,
+   939
+  ],
+  [
+   1000,
+   9000
+  ],
+  [
+   11000,
+   18199
+  ],
+  [
+   26966,
+   26979
+  ],
+  [
+   31000,
+   31199
+  ],
+  [
+   33000,
+   33399
+  ]
+ ],
+ "named": [
+  [
+   0,
+   0
+  ],
+  [
+   200,
+   319
+  ],
+  [
+   1000,
+   1199
+  ],
+  [
+   12000,
+   12399
+  ],
+  [
+   14000,
+   14199
+  ],
+  [
+   15000,
+   15199
+  ],
+  [
+   16000,
+   16199
+  ],
+  [
+   17000,
+   17199
+  ],
+  [
+   18000,
+   18199
+  ]
+ ],
+ "sources": {
+  "A_program/gpt_run.log": [
+   [
+    0,
+    23
+   ],
+   [
+    200,
+    263
+   ],
+   [
+    1000,
+    1199
+   ],
+   [
+    2000,
+    2199
+   ],
+   [
+    2226,
+    4310
+   ],
+   [
+    11000,
+    18199
+   ],
+   [
+    26966,
+    26979
+   ],
+   [
+    31000,
+    31199
+   ],
+   [
+    33000,
+    33399
+   ]
+  ],
+  "A_program/gpt_run2.log": [
+   [
+    0,
+    23
+   ],
+   [
+    200,
+    263
+   ],
+   [
+    1000,
+    1199
+   ],
+   [
+    2000,
+    2199
+   ],
+   [
+    2226,
+    4310
+   ],
+   [
+    11000,
+    18199
+   ],
+   [
+    26966,
+    26979
+   ],
+   [
+    31000,
+    31199
+   ],
+   [
+    33000,
+    33399
+   ]
+  ],
+  "A_program/gpt_run3.log": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "A_program/HANDOFF_A2.md": [
+   [
+    12000,
+    12399
+   ]
+  ],
+  "A_program/PLAN_A.md": [
+   [
+    1000,
+    1199
+   ],
+   [
+    2000,
+    2199
+   ],
+   [
+    3000,
+    3099
+   ],
+   [
+    11000,
+    18199
+   ],
+   [
+    26966,
+    26979
+   ],
+   [
+    31000,
+    31199
+   ],
+   [
+    33000,
+    33399
+   ]
+  ],
+  "A_program/RESULTS_A.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    18000,
+    18199
+   ],
+   [
+    31000,
+    31199
+   ],
+   [
+    33000,
+    33399
+   ]
+  ],
+  "A_program/stage0_rules.md": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "A_program/study.py": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "A_program/legacy/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "A_program/legacy/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "A_program/legacy/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "A_program/legacy/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "A_program/legacy/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "A_program/legacy/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "A_program/legacy/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "A_program/legacy/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "A_program/legacy/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/B_STATUS.md": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/PLAN.md": [
+   [
+    200,
+    319
+   ],
+   [
+    11000,
+    11399
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/Bsw_failures.json": [
+   [
+    201,
+    201
+   ],
+   [
+    204,
+    206
+   ],
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    219,
+    220
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    235,
+    236
+   ],
+   [
+    238,
+    238
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    243,
+    244
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    263,
+    264
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    274
+   ],
+   [
+    276,
+    276
+   ],
+   [
+    278,
+    278
+   ],
+   [
+    284,
+    284
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    294,
+    294
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    309,
+    309
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    316,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/Bsw_first_trouble.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_A11nw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_A11nw_15br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_A11nw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_A11nw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_A11nw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_A11nw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bn_0a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bn_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_0a_0.7.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_0a_1.3.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_0a_A11nw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_0a_Bs_old.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_0a_sn_0.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_35br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_35bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/tail_Bsw_noside.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11nw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_A11w_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/flight_sim/results/wing_Bsw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/A_ring/sim/original/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/A_ring/sim/original/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/original/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/original/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/A_ring/sim/original/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/A_ring/sim/original/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/original/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/A_ring/sim/original/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/explorer/make_explorer.py": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/GPT_control/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/GPT_control/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_control/control_focus.json": [
+   [
+    200,
+    201
+   ]
+  ],
+  "B_program/GPT_control/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_control/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/GPT_control/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/GPT_control/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_control/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_control/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/GPT_control/results/Bsw_failures.json": [
+   [
+    201,
+    201
+   ],
+   [
+    204,
+    206
+   ],
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    219,
+    220
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    235,
+    236
+   ],
+   [
+    238,
+    238
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    243,
+    244
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    263,
+    264
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    274
+   ],
+   [
+    276,
+    276
+   ],
+   [
+    278,
+    278
+   ],
+   [
+    284,
+    284
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    294,
+    294
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    309,
+    309
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    316,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/Bsw_first_trouble.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_A11nw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_A11nw_15br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_A11nw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_A11nw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_A11nw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_A11nw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bn_0a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bn_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_0a_0.7.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_0a_1.3.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_0a_A11nw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_0a_Bs_old.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_0a_sn_0.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_35br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_35bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/tail_Bsw_noside.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11nw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_A11w_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_control/results/wing_Bsw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/VALIDATION_REPORT.md": [
+   [
+    200,
+    319
+   ],
+   [
+    11000,
+    11399
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_battery_check.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_battery_confirm.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_indi_check.py": [
+   [
+    200,
+    319
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_lag_diagnostic.py": [
+   [
+    224,
+    271
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_pullup_sweep.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_tattu_check.py": [
+   [
+    14000,
+    14199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_thrust_check.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_vane_cost.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/b50_weight_check.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/final_reserved.py": [
+   [
+    11000,
+    11399
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_battery_check.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_battery_confirm.json": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_indi_debug.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_indi_decide.json": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_lag_diagnostic.json": [
+   [
+    224,
+    271
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_pullup_authority.json": [
+   [
+    200,
+    223
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_pullup_coast.json": [
+   [
+    200,
+    223
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_pullup_coast_confirm.json": [
+   [
+    272,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_pullup_confirm.json": [
+   [
+    224,
+    271
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_pullup_entry_speed.json": [
+   [
+    200,
+    223
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_pullup_screen.json": [
+   [
+    200,
+    223
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_tattu_check.json": [
+   [
+    14000,
+    14199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_thrust_check.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_vane_cost.json": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/b50_weight_check.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/GPT_validation/sim/flight_sim/results/final_reserved_11000_11399.json": [
+   [
+    11000,
+    11399
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/GPT_validation/sim/original/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/M_layout/flight_sim/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/M_layout/flight_sim/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/M_layout/flight_sim/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/M_layout/flight_sim/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/M_layout/flight_sim/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/M_layout/flight_sim/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/M_layout/flight_sim/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/M_layout/flight_sim/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/Bsw_failures.json": [
+   [
+    201,
+    201
+   ],
+   [
+    204,
+    206
+   ],
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    219,
+    220
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    235,
+    236
+   ],
+   [
+    238,
+    238
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    243,
+    244
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    263,
+    264
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    274
+   ],
+   [
+    276,
+    276
+   ],
+   [
+    278,
+    278
+   ],
+   [
+    284,
+    284
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    294,
+    294
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    309,
+    309
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    316,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/Bsw_first_trouble.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_A11nw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_A11nw_15br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_A11nw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_A11nw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_A11nw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_A11nw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bn_0a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bn_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_0a_0.7.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_0a_1.3.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_0a_A11nw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_0a_Bs_old.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_0a_sn_0.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_35br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_35bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/tail_Bsw_noside.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11nw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_A11w_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/M_layout/flight_sim/results/wing_Bsw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/P_power/flight_sim/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/P_power/flight_sim/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/P_power/flight_sim/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/P_power/flight_sim/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/P_power/flight_sim/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/P_power/flight_sim/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/P_power/flight_sim/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/Bsw_failures.json": [
+   [
+    201,
+    201
+   ],
+   [
+    204,
+    206
+   ],
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    219,
+    220
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    235,
+    236
+   ],
+   [
+    238,
+    238
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    243,
+    244
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    263,
+    264
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    274
+   ],
+   [
+    276,
+    276
+   ],
+   [
+    278,
+    278
+   ],
+   [
+    284,
+    284
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    294,
+    294
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    309,
+    309
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    316,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/Bsw_first_trouble.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_A11nw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_A11nw_15br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_A11nw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_A11nw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_A11nw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_A11nw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bn_0a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bn_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_0a_0.7.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_0a_1.3.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_0a_A11nw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_0a_Bs_old.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_0a_sn_0.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_35br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_35bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/tail_Bsw_noside.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11nw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_A11w_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/P_power/flight_sim/results/wing_Bsw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/research_notes/B transition control fixes/checks.md": [
+   [
+    200,
+    319
+   ],
+   [
+    1000,
+    1199
+   ],
+   [
+    11000,
+    11399
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    13000,
+    13199
+   ]
+  ],
+  "B_program/research_notes/B transition control fixes/duct.md": [
+   [
+    11000,
+    11399
+   ]
+  ],
+  "B_program/research_notes/B transition control fixes/pitch.md": [
+   [
+    11000,
+    11399
+   ]
+  ],
+  "B_program/research_notes/B transition control fixes/synthesis.md": [
+   [
+    200,
+    319
+   ],
+   [
+    1000,
+    1199
+   ],
+   [
+    11000,
+    11399
+   ],
+   [
+    12000,
+    12399
+   ]
+  ],
+  "B_program/research_notes/B transition control fixes/transition.md": [
+   [
+    272,
+    320
+   ]
+  ],
+  "B_program/search/combine.json": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/PROTOCOL.md": [
+   [
+    0,
+    23
+   ],
+   [
+    200,
+    263
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/screen.json": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/screen.py": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/final_shape/DECISION_fix.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/DECISION_light.md": [
+   [
+    200,
+    263
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/FLIGHT.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/FLIGHT_fix.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/FLIGHT_light.md": [
+   [
+    200,
+    263
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/missions.jsonl": [
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/missions.lock": [
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/REVIEW_light.md": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/RULES.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/run.py": [
+   [
+    12000,
+    12399
+   ],
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/seed_audit.json": [
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/seed_audit_before_claim.json": [
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/SHAPE_B.md": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/VERIFY_final.md": [
+   [
+    200,
+    263
+   ],
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/verify_results.py": [
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/final_shape/fix_run/missions.jsonl": [
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/fix_run/missions.lock": [
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/fix_run/report.py": [
+   [
+    12000,
+    12399
+   ],
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/fix_run/run.py": [
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/fix_run/seed_audit.json": [
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/fix_run/seed_audit_before_claim.json": [
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/fix_run/VERIFY.json": [
+   [
+    17000,
+    17199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/confirmation_seed_audit.json": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/execution.log": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/report.py": [
+   [
+    187,
+    189
+   ],
+   [
+    200,
+    263
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/review_seed_audit.json": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/run.py": [
+   [
+    200,
+    263
+   ],
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/confirm/missions.jsonl": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/confirm/missions.lock": [
+   [
+    18000,
+    18199
+   ]
+  ],
+  "B_program/search/final_shape/light_run/screen/missions.jsonl": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/final_shape/light_run/screen/screen.lock": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/overnight/BRIEF.md": [
+   [
+    1000,
+    1199
+   ],
+   [
+    11000,
+    11399
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    14000,
+    14199
+   ],
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/COMPARISONS.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/confirm.json": [
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/confirm.lock": [
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/confirm_runs.jsonl": [
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/DECISION_astra.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/DECISION_final.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ],
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/overnight/DECISION_opus.md": [
+   [
+    0,
+    23
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ],
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/overnight/final.json": [
+   [
+    12000,
+    12399
+   ]
+  ],
+  "B_program/search/overnight/final.lock": [
+   [
+    12000,
+    12399
+   ]
+  ],
+  "B_program/search/overnight/final_runs.jsonl": [
+   [
+    12000,
+    12399
+   ]
+  ],
+  "B_program/search/overnight/gpt_run.log": [
+   [
+    0,
+    23
+   ],
+   [
+    200,
+    263
+   ],
+   [
+    1000,
+    1199
+   ],
+   [
+    2000,
+    2199
+   ],
+   [
+    2226,
+    4310
+   ],
+   [
+    11000,
+    11399
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    14000,
+    14199
+   ],
+   [
+    15000,
+    15199
+   ],
+   [
+    16000,
+    16199
+   ]
+  ],
+  "B_program/search/overnight/HANDOFF.md": [
+   [
+    200,
+    263
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/paired_b.py": [
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/preflight.json": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/overnight/preflight.lock": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/overnight/preflight_runs.jsonl": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/overnight/report_b.py": [
+   [
+    200,
+    263
+   ],
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/RESULTS.md": [
+   [
+    12000,
+    12399
+   ],
+   [
+    15000,
+    15199
+   ]
+  ],
+  "B_program/search/overnight/test_overnight.py": [
+   [
+    200,
+    201
+   ]
+  ],
+  "B_program/search/overnight/VERIFY.md": [
+   [
+    12000,
+    12399
+   ]
+  ],
+  "B_program/search/overnight/blocked_v1/preflight.json": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/overnight/blocked_v1/preflight.lock": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/search/overnight/blocked_v1/preflight_runs.jsonl": [
+   [
+    200,
+    263
+   ]
+  ],
+  "B_program/sim/flight_sim/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/sim/flight_sim/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/flight_sim/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/flight_sim/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/sim/flight_sim/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/sim/flight_sim/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/flight_sim/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/flight_sim/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/sim/flight_sim/results/Bsw_failures.json": [
+   [
+    201,
+    201
+   ],
+   [
+    204,
+    206
+   ],
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    219,
+    220
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    235,
+    236
+   ],
+   [
+    238,
+    238
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    243,
+    244
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    263,
+    264
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    274
+   ],
+   [
+    276,
+    276
+   ],
+   [
+    278,
+    278
+   ],
+   [
+    284,
+    284
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    294,
+    294
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    309,
+    309
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    316,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/Bsw_first_trouble.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_A11nw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_A11nw_15br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_A11nw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_A11nw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_A11nw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_A11nw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bn_0a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bn_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_0a_0.7.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_0a_1.3.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_0a_A11nw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_0a_Bs_old.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_0a_sn_0.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_35br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_35bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/tail_Bsw_noside.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11nw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_A11w_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/flight_sim/results/wing_Bsw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/sim/original/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/sim/original/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/original/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/original/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/sim/original/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/sim/original/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/original/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/sim/original/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/W_wing/flight_sim/b2.py": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/c4_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/W_wing/flight_sim/compare_ai.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/W_wing/flight_sim/figures.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/W_wing/flight_sim/mission.py": [
+   [
+    0,
+    0
+   ]
+  ],
+  "B_program/W_wing/flight_sim/options_study.py": [
+   [
+    0,
+    23
+   ]
+  ],
+  "B_program/W_wing/flight_sim/train_ai.py": [
+   [
+    100,
+    939
+   ],
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/W_wing/flight_sim/trials.py": [
+   [
+    1000,
+    1199
+   ]
+  ],
+  "B_program/W_wing/flight_sim/tune.py": [
+   [
+    0,
+    13
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/Bsw_failures.json": [
+   [
+    201,
+    201
+   ],
+   [
+    204,
+    206
+   ],
+   [
+    215,
+    215
+   ],
+   [
+    217,
+    217
+   ],
+   [
+    219,
+    220
+   ],
+   [
+    231,
+    231
+   ],
+   [
+    235,
+    236
+   ],
+   [
+    238,
+    238
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    243,
+    244
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    263,
+    264
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    273,
+    274
+   ],
+   [
+    276,
+    276
+   ],
+   [
+    278,
+    278
+   ],
+   [
+    284,
+    284
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    294,
+    294
+   ],
+   [
+    297,
+    297
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    309,
+    309
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    316,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/Bsw_first_trouble.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_A11nw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_A11nw_15br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_A11nw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_A11nw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_A11nw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_A11nw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bn_0a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bn_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_0a_0.7.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_0a_1.3.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_0a_A11nw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_0a_Bs_old.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_0a_sn_0.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_100a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_25a.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_25aw.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_35br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_35bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_75br.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_75bwr.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/tail_Bsw_noside.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11nw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_A11w_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_C100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_C50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_C_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_T100_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_T50_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_Td_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_Thi_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "B_program/W_wing/flight_sim/results/wing_Bsw_T_200_120.json": [
+   [
+    200,
+    319
+   ]
+  ],
+  "candidates/S1.jsonl": [
+   [
+    1000,
+    7000
+   ]
+  ],
+  "candidates/S3.jsonl": [
+   [
+    2000,
+    7000
+   ]
+  ],
+  "candidates/S4.jsonl": [
+   [
+    2000,
+    7000
+   ]
+  ],
+  "candidates/S6.jsonl": [
+   [
+    1742,
+    7000
+   ]
+  ],
+  "candidates/S7.jsonl": [
+   [
+    2000,
+    7000
+   ]
+  ],
+  "found/S5.jsonl": [
+   [
+    2673,
+    4117
+   ]
+  ],
+  "test/flint_log.md": [
+   [
+    1,
+    2
+   ]
+  ],
+  "test/hy4_log.md": [
+   [
+    1,
+    2
+   ]
+  ],
+  "work/update_s5.py": [
+   [
+    1000,
+    9000
+   ]
+  ]
+ },
+ "reviewed_mentions": [
+  [
+   "A_program/PLAN_A.md",
+   "1. **Vanes:** the model's 8 panels (r 28-109 mm, at x=0.985) become the chosen 4-vane geometry, station, force centre and mixer signs. Vane lift and stall "
+  ],
+  [
+   "A_program/gpt_run.log",
+   "1. **Vanes:** the model's 8 panels (r 28-109 mm, at x=0.985) become the chosen 4-vane geometry, station, force centre and mixer signs. Vane lift and stall "
+  ],
+  [
+   "A_program/gpt_run2.log",
+   "1. **Vanes:** the model's 8 panels (r 28-109 mm, at x=0.985) become the chosen 4-vane geometry, station, force centre and mixer signs. Vane lift and stall "
+  ],
+  [
+   "A_program/legacy/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "A_program/legacy/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "A_program/legacy/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "A_program/legacy/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/A_ring/sim/flight_sim/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/A_ring/sim/flight_sim/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/A_ring/sim/flight_sim/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/A_ring/sim/flight_sim/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/A_ring/sim/original/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/A_ring/sim/original/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/A_ring/sim/original/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/A_ring/sim/original/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/GPT_control/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/GPT_control/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/GPT_control/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/GPT_control/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/GPT_validation/sim/flight_sim/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/GPT_validation/sim/flight_sim/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/GPT_validation/sim/flight_sim/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/GPT_validation/sim/flight_sim/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/GPT_validation/sim/original/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/GPT_validation/sim/original/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/GPT_validation/sim/original/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/GPT_validation/sim/original/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/M_layout/flight_sim/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/M_layout/flight_sim/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/M_layout/flight_sim/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/M_layout/flight_sim/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/P_power/flight_sim/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/P_power/flight_sim/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/P_power/flight_sim/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/P_power/flight_sim/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/W_wing/flight_sim/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/W_wing/flight_sim/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/W_wing/flight_sim/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/W_wing/flight_sim/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/research_notes/B transition control fixes/synthesis.md",
+   "- **Change:** x1.0 against x1.2, rebuilt with mass, at thrust x1.00, x0.985 and x0.97. Same seeds and side forces, on the controller that came out of Test "
+  ],
+  [
+   "B_program/search/overnight/VERIFY.md",
+   "| Vane mass/CG/area flown | Frozen x1.3 model: m 3.6417 -> 3.6972 kg (+30 g mount + 25.5 g vanes), avane x1.300, xvane 0.985 -> 1.015 m, inertia scaled; ra"
+  ],
+  [
+   "B_program/search/overnight/gpt_run.log",
+   "| Vane mass/CG/area flown | Frozen x1.3 model: m 3.6417 -> 3.6972 kg (+30 g mount + 25.5 g vanes), avane x1.300, xvane 0.985 -> 1.015 m, inertia scaled; ra"
+  ],
+  [
+   "B_program/sim/flight_sim/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/sim/flight_sim/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/sim/flight_sim/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/sim/flight_sim/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ],
+  [
+   "B_program/sim/original/make_prompt.py",
+   "6. Fan and motor: {int(p.nfan)} unit{'s, turning opposite ways' if two else ''}, listed for 120 mm. In each duct draw a hub 55 across from station {mm(p.xi"
+  ],
+  [
+   "B_program/sim/original/make_prompt.py",
+   "9. Body to duct: 4 inlet struts at station 875 to 890, in line with the fins, join the narrowed body to the duct, and 4 stators at station 943 to 954 join "
+  ],
+  [
+   "B_program/sim/original/make_sheet.py",
+   " (\"Vane maximum lift coefficient\", .85, \"-\", \"assumed\", \"Small plate vanes in the jet\"), (\"Vane station\", .965, \"m\", \"calculated\", \"Drawing, lr1_drawing\"),"
+  ],
+  [
+   "B_program/sim/original/train_ai.py",
+   "            seeds = [int(x) for x in rng.integers(100, 900, 6)]; E = rng.standard_normal((10, n)); sg = 0.10"
+  ]
+ ],
+ "hash_count": 1264,
+ "bad_hash_count": 0,
+ "examples": [],
+ "proposed_rejected": [
+  64,
+  24
+ ],
+ "proposed": {
+  "screen": [
+   24,
+   87
+  ],
+  "tune": [
+   940,
+   963
+  ],
+  "confirm": [
+   41000,
+   41199
+  ],
+  "final_1": [
+   42000,
+   42199
+  ],
+  "final_143": [
+   42200,
+   42399
+  ]
+ },
+ "collisions": [
+  [],
+  [],
+  [],
+  []
+ ],
+ "clear": true,
+ "draw_checks": [
+  "index",
+  "paired_b hash",
+  "draw without seed",
+  "CG offset, sample position 7"
+ ],
+ "scope": "RingResearch except dependencies, VCS, compiled caches and current round output. Unlogged activity cannot be excluded. See RESULTS_A2 for unresolved path scope."
+}
